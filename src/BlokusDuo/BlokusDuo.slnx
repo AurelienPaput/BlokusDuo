@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="BlokusDuo.csproj" />
+  <Project Path="BlokusDuo.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
