@@ -56,4 +56,14 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 
 	</ItemGroup>
+	<ItemGroup>
+	  <Compile Update="LaunchScreen.xaml.cs">
+	    <DependentUpon>LaunchScreen.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+	<ItemGroup>
+	  <MauiXaml Update="LaunchScreen.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
 </Project>

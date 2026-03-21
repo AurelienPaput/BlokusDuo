@@ -12,8 +12,8 @@
                 HeightRequest="185"
                 Aspect="AspectFit"
                 SemanticProperties.Description="El blokuso Logito" />
-			
-			<Button
+            
+            <Button
 				Margin="70"
                 Text="Play"
 				FontSize="32"

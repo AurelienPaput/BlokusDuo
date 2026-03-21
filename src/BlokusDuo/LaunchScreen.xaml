@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlokusDuo.LaunchScreen"
+             Title="LaunchScreen">
+    <VerticalStackLayout>
+        <Label 
+            Text="Select Your Adversary"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <HorizontalStackLayout
+            HorizontalOptions="Center">
+            <Button
+                Text="VS AI"
+                Margin="20"/>
+            <Button
+                Text="VS Player"
+                Margin="20"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout
+            Margin="5"
+            HorizontalOptions="Center">
+            <Label
+                HorizontalOptions="Center"
+                Text="Size of Grid : "/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout
+            Margin="20"
+            HorizontalOptions="Center">
+            <Entry
+                />
+            <Label
+                VerticalOptions="Center"
+                Text="X"/>
+            <Entry
+                />
+        </HorizontalStackLayout>
+        <HorizontalStackLayout
+            HorizontalOptions="Center">
+            <Button
+                Text="Start Game"/>
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+</ContentPage>
