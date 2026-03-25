@@ -73,6 +73,6 @@
                 TextColor="White"
                 HorizontalOptions="End"
                 VerticalOptions="Start"
-                Margin="-10,-10,0,0"/>
+                Margin="0,-18,-18,0"/>
     </Grid>
 </ContentPage>
