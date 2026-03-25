@@ -3,19 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
              Title="Results">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-    <Grid ColumnDefinitions="*,2*,*"
-      RowDefinitions="*"
-      ColumnSpacing="0"
-      RowSpacing="0">
-        <Rectangle Fill="Purple" Grid.Row="0" Grid.Column="0"/>
-        <Rectangle Fill="DarkCyan" Grid.Row="0" Grid.Column="1"/>
-        <Rectangle Fill="DarkOrange" Grid.Row="0" Grid.Column="2"/>
-        <!-- <Rectangle Fill="DarkSlateBlue" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/> -->
-    </Grid>
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,1">
+            <GradientStop Color="#faae0a" Offset="0.20"/>
+            <GradientStop Color="White" Offset="0.20"/>
+            <GradientStop Color="White" Offset="0.75"/>
+            <GradientStop Color="#5e29fe" Offset="0.75"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
 </ContentPage>
