@@ -3,73 +3,80 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.PlayPage">
     <Grid
-        BackgroundColor="DarkCyan"
+        BackgroundColor="LightCyan"
         ColumnDefinitions="*,2*,*">
+        <Grid.Resources>
+            <Style TargetType="Button">
+                <Setter Property="Background" Value="DarkCyan"/>
+                <Setter Property="FontSize" Value="Subtitle"/>
+            </Style>
+        </Grid.Resources>
         <Grid
             ColumnDefinitions="*,*,*"
             RowDefinitions="*,*,*,*,*,*,*"
             ColumnSpacing="5"
             RowSpacing="5"
             Grid.Column="0">
-            <Grid.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="Background" Value="DarkOrange"/>
-                    <Setter Property="FontSize" Value="Subtitle"/>
-                </Style>
-            </Grid.Resources>
-            <Button Text="Button" Grid.Row="0" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="0" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="0" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="2"/>
+            <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1orange.png"/>
+            <Button Grid.Row="1" Grid.Column="0"/>
+            <Button Grid.Row="2" Grid.Column="0"/>
+            <Button Grid.Row="3" Grid.Column="0"/>
+            <Button Grid.Row="4" Grid.Column="0"/>
+            <Button Grid.Row="5" Grid.Column="0"/>
+            <Button Grid.Row="6" Grid.Column="0"/>
+            <Button Grid.Row="7" Grid.Column="0"/>
+            <Button Grid.Row="0" Grid.Column="1"/>
+            <Button Grid.Row="1" Grid.Column="1"/>
+            <Button Grid.Row="2" Grid.Column="1"/>
+            <Button Grid.Row="3" Grid.Column="1"/>
+            <Button Grid.Row="4" Grid.Column="1"/>
+            <Button Grid.Row="5" Grid.Column="1"/>
+            <Button Grid.Row="6" Grid.Column="1"/>
+            <Button Grid.Row="7" Grid.Column="1"/>
+            <Button Grid.Row="0" Grid.Column="2"/>
+            <Button Grid.Row="1" Grid.Column="2"/>
+            <Button Grid.Row="2" Grid.Column="2"/>
+            <Button Grid.Row="3" Grid.Column="2"/>
+            <Button Grid.Row="4" Grid.Column="2"/>
+            <Button Grid.Row="5" Grid.Column="2"/>
+            <Button Grid.Row="6" Grid.Column="2"/>
+            <Button Grid.Row="7" Grid.Column="2"/>
         </Grid>
         <Grid
             Grid.Column="1"
             RowDefinitions="*,10*"
             ColumnDefinitions="*,7*,*">
             <Grid
-            Grid.Row="0"
-            Grid.Column="1"
-            ColumnDefinitions="*,*,*"
-            BackgroundColor="DarkGray">
+                Grid.Row="0"
+                Grid.Column="1"
+                ColumnDefinitions="*,*,*"
+                BackgroundColor="DarkGray">     
                 <Grid.Resources>
                     <Style TargetType="Label">
                         <Setter Property="FontSize" Value="Large"/>
                     </Style>
                 </Grid.Resources>
-                <Label Text="J1"
-                           Grid.Column="0"
-                           HorizontalOptions="Center" 
-                           VerticalOptions="Center"/>
-
-                <Label Text="00:00"
-                        Grid.Column="1"
+                <Label
+                    Text="J1"
+                    Grid.Column="0"
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center"/>   
+                <Border 
+                    Grid.Column="1"
+                    BackgroundColor="#595959"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    StrokeThickness="0">
+                    <Label 
+                        Text="00:00"
                         HorizontalOptions="Center" 
                         VerticalOptions="Center"/>
-
-                <Label Text="J2"
-                           Grid.Column="2"
-                           HorizontalOptions="Center" 
-                           VerticalOptions="Center"/>
+                </Border>
+                <Label 
+                    Text="J2"
+                    Grid.Column="2"
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center"/>
             </Grid>
             <Border
                     Grid.Row="1"
@@ -310,35 +317,30 @@
     ColumnSpacing="5"
     RowSpacing="5"
     Grid.Column="2">
-            <Grid.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="Background" Value="Purple"/>
-                </Style>
-            </Grid.Resources>
-            <Button Text="Button" Grid.Row="0" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="0"/>
-            <Button Text="Button" Grid.Row="0" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="1"/>
-            <Button Text="Button" Grid.Row="0" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="1" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="2" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="3" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="4" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="5" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="6" Grid.Column="2"/>
-            <Button Text="Button" Grid.Row="7" Grid.Column="2"/>
+            <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1violet.png"/>
+            <Button Grid.Row="1" Grid.Column="0"/>
+            <Button Grid.Row="2" Grid.Column="0"/>
+            <Button Grid.Row="3" Grid.Column="0"/>
+            <Button Grid.Row="4" Grid.Column="0"/>
+            <Button Grid.Row="5" Grid.Column="0"/>
+            <Button Grid.Row="6" Grid.Column="0"/>
+            <Button Grid.Row="7" Grid.Column="0"/>
+            <Button Grid.Row="0" Grid.Column="1"/>
+            <Button Grid.Row="1" Grid.Column="1"/>
+            <Button Grid.Row="2" Grid.Column="1"/>
+            <Button Grid.Row="3" Grid.Column="1"/>
+            <Button Grid.Row="4" Grid.Column="1"/>
+            <Button Grid.Row="5" Grid.Column="1"/>
+            <Button Grid.Row="6" Grid.Column="1"/>
+            <Button Grid.Row="7" Grid.Column="1"/>
+            <Button Grid.Row="0" Grid.Column="2"/>
+            <Button Grid.Row="1" Grid.Column="2"/>
+            <Button Grid.Row="2" Grid.Column="2"/>
+            <Button Grid.Row="3" Grid.Column="2"/>
+            <Button Grid.Row="4" Grid.Column="2"/>
+            <Button Grid.Row="5" Grid.Column="2"/>
+            <Button Grid.Row="6" Grid.Column="2"/>
+            <Button Grid.Row="7" Grid.Column="2"/>
         </Grid>
     </Grid>
 </ContentPage>
