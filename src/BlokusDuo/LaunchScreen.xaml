@@ -14,11 +14,14 @@
     <ScrollView>
         <HorizontalStackLayout HorizontalOptions="Center">
             <VerticalStackLayout VerticalOptions="Center">
-                <HorizontalStackLayout>
-
-                    <Image Source="bot.png"
-                           Aspect="Center"/>
-                    <Button/>
+                <HorizontalStackLayout
+                    Padding="0,0,100,0">
+                    <Button
+                        ImageSource="bot.png"
+                        Text="VS. Bot"
+                        FontSize="30"
+                        HeightRequest="100"
+                        Background="#6346cf"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
             <VerticalStackLayout VerticalOptions="Center">
@@ -26,7 +29,7 @@
                 Background="White"
                 TextColor="Black"
                 FontSize="50"
-                Text="Play" Padding="50,15" FontAutoScalingEnabled="False"/>
+                Text="Play" Padding="50,15" FontAutoScalingEnabled="False" Margin="0,0,0,15"/>
                 <Button
                 Background="Black"
                 FontSize="32"
@@ -34,9 +37,15 @@
 
             </VerticalStackLayout>
             <VerticalStackLayout VerticalOptions="Center">
-                <Grid Background="AliceBlue" Margin="100,0,0,0">
-                    <Button/>
-                </Grid>
+                <HorizontalStackLayout
+                    Padding="100,0,0,0">
+                    <Button
+                            ImageSource="joueur.png"
+                            Text="Vs. Joueur"
+                            FontSize="30"
+                            HeightRequest="100"
+                            BackgroundColor="#e87917"/>
+                </HorizontalStackLayout>
             </VerticalStackLayout>
         </HorizontalStackLayout>
         
