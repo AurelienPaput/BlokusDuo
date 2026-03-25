@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Paramètre"
              x:Class="BlokusDuo.SettingsPage"
-             Title="Settings"
-             BackgroundColor= "#FAAE0A">
+             BackgroundColor="DarkCyan">
     <Grid VerticalOptions="Center" HorizontalOptions="Center">
         <Border Stroke="#AAAAAA"
                 StrokeThickness="2"
@@ -12,21 +12,23 @@
                 WidthRequest="800"
                 BackgroundColor="AliceBlue">
             <VerticalStackLayout Spacing="20">
-                <Label Text="SETTINGS"
+                <Label Text="Paramètre"
                        FontSize="24"
                        FontAttributes="Bold"
                        HorizontalOptions="Center"/>
                 <Grid ColumnDefinitions="*,*">
                     <VerticalStackLayout Grid.Column="0" Spacing="10">
-                        <Label Text="SOUNDS"
+                        <Label Text="SON"
                                FontSize="20"
                                FontAttributes="Bold"
-                                HorizontalOptions="Start"/>
+                               HorizontalOptions="Start"/>
                         <HorizontalStackLayout Spacing="10">
                             <Button Text="MUTE"
-                                    WidthRequest="100"/>
+                                    WidthRequest="100"
+                                    BackgroundColor="DarkCyan"/>
                             <Button Text="UNMUTE"
-                                    WidthRequest="100"/>
+                                    WidthRequest="100"
+                                    BackgroundColor="DarkCyan"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="End">
@@ -55,13 +57,22 @@
                            FontAttributes="Bold"
                            HorizontalOptions="Center"/>
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="Précédente" WidthRequest="150"/>
-                        <Button Text="Pause"      WidthRequest="150"/>
-                        <Button Text="Suivante"   WidthRequest="150"/>
+                        <Button Text="Précédente" WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="Pause"      WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="Suivante"   WidthRequest="150" BackgroundColor="DarkCyan"/>
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
-
             </VerticalStackLayout>
         </Border>
+        <Button Text="✕"
+                WidthRequest="36"
+                HeightRequest="36"
+                CornerRadius="18"
+                FontSize="14"
+                BackgroundColor="#AAAAAA"
+                TextColor="White"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="-10,-10,0,0"/>
     </Grid>
 </ContentPage>
