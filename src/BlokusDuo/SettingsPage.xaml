@@ -23,11 +23,8 @@
                                FontAttributes="Bold"
                                HorizontalOptions="Start"/>
                         <HorizontalStackLayout Spacing="10">
-                            <Button Text="MUTE"
-                                    WidthRequest="100"
-                                    BackgroundColor="DarkCyan"/>
-                            <Button Text="UNMUTE"
-                                    WidthRequest="100"
+                            <Button Text="ᴠᴏʟᴜᴍᴇ : ▮▮▮▮▮▮▮▮"
+                                    WidthRequest="200"
                                     BackgroundColor="DarkCyan"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
@@ -57,9 +54,9 @@
                            FontAttributes="Bold"
                            HorizontalOptions="Center"/>
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="Précédente" WidthRequest="150" BackgroundColor="DarkCyan"/>
-                        <Button Text="Pause"      WidthRequest="150" BackgroundColor="DarkCyan"/>
-                        <Button Text="Suivante"   WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="◄◄" WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="▐▐ "      WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="►►"   WidthRequest="150" BackgroundColor="DarkCyan"/>
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>
