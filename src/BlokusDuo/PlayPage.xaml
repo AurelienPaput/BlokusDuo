@@ -73,7 +73,11 @@
             </Grid>
             <Border
                     Grid.Row="1"
-                    Grid.Column="1">
+                    Grid.Column="1"
+                    WidthRequest="400"
+                    HeightRequest="400"
+                    StrokeThickness="5"
+                    BackgroundColor="Grey">
                 <Grid
                     WidthRequest="385"
                     HeightRequest="385"
