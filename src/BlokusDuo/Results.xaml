@@ -11,11 +11,13 @@
             <GradientStop Color="#5e29fe" Offset="0.75"/>
         </LinearGradientBrush> 
     </ContentPage.Background>-->
-    <HorizontalStackLayout>
-        <Polygon Points="0 0, 960 0, 320 952, 0 952"
+    <Grid
+        ColumnDefinitions="*,*,*,*"
+        RowDefinitions="*,*,*,*,*">
+        <Label Text="qfqfq" Grid.Row="2" Grid.Column="1"/>
+        <Polygon Points="0 0, 960 0, 320 1072, 0 1072" 
          Fill="Orange"/>
-        <Polygon Points="0 0, 960 0, 960 952 ,620 952"
+        <Polygon Points="0 0, 960 0, 960 1072 ,620 1072"
          Fill="MediumPurple"/>
-    </HorizontalStackLayout>
-
+    </Grid>
 </ContentPage>
