@@ -4,9 +4,14 @@
              x:Class="BlokusDuo.MainPage">
 
     <ScrollView>
+        
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
+            <Button
+                ImageSource="bot.png"
+                HeightRequest="80"
+                WidthRequest="80"/>
             <Image
                 Source="blokusduo.png"
                 HeightRequest="185"
@@ -14,11 +19,27 @@
                 SemanticProperties.Description="El blokuso Logito" />
             
             <Button
-				Margin="70"
-                Text="Play"
+				Margin="70,0"
+                Text="Jouer"
 				FontSize="32"
                 HorizontalOptions="Fill" />
-		
+            <Button
+	            Margin="70,0"
+                Text="Règles"
+	            FontSize="32"
+                HorizontalOptions="Fill" />
+            <Button
+	            Margin="70,0"
+                Text="Historique"
+	            FontSize="32"
+                HorizontalOptions="Fill" />
+            <Button
+                    Margin="70,0"
+                    Text="Crédits"
+                    FontSize="32"
+                    HorizontalOptions="Fill" />
+
+
         </VerticalStackLayout>
     </ScrollView>
 
