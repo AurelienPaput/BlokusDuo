@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../BlokusDuoConsole/BlokusDuoConsole.csproj" Id="974de4a6-6c8b-49f0-a8aa-38b4eed8683f" />
   <Project Path="BlokusDuo.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
