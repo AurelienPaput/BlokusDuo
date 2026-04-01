@@ -4,11 +4,15 @@ using System.Text;
 
 namespace BlokusLibrary
 {
+    /// <summary>
+    /// A position with X and Y coordinates.
+    /// </summary>
     internal class Position
     {
         /// <summary>
         /// X coordinate of the position.
         /// </summary>
+        /// <exception cref="ArgumentException">Thrown if the X coordinate given is negative. </exception>
         public int X
         {
             get => X; 
@@ -24,6 +28,7 @@ namespace BlokusLibrary
         /// <summary>
         /// Y coordinate of the position.
         /// </summary>
+        /// <exception cref="ArgumentException">Thrown if the Y coordinate given is negative.</exception>
         public int Y
         {
             get => Y;
@@ -46,7 +51,7 @@ namespace BlokusLibrary
             X = x;
             Y = y;
         }
-
+        
 
     }
 }
