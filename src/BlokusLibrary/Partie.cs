@@ -4,7 +4,10 @@ using System.Text;
 
 namespace BlokusLibrary
 {
-    internal class Class1
+    /// <summary>
+    /// The game of Blokus Duo.
+    /// </summary>
+    internal class Partie
     {
     }
 }
