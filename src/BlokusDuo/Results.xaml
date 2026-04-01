@@ -3,12 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
              Title="Results">
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,1">
+    <!--<ContentPage.Background>
+         <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,1">
             <GradientStop Color="#faae0a" Offset="0.20"/>
             <GradientStop Color="White" Offset="0.20"/>
             <GradientStop Color="White" Offset="0.75"/>
             <GradientStop Color="#5e29fe" Offset="0.75"/>
-        </LinearGradientBrush>
-    </ContentPage.Background>
+        </LinearGradientBrush> 
+    </ContentPage.Background>-->
+    <HorizontalStackLayout>
+        <Polygon Points="0 0, 960 0, 320 952, 0 952"
+         Fill="Orange"/>
+        <Polygon Points="0 0, 960 0, 960 952 ,620 952"
+         Fill="MediumPurple"/>
+    </HorizontalStackLayout>
+
 </ContentPage>
