@@ -3,21 +3,63 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
              Title="Results">
-    <!--<ContentPage.Background>
-         <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,1">
-            <GradientStop Color="#faae0a" Offset="0.20"/>
-            <GradientStop Color="White" Offset="0.20"/>
-            <GradientStop Color="White" Offset="0.75"/>
-            <GradientStop Color="#5e29fe" Offset="0.75"/>
-        </LinearGradientBrush> 
-    </ContentPage.Background>-->
     <Grid
-        ColumnDefinitions="*,*,*,*"
-        RowDefinitions="*,*,*,*,*">
-        <Label Text="qfqfq" Grid.Row="2" Grid.Column="1"/>
-        <Polygon Points="0 0, 960 0, 320 1072, 0 1072" 
-         Fill="Orange"/>
-        <Polygon Points="0 0, 960 0, 960 1072 ,620 1072"
-         Fill="MediumPurple"/>
+        ColumnDefinitions="*,1.5*,*"
+        RowDefinitions="*,*,*">
+        <BoxView Grid.RowSpan="3"  Color="#E87917"/>
+        <Label Text="Joueur 1"
+               TextColor="Black"
+               FontSize="30"
+               HorizontalOptions="Center"
+               Margin="0,50,0,0"/>
+        <Label Text="Score : 0"
+               TextColor="Black"
+               FontSize="25"
+               Margin="75,100,0,0"/>
+        <Label Text="Pièces restantes:"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,150,0,0"/>
+        <BoxView Grid.Column="1" Grid.RowSpan="3"/>
+        <Button Grid.Column="1"
+                HeightRequest="100" WidthRequest="300" 
+                BackgroundColor="Black"
+                Text="00:00"
+                FontSize="50"
+                VerticalOptions="Start"
+                TextColor="White"
+                CornerRadius="0"/>
+        <Button Grid.Column="1" Grid.Row="1"
+                HeightRequest="100" WidthRequest="300" 
+                BackgroundColor="White"
+                Text="Joueur X a gagné !"
+                FontSize="30"/>
+        <Button Grid.Column="1" Grid.Row="2" Margin="0,-100,0,0"
+                HeightRequest="50" WidthRequest="150"
+                BackgroundColor="White"
+                Text="Rejouer"
+                FontSize="30"/>
+        <Button Grid.Column="1" Grid.Row="2" Margin="0,50,0,0"
+                HeightRequest="50" WidthRequest="100"
+                BackgroundColor="Black"
+                Text="Menu"
+                FontSize="20" TextColor="White"/>
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346CF"/>
+        <Label Text="Joueur 2"
+                TextColor="Black"
+                FontSize="30"
+                HorizontalOptions="Center"
+                Margin="0,50,0,0"
+                Grid.Column="2"/>
+        <Label Text="Score : 0"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,100,0,0"
+                Grid.Column="2"/>
+        <Label Text="Pièces restantes:"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,150,0,0"
+                Grid.Column="2"/>
     </Grid>
 </ContentPage>
