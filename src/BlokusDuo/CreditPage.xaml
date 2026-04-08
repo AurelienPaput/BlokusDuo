@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlokusDuo.CreditPage"
+             Title="CreditPage">
+    <Grid
+        BackgroundColor="DarkGray">
+        <Grid ColumnDefinitions="3*,2*,3*"
+              RowDefinitions="*,*">
+            <Grid Grid.Column="0"
+                  Grid.Row="0">
+                    <Border 
+                        WidthRequest="200"
+                        HeightRequest="200">
+                        <Image Source="aurelien.png"
+                                Aspect="AspectFill"/>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="100"/>
+                        </Border.StrokeShape>
+                    </Border>
+                <Label HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="End"
+                       Text="citation 1"
+                       Padding="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+                <Border/>
+            </Grid>
+            <Grid Grid.Column="0"
+                    Grid.Row="1">
+                <Border 
+                        WidthRequest="200"
+                        HeightRequest="200">
+                    <Image Source="elouan.png"
+                           Aspect="AspectFill"/>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="100"/>
+                    </Border.StrokeShape>
+                </Border>
+                <Label HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="End"
+                       Text="citation 2"
+                       Padding="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+                <Border/>
+            </Grid>
+
+            <Grid Grid.Column="1"
+      Grid.Row="0"
+      Grid.RowSpan="2">
+
+                <Border Padding="20">
+                    <VerticalStackLayout Spacing="50">
+
+                        <Label
+                              HorizontalTextAlignment="Center"
+                              Text="Crédits :"
+                              TextColor="Black"
+                              FontAttributes="Bold"
+                              FontSize="30"
+                              Padding="30"/>
+
+                        <Label
+                              Text="Armés de café, de motivation… et parfois de panique à l’approche des deadlines. Entre bugs mystérieux, idées de génie à 2h du matin et débats existentiels sur la couleur d’un bouton, nous avons tout donné pour créer cette expérience. Nous remercions nos encadrants pour leur patience (surtout) et leur aide précieuse. Et surtout, merci à vous de jouer à notre jeu — promis, les bugs restants font partie du gameplay !"
+                              TextColor="Black"
+                            FontSize="20"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Grid Grid.Column="2"
+                    Grid.Row="0">
+                <Border 
+                        WidthRequest="200"
+                        HeightRequest="200">
+                    <Image Source="mathis.png"
+                            Aspect="AspectFill"/>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="100"/>
+                    </Border.StrokeShape>
+                </Border>
+                <Label HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="End"
+                        Text="citation 3"
+                        Padding="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+                <Border/>
+            </Grid>
+            <Grid Grid.Column="2"
+                    Grid.Row="1">
+                <Border 
+                        WidthRequest="200"
+                        HeightRequest="200">
+                    <Image Source="alexis.png"
+                            Aspect="AspectFill"/>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="100"/>
+                    </Border.StrokeShape>
+                </Border>
+                <Label HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="End"
+                        Text="citation 4"
+                        Padding="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                <Border/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
