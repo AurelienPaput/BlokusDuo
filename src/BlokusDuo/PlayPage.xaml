@@ -18,29 +18,26 @@
             RowSpacing="5"
             Grid.Column="0">
             <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1orange.png"/>
-            <Button Grid.Row="1" Grid.Column="0"/>
-            <Button Grid.Row="2" Grid.Column="0"/>
-            <Button Grid.Row="3" Grid.Column="0"/>
-            <Button Grid.Row="4" Grid.Column="0"/>
-            <Button Grid.Row="5" Grid.Column="0"/>
-            <Button Grid.Row="6" Grid.Column="0"/>
-            <Button Grid.Row="7" Grid.Column="0"/>
-            <Button Grid.Row="0" Grid.Column="1"/>
-            <Button Grid.Row="1" Grid.Column="1"/>
-            <Button Grid.Row="2" Grid.Column="1"/>
-            <Button Grid.Row="3" Grid.Column="1"/>
-            <Button Grid.Row="4" Grid.Column="1"/>
-            <Button Grid.Row="5" Grid.Column="1"/>
-            <Button Grid.Row="6" Grid.Column="1"/>
-            <Button Grid.Row="7" Grid.Column="1"/>
-            <Button Grid.Row="0" Grid.Column="2"/>
-            <Button Grid.Row="1" Grid.Column="2"/>
-            <Button Grid.Row="2" Grid.Column="2"/>
-            <Button Grid.Row="3" Grid.Column="2"/>
-            <Button Grid.Row="4" Grid.Column="2"/>
-            <Button Grid.Row="5" Grid.Column="2"/>
-            <Button Grid.Row="6" Grid.Column="2"/>
-            <Button Grid.Row="7" Grid.Column="2"/>
+            <Button Grid.Row="1" Grid.Column="0" ImageSource="piece2orange.png"/>
+            <Button Grid.Row="2" Grid.Column="0" ImageSource="piece3orange.png"/>
+            <Button Grid.Row="3" Grid.Column="0" ImageSource="piece4orange.png"/>
+            <Button Grid.Row="4" Grid.Column="0" ImageSource="piece5orange.png"/>
+            <Button Grid.Row="5" Grid.Column="0" ImageSource="piece6orange.png"/>
+            <Button Grid.Row="6" Grid.Column="0" ImageSource="piece7orange.png"/>
+            <Button Grid.Row="0" Grid.Column="1" ImageSource="piece8orange.png"/>
+            <Button Grid.Row="1" Grid.Column="1" ImageSource="piece9orange.png"/>
+            <Button Grid.Row="2" Grid.Column="1" ImageSource="piece10orange.png"/>
+            <Button Grid.Row="3" Grid.Column="1" ImageSource="piece11orange.png"/>
+            <Button Grid.Row="4" Grid.Column="1" ImageSource="piece12orange.png"/>
+            <Button Grid.Row="5" Grid.Column="1" ImageSource="piece13orange.png"/>
+            <Button Grid.Row="6" Grid.Column="1" ImageSource="piece14orange.png"/>
+            <Button Grid.Row="0" Grid.Column="2" ImageSource="piece15orange.png"/>
+            <Button Grid.Row="1" Grid.Column="2" ImageSource="piece16orange.png"/>
+            <Button Grid.Row="2" Grid.Column="2" ImageSource="piece17orange.png"/>
+            <Button Grid.Row="3" Grid.Column="2" ImageSource="piece18orange.png"/>
+            <Button Grid.Row="4" Grid.Column="2" ImageSource="piece19orange.png"/>
+            <Button Grid.Row="5" Grid.Column="2" ImageSource="piece20orange.png"/>
+            <Button Grid.Row="6" Grid.Column="2" ImageSource="piece21orange.png"/>
         </Grid>
         <Grid
             Grid.Column="1"
@@ -318,29 +315,26 @@
     RowSpacing="5"
     Grid.Column="2">
             <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1violet.png"/>
-            <Button Grid.Row="1" Grid.Column="0"/>
-            <Button Grid.Row="2" Grid.Column="0"/>
-            <Button Grid.Row="3" Grid.Column="0"/>
-            <Button Grid.Row="4" Grid.Column="0"/>
-            <Button Grid.Row="5" Grid.Column="0"/>
-            <Button Grid.Row="6" Grid.Column="0"/>
-            <Button Grid.Row="7" Grid.Column="0"/>
-            <Button Grid.Row="0" Grid.Column="1"/>
-            <Button Grid.Row="1" Grid.Column="1"/>
-            <Button Grid.Row="2" Grid.Column="1"/>
-            <Button Grid.Row="3" Grid.Column="1"/>
-            <Button Grid.Row="4" Grid.Column="1"/>
-            <Button Grid.Row="5" Grid.Column="1"/>
-            <Button Grid.Row="6" Grid.Column="1"/>
-            <Button Grid.Row="7" Grid.Column="1"/>
-            <Button Grid.Row="0" Grid.Column="2"/>
-            <Button Grid.Row="1" Grid.Column="2"/>
-            <Button Grid.Row="2" Grid.Column="2"/>
-            <Button Grid.Row="3" Grid.Column="2"/>
-            <Button Grid.Row="4" Grid.Column="2"/>
-            <Button Grid.Row="5" Grid.Column="2"/>
-            <Button Grid.Row="6" Grid.Column="2"/>
-            <Button Grid.Row="7" Grid.Column="2"/>
+            <Button Grid.Row="0" Grid.Column="1" ImageSource="piece2violet.png"/>
+            <Button Grid.Row="0" Grid.Column="2" ImageSource="piece3violet.png"/>
+            <Button Grid.Row="1" Grid.Column="0" ImageSource="piece4violet.png"/>
+            <Button Grid.Row="1" Grid.Column="1" ImageSource="piece5violet.png"/>
+            <Button Grid.Row="1" Grid.Column="2" ImageSource="piece6violet.png"/>
+            <Button Grid.Row="2" Grid.Column="0" ImageSource="piece7violet.png"/>
+            <Button Grid.Row="2" Grid.Column="1" ImageSource="piece8violet.png"/>
+            <Button Grid.Row="2" Grid.Column="2" ImageSource="piece9violet.png"/>
+            <Button Grid.Row="3" Grid.Column="0" ImageSource="piece10violet.png"/>
+            <Button Grid.Row="3" Grid.Column="1" ImageSource="piece11violet.png"/>
+            <Button Grid.Row="3" Grid.Column="2" ImageSource="piece12violet.png"/>
+            <Button Grid.Row="4" Grid.Column="0" ImageSource="piece13violet.png"/>
+            <Button Grid.Row="4" Grid.Column="1" ImageSource="piece14violet.png"/>
+            <Button Grid.Row="4" Grid.Column="2" ImageSource="piece15violet.png"/>
+            <Button Grid.Row="5" Grid.Column="0" ImageSource="piece16violet.png"/>
+            <Button Grid.Row="5" Grid.Column="1" ImageSource="piece17violet.png"/>
+            <Button Grid.Row="5" Grid.Column="2" ImageSource="piece18violet.png"/>
+            <Button Grid.Row="6" Grid.Column="0" ImageSource="piece19violet.png"/>
+            <Button Grid.Row="6" Grid.Column="1" ImageSource="piece20violet.png"/>
+            <Button Grid.Row="6" Grid.Column="2" ImageSource="piece21violet.png"/>
         </Grid>
     </Grid>
 </ContentPage>
