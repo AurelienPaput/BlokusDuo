@@ -3,43 +3,51 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.LaunchScreen"
              Title="LaunchScreen">
-    <VerticalStackLayout>
-        <Label 
-            Text="Select Your Adversary"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <HorizontalStackLayout
-            HorizontalOptions="Center">
-            <Button
-                Text="VS AI"
-                Margin="20"/>
-            <Button
-                Text="VS Player"
-                Margin="20"/>
-        </HorizontalStackLayout>
-        <HorizontalStackLayout
-            Margin="5"
-            HorizontalOptions="Center">
-            <Label
-                HorizontalOptions="Center"
-                Text="Size of Grid : "/>
-        </HorizontalStackLayout>
-        <HorizontalStackLayout
-            Margin="20"
-            HorizontalOptions="Center">
-            <Entry
-                />
-            <Label
-                VerticalOptions="Center"
-                Text="X"/>
-            <Entry
-                />
-        </HorizontalStackLayout>
-        <HorizontalStackLayout
-            HorizontalOptions="Center">
-            <Button
-                Text="Start Game"/>
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" >
+            <GradientStop Color="#e87917" Offset="0.5"/>
+            <GradientStop Color="#6346cf" Offset="0.50"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+
+    <ScrollView>
+        <HorizontalStackLayout HorizontalOptions="Center">
+            <VerticalStackLayout VerticalOptions="Center">
+                <HorizontalStackLayout
+                    Padding="0,0,100,0">
+                    <Button
+                        ImageSource="bot.png"
+                        Text="VS. Bot"
+                        FontSize="30"
+                        HeightRequest="100"
+                        Background="#6346cf"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+            <VerticalStackLayout VerticalOptions="Center">
+                <Button
+                Background="White"
+                TextColor="Black"
+                FontSize="50"
+                Text="Play" Padding="50,15" FontAutoScalingEnabled="False" Margin="0,0,0,15"/>
+                <Button
+                Background="Black"
+                FontSize="32"
+                Text="Colors"/>
+
+            </VerticalStackLayout>
+            <VerticalStackLayout VerticalOptions="Center">
+                <HorizontalStackLayout
+                    Padding="100,0,0,0">
+                    <Button
+                            ImageSource="joueur.png"
+                            Text="Vs. Joueur"
+                            FontSize="30"
+                            HeightRequest="100"
+                            BackgroundColor="#e87917"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
         </HorizontalStackLayout>
         
-    </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
