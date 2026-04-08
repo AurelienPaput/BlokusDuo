@@ -3,19 +3,63 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
              Title="Results">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-    <Grid ColumnDefinitions="*,2*,*"
-      RowDefinitions="*"
-      ColumnSpacing="0"
-      RowSpacing="0">
-        <Rectangle Fill="Purple" Grid.Row="0" Grid.Column="0"/>
-        <Rectangle Fill="DarkCyan" Grid.Row="0" Grid.Column="1"/>
-        <Rectangle Fill="DarkOrange" Grid.Row="0" Grid.Column="2"/>
-        <!-- <Rectangle Fill="DarkSlateBlue" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/> -->
+    <Grid
+        ColumnDefinitions="*,1.5*,*"
+        RowDefinitions="*,*,*">
+        <BoxView Grid.RowSpan="3"  Color="#E87917"/>
+        <Label Text="Joueur 1"
+               TextColor="Black"
+               FontSize="30"
+               HorizontalOptions="Center"
+               Margin="0,50,0,0"/>
+        <Label Text="Score : 0"
+               TextColor="Black"
+               FontSize="25"
+               Margin="75,100,0,0"/>
+        <Label Text="Pièces restantes:"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,150,0,0"/>
+        <BoxView Grid.Column="1" Grid.RowSpan="3"/>
+        <Button Grid.Column="1"
+                HeightRequest="100" WidthRequest="300" 
+                BackgroundColor="Black"
+                Text="00:00"
+                FontSize="50"
+                VerticalOptions="Start"
+                TextColor="White"
+                CornerRadius="0"/>
+        <Button Grid.Column="1" Grid.Row="1"
+                HeightRequest="100" WidthRequest="300" 
+                BackgroundColor="White"
+                Text="Joueur X a gagné !"
+                FontSize="30"/>
+        <Button Grid.Column="1" Grid.Row="2" Margin="0,-100,0,0"
+                HeightRequest="50" WidthRequest="150"
+                BackgroundColor="White"
+                Text="Rejouer"
+                FontSize="30"/>
+        <Button Grid.Column="1" Grid.Row="2" Margin="0,50,0,0"
+                HeightRequest="50" WidthRequest="100"
+                BackgroundColor="Black"
+                Text="Menu"
+                FontSize="20" TextColor="White"/>
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346CF"/>
+        <Label Text="Joueur 2"
+                TextColor="Black"
+                FontSize="30"
+                HorizontalOptions="Center"
+                Margin="0,50,0,0"
+                Grid.Column="2"/>
+        <Label Text="Score : 0"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,100,0,0"
+                Grid.Column="2"/>
+        <Label Text="Pièces restantes:"
+                TextColor="Black"
+                FontSize="25"
+                Margin="75,150,0,0"
+                Grid.Column="2"/>
     </Grid>
 </ContentPage>
