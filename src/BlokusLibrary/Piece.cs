@@ -7,7 +7,9 @@ namespace BlokusLibrary
     /// <summary>
     /// A piece that can be played.
     /// </summary>
-    internal class Piece
+    public class Piece
     {
+        private int id {  get; }
+        private int color { get; set; }
     }
 }
