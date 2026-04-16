@@ -7,7 +7,7 @@ namespace BlokusLibrary
     /// <summary>
     /// The game of Blokus Duo.
     /// </summary>
-    internal class Partie
+    public class Partie
     {
     }
 }

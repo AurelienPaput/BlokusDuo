@@ -9,11 +9,11 @@ namespace BlokusLibrary
     /// </summary>
     public class Cellule
     {
-        Position positions;
+        public Position PositionCellule { get; }
 
-        Cellule(Position positions)
+        public Cellule(Position positionCellule)
         {
-            this.positions = positions;
+            PositionCellule = positionCellule;
         }
     }
 }

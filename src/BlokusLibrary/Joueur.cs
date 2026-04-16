@@ -9,7 +9,7 @@ namespace BlokusLibrary
     /// <summary>
     /// A player for the game.
     /// </summary>
-    internal class Joueur
+    public class Joueur
     {
         /// <summary>
         /// Le pseudonyme du Joueur.
