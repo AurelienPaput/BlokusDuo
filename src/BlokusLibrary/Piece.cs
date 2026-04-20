@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Collections.ObjectModel;
 
 namespace BlokusLibrary
 {
@@ -25,14 +26,17 @@ namespace BlokusLibrary
                 couleur = value;
             }
         }
-        public IReadOnlyList<Cellule> LesCellules => lesCellules;
+        public ReadOnlyCollection<Cellule> LesCellules 
+        { get; private init; }
         private readonly List<Cellule> lesCellules;
 
         public Piece(List<Cellule> lesCellules, int id, int couleur)
         {
+            ArgumentNullException.ThrowIfNull(lesCellules);
             this.id = id;
             this.couleur = couleur;
             this.lesCellules = new List<Cellule>(lesCellules);
+            LesCellules= this.lesCellules.AsReadOnly();
         }
 
 
