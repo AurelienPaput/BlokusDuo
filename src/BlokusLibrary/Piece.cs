@@ -36,7 +36,7 @@ namespace BlokusLibrary
             this.id = id;
             this.couleur = couleur;
             this.lesCellules = new List<Cellule>(lesCellules);
-            LesCellules= this.lesCellules.AsReadOnly();
+            LesCellules = new ReadOnlyCollection<Cellule>(this.lesCellules);
         }
 
 
