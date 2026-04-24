@@ -29,8 +29,8 @@ namespace BlokusLibrary
         /// <param name="y">Y coordinate of the position.</param>
         public Position(int x, int y)
         {
-            X = x;
-            Y = y;
+            this.x = x;
+            this.y = y;
         }
 
         public void Deplacer(int newX, int newY)
@@ -41,7 +41,7 @@ namespace BlokusLibrary
 
         public bool Equals(Position? other)
         {
-            return x == other?.x && y == other?.y;
+            return X == other?.X && Y == other?.Y;
         }
 
         public override bool Equals(object? obj)
@@ -52,6 +52,6 @@ namespace BlokusLibrary
             return Equals(obj as Position);
         }
         public override int GetHashCode()
-            => HashCode.Combine(x, y);
+            => HashCode.Combine(X, Y);
     }
 }

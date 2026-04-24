@@ -34,7 +34,7 @@ namespace BlokusLibrary
         {
             ArgumentNullException.ThrowIfNull(lesCellules);
             this.id = id;
-            this.couleur = couleur;
+            this.Couleur = couleur;
             this.lesCellules = new List<Position>(lesCellules);
             LesCellules = new ReadOnlyCollection<Position>(this.lesCellules);
         }
