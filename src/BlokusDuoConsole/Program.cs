@@ -1,4 +1,9 @@
-﻿/*
+﻿static void Main(string[] args)
+{
+    Console.WriteLine("Hello world");
+   /// AfficherMenuEntree();
+}
+/*
 /// <summary>
 /// Méthode qui permet à un joueur de placer une pièce sur le plateau de jeu.
 /// </summary>
@@ -44,7 +49,7 @@ void Retourner(Piece p)
 
     Console.WriteLine("La pièce à été retrounée.");
 }
-*/
+
 
 using BlokusLibrary;
 
@@ -53,10 +58,7 @@ public class Program
     private static Plateau plateau;
     private static JoueurManager joueurManager;
 
-    static void Main(string[] args)
-    {
-        AfficherMenuEntree();
-    }
+
 
     static void AfficherMenuEntree()
     {
@@ -217,3 +219,4 @@ public class Program
         AfficherMenuEntree();
     }
 }
+*/
