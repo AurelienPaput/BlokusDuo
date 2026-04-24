@@ -19,42 +19,42 @@ namespace BlokusLibrary
             get => couleur;
             set
             {
-                if (value != 1 && value != 0)
+                if (value != 1 && value != 2)
                 {
-                    throw new ArgumentException("La valeur pour la couleur ne peut être que 0 ou 1");
+                    throw new ArgumentException("La valeur pour la couleur ne peut être que 1 ou 2");
                 }
                 couleur = value;
             }
         }
-        public ReadOnlyCollection<Cellule> LesCellules 
+        public ReadOnlyCollection<Position> LesCellules 
         { get; private init; }
-        private readonly List<Cellule> lesCellules;
+        private readonly List<Position> lesCellules;
 
-        public Piece(List<Cellule> lesCellules, int id, int couleur)
+        public Piece(List<Position> lesCellules, int id, int couleur)
         {
             ArgumentNullException.ThrowIfNull(lesCellules);
             this.id = id;
             this.couleur = couleur;
-            this.lesCellules = new List<Cellule>(lesCellules);
-            LesCellules = new ReadOnlyCollection<Cellule>(this.lesCellules);
+            this.lesCellules = new List<Position>(lesCellules);
+            LesCellules = new ReadOnlyCollection<Position>(this.lesCellules);
         }
 
 
         public void SeFaireTourner()
         {
-            foreach (Cellule cellule in lesCellules)
+            foreach (Position UneCellule in lesCellules)
             {
-                int ancienX = cellule.PositionCellule.X;
-                int ancienY = cellule.PositionCellule.Y;
+                int ancienX = UneCellule.X;
+                int ancienY = UneCellule.Y;
                 
-                cellule.PositionCellule.Deplacer(ancienY, -ancienX);
+                UneCellule.Deplacer(ancienY, -ancienX);
             }
         }
         public void RetournerPiece()
         {
-            foreach (Cellule cellule in lesCellules)
+            foreach (Position cellule in lesCellules)
             {
-                cellule.PositionCellule.Deplacer(-cellule.PositionCellule.X, cellule.PositionCellule.Y);
+                cellule.Deplacer(-cellule.X, cellule.Y);
             }
         }
 
