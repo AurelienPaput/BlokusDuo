@@ -45,6 +45,8 @@ namespace BlokusLibrary
         /// </summary>
         public Piece[] inventaire;
 
+        public Piece dernierePiecePosee;
+
         /// <summary>
         /// Constructeur de Joueur.
         /// </summary>
@@ -67,6 +69,32 @@ namespace BlokusLibrary
             }
             return false;
         }
+
+        /// <summary>
+        /// Méthode qui ajoute au Score du Joueur le score correspondant de la pièce.
+        /// </summary>
+        /// <param name="p">La pièce dont on doit ajouter la valeur au score.</param>
+
+
+        public void ModifierScore(Piece p)
+        {
+            Score += p.LesCellules.Count;
+        }
+
+
+        public void AjouterBonus()
+        {
+            if (InventaireVide() && dernierePiecePosee.Id == 1)
+            {
+                Score += 20;
+            }
+
+            else
+            {
+                Score += 15;
+            }
+        }
+
     }
 }
 
