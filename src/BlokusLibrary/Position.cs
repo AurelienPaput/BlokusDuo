@@ -29,8 +29,8 @@ namespace BlokusLibrary
         /// <param name="y">Y coordinate of the position.</param>
         public Position(int x, int y)
         {
-            this.x = x;
-            this.y = y;
+            X = x;
+            Y = y;
         }
 
         public void Deplacer(int newX, int newY)

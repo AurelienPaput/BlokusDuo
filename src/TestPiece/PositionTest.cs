@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using BlokusLibrary;
+
+namespace BlokusDuoTest
+{
+    public class PositionTest
+    {
+        [Fact]
+        public void CreePosition_Succes()
+        {
+            //Arrange && Act
+            Position p1 = new Position(3, 5);
+
+            //Assert
+            Assert.Equal(3, p1.X);
+            Assert.Equal(5, p1.Y);
+        }
+
+        [Fact]
+        public void CreePosition_CoordNegatives_Succes()
+        {
+            //Arrange && Act
+            Position p1 = new Position(-3, -5);
+
+            //Assert
+            Assert.Equal(-3, p1.X);
+            Assert.Equal(-5, p1.Y);
+        }
+
+        [Fact]
+        public void Deplacer_Succes()
+        {
+            //Arrange
+            Position p1 = new Position(0, 0);
+
+            //Act
+            p1.Deplacer(4, 7);
+
+            //Assert
+            Assert.Equal(4, p1.X);
+            Assert.Equal(7, p1.Y);
+        }
+
+        [Fact]
+        public void Deplacer_CoordNegatives_Succes()
+        {
+            //Arrange
+            Position p1 = new Position(0, 0);
+
+            //Act
+            p1.Deplacer(-4, -7);
+
+            //Assert
+            Assert.Equal(-4, p1.X);
+            Assert.Equal(-7, p1.Y);
+        }
+
+        [Fact]
+        public void Equals_MemeCoordonnees_RetourneTrue()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            Position p2 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals(p2);
+
+            //Assert
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void Equals_CoordonnesDifferentes_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            Position p2 = new Position(1, 2);
+
+            //Act
+            bool result = p1.Equals(p2);
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void Equals_Null_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals(null);
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void Equals_MemeReference_RetourneTrue()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals(p1);
+
+            //Assert
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void Equals_TypeDifferent_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            object autreObjet = "pas une position";
+
+            //Act
+            bool result = p1.Equals(autreObjet);
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void GetHashCode_MemeCoordonnees_MemHashCode()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            Position p2 = new Position(3, 5);
+
+            //Act && Assert
+            Assert.Equal(p1.GetHashCode(), p2.GetHashCode());
+        }
+
+        [Fact]
+        public void GetHashCode_CoordonneesDifferentes_HashCodeDifferent()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            Position p2 = new Position(1, 2);
+
+            //Act && Assert
+            Assert.NotEqual(p1.GetHashCode(), p2.GetHashCode());
+        }
+
+        [Fact]
+        public void Equals_Object_MemeCoordonnees_RetourneTrue()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            object p2 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals(p2);
+
+            //Assert
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void Equals_Object_Null_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals((object?)null);
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void Equals_Position_Null_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+
+            //Act
+            bool result = p1.Equals((Position?)null);
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void Equals_Object_MemeReference_RetourneTrue()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            object p2 = p1;
+
+            //Act
+            bool result = p1.Equals(p2);
+
+            //Assert
+            Assert.True(result);
+        }
+    }
+}

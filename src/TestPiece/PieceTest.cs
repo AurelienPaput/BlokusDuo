@@ -6,6 +6,54 @@ namespace BlokusDuoTest
     public class PieceTest
     {
         [Fact]
+        public void CreePiece_Succes()
+        {
+            //Arrange
+            Position po1 = new Position(0, 0);
+            Position po2 = new Position(0, 1);
+            Position po3 = new Position(0, 2);
+            Position po4 = new Position(0, 3);
+            Position po8 = new Position(1, 3);
+
+            //Act
+            var piece = new Piece([po1, po2, po3, po4, po8], 1, 1);
+
+            //Assert
+            Assert.Equal(1, piece.Id);
+            Assert.Equal(1, piece.Couleur);
+            Assert.Equal(5, piece.LesCellules.Count);
+        }
+
+        [Fact]
+        public void CreePiece_ListeNull_ThrowException()
+        {
+            //Arrange && Act
+            var act = () => new Piece(null, 1, 1);
+
+            //Assert
+            Assert.Throws<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public void CreePiece_CouleurInvalide_ThrowException()
+        {
+            //Arrange && Act
+            Position po1 = new Position(0, 0);
+            Position po2 = new Position(0, 1);
+            Position po3 = new Position(0, 2);
+            Position po4 = new Position(0, 3);
+            Position po8 = new Position(1, 3);
+            Position po5 = new Position(1, 0);
+            Position po6 = new Position(2, 0);
+            Position po7 = new Position(3, 0);
+            Position po9 = new Position(3, -1);
+            var act = () => new Piece([po1, po2, po3, po4, po8], 1, 546541);
+
+            //Assert
+            Assert.Throws<ArgumentException>(act);
+        }
+
+        [Fact]
         public void TournezPieceSucces()
         {
             //Arrange
@@ -32,19 +80,54 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void CreePiece_CouleurInvalide_ThrowException()
+        public void RetournerPieceSucces()
         {
-            //Arrange && Act
+            //Arrange
             Position po1 = new Position(0, 0);
             Position po2 = new Position(0, 1);
             Position po3 = new Position(0, 2);
             Position po4 = new Position(0, 3);
             Position po8 = new Position(1, 3);
-            Position po5 = new Position(1, 0);
-            Position po6 = new Position(2, 0);
-            Position po7 = new Position(3, 0);
-            Position po9 = new Position(3, -1);
-            var act = () => new Piece([po1, po2, po3, po4, po8], 1, 546541);
+            Position poMiroir2 = new Position(0, 1);
+            Position poMiroir3 = new Position(0, 2);
+            Position poMiroir4 = new Position(0, 3);
+            Position poMiroir8 = new Position(-1, 3);
+            Piece p1 = new Piece([po1, po2, po3, po4, po8], 1, 1);
+
+            //Act
+            p1.RetournerPiece();
+
+            //Assert
+            Assert.Equal(p1.LesCellules[0], po1);
+            Assert.Equal(p1.LesCellules[1], poMiroir2);
+            Assert.Equal(p1.LesCellules[2], poMiroir3);
+            Assert.Equal(p1.LesCellules[3], poMiroir4);
+            Assert.Equal(p1.LesCellules[4], poMiroir8);
+        }
+
+        [Fact]
+        public void SetCouleur_Valide_Succes()
+        {
+            //Arrange
+            Position po1 = new Position(0, 0);
+            Piece p1 = new Piece([po1], 1, 1);
+
+            //Act
+            p1.Couleur = 2;
+
+            //Assert
+            Assert.Equal(2, p1.Couleur);
+        }
+
+        [Fact]
+        public void SetCouleur_Invalide_ThrowException()
+        {
+            //Arrange
+            Position po1 = new Position(0, 0);
+            Piece p1 = new Piece([po1], 1, 1);
+
+            //Act
+            Action act = () => p1.Couleur = 99;
 
             //Assert
             Assert.Throws<ArgumentException>(act);
