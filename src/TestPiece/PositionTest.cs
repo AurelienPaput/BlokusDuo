@@ -166,22 +166,10 @@ namespace BlokusDuoTest
         {
             //Arrange
             Position p1 = new Position(3, 5);
-
+            Object? o=new Object();
+            o = null;
             //Act
-            bool result = p1.Equals((object?)null);
-
-            //Assert
-            Assert.False(result);
-        }
-
-        [Fact]
-        public void Equals_Position_Null_RetourneFalse()
-        {
-            //Arrange
-            Position p1 = new Position(3, 5);
-
-            //Act
-            bool result = p1.Equals((Position?)null);
+            bool result = p1.Equals(o);
 
             //Assert
             Assert.False(result);
@@ -199,6 +187,20 @@ namespace BlokusDuoTest
 
             //Assert
             Assert.True(result);
+        }
+
+        [Fact]
+        public void Equals_Position_AutreEstNull_RetourneFalse()
+        {
+            //Arrange
+            Position p1 = new Position(3, 5);
+            Position? p2 = null;
+
+            //Act
+            bool result = p1.Equals(p2);
+
+            //Assert
+            Assert.False(result);
         }
     }
 }
