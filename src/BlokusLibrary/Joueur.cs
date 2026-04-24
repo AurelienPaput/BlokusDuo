@@ -11,16 +11,19 @@ namespace BlokusLibrary
     /// </summary>
     public class Joueur
     {
+
+        public int _Couleur => Couleur;
+
         /// <summary>
         /// La valeur (en entier) pour différencier la couleur d'un joueur A et un joueur B.
         /// </summary>
         /// <exception cref="ArgumentException">Renvoyée si la valeur pour la couleur n'est pas correcte.</exception>
         public int Couleur
         {
-            get => Couleur;
+            get => _Couleur;
             set
             {
-                if (value != 1 || value != 2)
+                if (value != 1 && value != 2)
                 {
                     throw new ArgumentException("La valeur pour la couleur ne peut être que 1 ou 2");
                 }
@@ -45,7 +48,7 @@ namespace BlokusLibrary
         /// </summary>
         public Piece[] inventaire;
 
-        public Piece dernierePiecePosee;
+        public Piece? dernierePiecePosee;
 
         /// <summary>
         /// Constructeur de Joueur.
@@ -55,6 +58,7 @@ namespace BlokusLibrary
         {
             Couleur = couleur;
             inventaire = new Piece[21];
+            dernierePiecePosee = null;
         }
 
         /// <summary>
@@ -81,19 +85,21 @@ namespace BlokusLibrary
             Score += p.LesCellules.Count;
         }
 
-
+        /*
         public void AjouterBonus()
         {
-            if (InventaireVide() && dernierePiecePosee.Id == 1)
+
+            if (InventaireVide() && dernierePiecePosee.Id != 1)
             {
-                Score += 20;
+                Score += 15;
             }
 
             else
             {
-                Score += 15;
+                Score += 20;
             }
         }
+        */
 
     }
 }

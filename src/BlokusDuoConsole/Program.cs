@@ -1,4 +1,15 @@
-﻿/*
+﻿using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Hello World");
+    }
+
+}
+
+/*
 /// <summary>
 /// Méthode qui permet à un joueur de placer une pièce sur le plateau de jeu.
 /// </summary>
