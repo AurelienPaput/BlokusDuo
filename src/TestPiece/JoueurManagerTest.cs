@@ -4,8 +4,9 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace BlokusDuoTest
 {
-	public JoueurManagerTest()
+	public class JoueurManagerTest()
 	{
+		
 		[Fact]
 		public void Constructeur_JoueurCourant_EstJoueur1()
 		{
@@ -17,11 +18,11 @@ namespace BlokusDuoTest
 			JoueurManager manager = new JoueurManager(joueur1, joueur2);
 
 			//Assert
-			Assert.AreEqual(joueur1, manager.JoueurCourant);
+			Assert.Equal(joueur1, manager.JoueurCourant);
 		}
 
 		[Fact]
-		PublicKey void Constructeur_JoueurCourant_EstJoueur2()
+		public void Constructeur_JoueurCourant_EstJoueur2()
 		{
 			//Arrange
 			Joueur joueur1 = new Humain("Gao", 1);
