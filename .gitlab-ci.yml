@@ -1,6 +1,7 @@
 stages:
     - 🏗️build
     - 🧪tests
+    - ☢️code-analysis
 
 build :
     stage: 🏗️build
