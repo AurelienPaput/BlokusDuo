@@ -38,3 +38,4 @@ sonar_analysis :
         - dotnet sonarscanner end /d:sonar.login=$SONAR_TOKEN
     needs:
         - job: build
+
