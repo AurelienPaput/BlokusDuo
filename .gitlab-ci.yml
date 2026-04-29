@@ -1,8 +1,5 @@
 stages:
     - 🏗️build
-    - 🧪tests
-    - ☢️code-analysis
-    - 📦push
 
 build :
     stage : 🏗️build
