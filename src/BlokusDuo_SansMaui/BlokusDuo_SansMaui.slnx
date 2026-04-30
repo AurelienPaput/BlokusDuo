@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="../BlokusDuoConsole/BlokusDuoConsole.csproj" />
-  <Project Path="../BlokusLibrary/BlokusLibrary.csproj" />
-  <Project Path="../TestPiece/BlokusDuoTest.csproj" />
-</Solution>
