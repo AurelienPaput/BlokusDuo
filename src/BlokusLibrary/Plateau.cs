@@ -19,7 +19,7 @@ namespace BlokusLibrary
             plateau[4, 4] = -1;
             plateau [9, 9] = -1;
         }
-    
+    /* CHANGER ET NE PAS VERIFIER LES ADJACENTES ET LES DIAGONALE EN MEME TEMPS (adjacence => == col / diagonale => != col )
         public bool RecevoirPiece(Piece p, Position posi)
         {
             int col = p.Couleur;
@@ -33,8 +33,8 @@ namespace BlokusLibrary
 
                 if (x > 13 || x < 0 ||
                    y > 13 || y < 0)
-                   return false; //La pièce dépasse
-                
+                    return false; //La pièce dépasse
+
                 if (plateau[x, y] > 0) return false; //Une case de la pièce est occupé
             }
             foreach (Position pos in p.LesCellules) //coins
@@ -45,22 +45,22 @@ namespace BlokusLibrary
                 if (x == 0 && y == 0 && 
                    (plateau[x + 1, y] == col || plateau[x, y + 1] == col ||
                    plateau[x+1,y+1] != col))
-                   return false; // haut gauche
-                
+                    return false; // haut gauche
+
                 if (x == 13 && y == 0 && 
                    (plateau[x - 1, y] == col || plateau[x, y + 1] == col ||
-                   plateau[x-1,y+1] != col)) 
-                   return false; // haut droit
-                
+                   plateau[x - 1, y + 1] != col))
+                    return false; // haut droit
+
                 if (x == 0 && y == 13 && 
                    (plateau[x + 1, y] == col || plateau[x, y - 1] == col ||
                    plateau[x + 1, y - 1] != col))
-                   return false; // bas gauche
-                
+                    return false; // bas gauche
+
                 if (x == 13 && y == 13 && 
                    (plateau[x - 1, y] == col || plateau[x, y - 1] == col ||
                    plateau[x - 1, y - 1] != col))
-                   return false; // bas droit
+                    return false; // bas droit
             }
             foreach(Position pos in p.LesCellules) // cotés
             {
@@ -68,25 +68,25 @@ namespace BlokusLibrary
                 int y = posi.Y + pos.Y;
                 if (x >= 1 && x <= 12 && y == 0 && 
                    (plateau[x - 1, y] == col || plateau[x + 1, y] == col || 
-                   plateau[x, y + 1] == col || plateau[x - 1, y + 1] != col || 
-                   plateau[x + 1, y + 1] != col)) 
-                   return false;//Horizontal haut
+                   plateau[x, y + 1] == col || plateau[x - 1, y + 1] != col ||
+                   plateau[x + 1, y + 1] != col))
+                    return false;//Horizontal haut
                 if (x >= 1 && x <= 12 && y == 13 && 
                    (plateau[x - 1, y] == col || plateau[x + 1, y] == col || 
-                   plateau[x, y - 1] == col || plateau[x - 1, y - 1] != col || 
-                   plateau[x + 1, y - 1] != col)) 
-                   return false;//Horizontal bas
+                   plateau[x, y - 1] == col || plateau[x - 1, y - 1] != col ||
+                   plateau[x + 1, y - 1] != col))
+                    return false;//Horizontal bas
 
                 if (x == 0 && y >= 1 && y <= 12 && 
                    (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
                    plateau[x + 1, y] == col || plateau[x + 1, y - 1] != col ||
                    plateau[x + 1, y + 1] != col))
-                   return false;//Verticale gauche
-                if (x == 13 && y >= 1 && y <= 12 && 
+                    return false;//Verticale gauche
+                if (x == 13 && y >= 1 && y <= 12 &&
                    (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
                    plateau[x - 1, y] == col || plateau[x - 1, y - 1] != col ||
-                   plateau[x - 1, y + 1] != col)) 
-                   return false;//Verticale droite
+                   plateau[x - 1, y + 1] != col))
+                    return false;//Verticale droite
             }
             foreach (Position pos in p.LesCellules) // cas général
             {
@@ -107,5 +107,6 @@ namespace BlokusLibrary
             }
             return true;
         }
+    */
     }
 }
