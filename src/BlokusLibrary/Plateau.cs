@@ -25,19 +25,87 @@ namespace BlokusLibrary
             int col = p.Couleur;
 
             if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false; //Place une pièce en dehors du plateau
-            if (plateau[posi.X, posi.Y] >= 0) return false; //Centre occupé
+            if (plateau[posi.X, posi.Y] > 0) return false; //Centre occupé
             foreach(Position pos in p.LesCellules)
-            {
-                if (posi.X + pos.X > 13 || posi.X + pos.X < 0 || posi.Y + pos.Y > 13 || posi.Y + pos.Y < 0) return false; //La pièce dépasse
-                if (plateau[posi.X + pos.X, posi.Y + pos.Y] >= 0) return false; //Une case de la pièce est occupé
-            }
-            foreach (Position pos in p.LesCellules)
             {
                 int x = posi.X + pos.X;
                 int y = posi.Y + pos.Y;
-                //if (x == 0 && y == 0 && (plateau || ))
+
+                if (x > 13 || x < 0 ||
+                   y > 13 || y < 0)
+                   return false; //La pièce dépasse
+                
+                if (plateau[x, y] > 0) return false; //Une case de la pièce est occupé
             }
-            return false;
+            foreach (Position pos in p.LesCellules) //coins
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+                
+                if (x == 0 && y == 0 && 
+                   (plateau[x + 1, y] == col || plateau[x, y + 1] == col ||
+                   plateau[x+1,y+1] != col))
+                   return false; // haut gauche
+                
+                if (x == 13 && y == 0 && 
+                   (plateau[x - 1, y] == col || plateau[x, y + 1] == col ||
+                   plateau[x-1,y+1] != col)) 
+                   return false; // haut droit
+                
+                if (x == 0 && y == 13 && 
+                   (plateau[x + 1, y] == col || plateau[x, y - 1] == col ||
+                   plateau[x + 1, y - 1] != col))
+                   return false; // bas gauche
+                
+                if (x == 13 && y == 13 && 
+                   (plateau[x - 1, y] == col || plateau[x, y - 1] == col ||
+                   plateau[x - 1, y - 1] != col))
+                   return false; // bas droit
+            }
+            foreach(Position pos in p.LesCellules) // cotés
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+                if (x >= 1 && x <= 12 && y == 0 && 
+                   (plateau[x - 1, y] == col || plateau[x + 1, y] == col || 
+                   plateau[x, y + 1] == col || plateau[x - 1, y + 1] != col || 
+                   plateau[x + 1, y + 1] != col)) 
+                   return false;//Horizontal haut
+                if (x >= 1 && x <= 12 && y == 13 && 
+                   (plateau[x - 1, y] == col || plateau[x + 1, y] == col || 
+                   plateau[x, y - 1] == col || plateau[x - 1, y - 1] != col || 
+                   plateau[x + 1, y - 1] != col)) 
+                   return false;//Horizontal bas
+
+                if (x == 0 && y >= 1 && y <= 12 && 
+                   (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
+                   plateau[x + 1, y] == col || plateau[x + 1, y - 1] != col ||
+                   plateau[x + 1, y + 1] != col))
+                   return false;//Verticale gauche
+                if (x == 13 && y >= 1 && y <= 12 && 
+                   (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
+                   plateau[x - 1, y] == col || plateau[x - 1, y - 1] != col ||
+                   plateau[x - 1, y + 1] != col)) 
+                   return false;//Verticale droite
+            }
+            foreach (Position pos in p.LesCellules) // cas général
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+
+                if (plateau[x, y - 1] == col || plateau[x + 1, y] == col ||
+                   plateau[x, y + 1] == col || plateau[x - 1, y] == col ||
+                   plateau[x - 1, y - 1] != col || plateau[x + 1, y - 1] != col ||
+                   plateau[x - 1, y + 1] != col || plateau[x + 1, y + 1] != col)
+                   return false;
+            }
+            foreach (Position pos in p.LesCellules) //placement vide
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+                plateau[x,y] = col;
+            }
+            return true;
         }
     }
 }
