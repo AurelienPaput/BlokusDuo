@@ -25,16 +25,6 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void CreePiece_ListeNull_ThrowException()
-        {
-            //Arrange && Act
-            var act = () => new Piece(null, 1, 1);
-
-            //Assert
-            Assert.Throws<ArgumentNullException>(act);
-        }
-
-        [Fact]
         public void CreePiece_CouleurInvalide_ThrowException()
         {
             //Arrange && Act

@@ -15,13 +15,21 @@ namespace BlokusLibrary
         /// <exception cref="ArgumentException">Thrown if the X coordinate given is negative. </exception>
         /// 
 
-        private int x;
-        public int X { get; private set; }
+        private int _x;
+        public int X 
+        {  
+            get => _x; 
+            set => _x = value;
+        }
         /// <summary>
         /// Y coordinate of the position.
         /// </summary>
-        private int y;
-        public int Y { get; private set; }
+        private int _y;
+        public int Y
+        {
+            get => _y;
+            set => _y = value;
+        }
         /// <summary>
         /// Constructor of the Position.
         /// </summary>
@@ -29,8 +37,8 @@ namespace BlokusLibrary
         /// <param name="y">Y coordinate of the position.</param>
         public Position(int x, int y)
         {
-            X = x;
-            Y = y;
+            this._x = x;
+            this._y = y;
         }
 
         public void Deplacer(int newX, int newY)

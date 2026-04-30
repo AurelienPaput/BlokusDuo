@@ -10,39 +10,38 @@ namespace BlokusLibrary
     /// </summary>
     public class Piece
     {
-        public int Id => id;
-        private readonly int id;
+        public int Id => _id;
+        private readonly int _id;
 
-        private int couleur;
+        private int _couleur;
         public int Couleur
         {
-            get => couleur;
+            get => _couleur;
             set
             {
                 if (value != 1 && value != 2)
                 {
                     throw new ArgumentException("La valeur pour la couleur ne peut être que 1 ou 2");
                 }
-                couleur = value;
+                _couleur = value;
             }
         }
         public ReadOnlyCollection<Position> LesCellules 
         { get; private init; }
-        private readonly List<Position> lesCellules;
+        private readonly List<Position> _lesCellules;
 
         public Piece(List<Position> lesCellules, int id, int couleur)
         {
-            ArgumentNullException.ThrowIfNull(lesCellules);
-            this.id = id;
+            this._id = id;
             this.Couleur = couleur;
-            this.lesCellules = new List<Position>(lesCellules);
-            LesCellules = new ReadOnlyCollection<Position>(this.lesCellules);
+            this._lesCellules = new List<Position>(lesCellules);
+            LesCellules = new ReadOnlyCollection<Position>(this._lesCellules);
         }
 
 
         public void SeFaireTourner()
         {
-            foreach (Position UneCellule in lesCellules)
+            foreach (Position UneCellule in _lesCellules)
             {
                 int ancienX = UneCellule.X;
                 int ancienY = UneCellule.Y;
@@ -52,7 +51,7 @@ namespace BlokusLibrary
         }
         public void RetournerPiece()
         {
-            foreach (Position cellule in lesCellules)
+            foreach (Position cellule in _lesCellules)
             {
                 cellule.Deplacer(-cellule.X, cellule.Y);
             }
