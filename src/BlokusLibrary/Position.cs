@@ -21,7 +21,7 @@ namespace BlokusLibrary
         /// Y coordinate of the position.
         /// </summary>
         private int y;
-        public int Y { get; private set; }
+        public int Y { get => y; private set; }
         /// <summary>
         /// Constructor of the Position.
         /// </summary>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -12,43 +13,51 @@ namespace BlokusLibrary
     public class Joueur
     {
 
-        public int _Couleur => Couleur;
 
+        private int _couleur;
         /// <summary>
         /// La valeur (en entier) pour différencier la couleur d'un joueur A et un joueur B.
         /// </summary>
         /// <exception cref="ArgumentException">Renvoyée si la valeur pour la couleur n'est pas correcte.</exception>
         public int Couleur
         {
-            get => _Couleur;
+            get => _couleur;
             set
             {
                 if (value != 1 && value != 2)
                 {
                     throw new ArgumentException("La valeur pour la couleur ne peut être que 1 ou 2");
                 }
-                Couleur = value;
+                _couleur = value;
             }
         }
+
 
         /// <summary>
         /// Le score actuel du joueur.
         /// </summary>
+        private int _score;
         public int Score
         {
-            get => Score;
-            set
-            {
-                Score = -89;
-            }
+            get => _score;
+            set => _score = value;
         }
 
         /// <summary>
         /// L'inventaire de pièces du joueur.
         /// </summary>
-        public Piece[] inventaire;
+        public ReadOnlyCollection<Piece> Inventaire
+        { get; private init; }
+        private readonly List<Piece> inventaire;
 
-        public Piece? dernierePiecePosee;
+        private Piece _dernierePiecePosee;
+        public Piece DernierePiecePosee
+        {
+            get => _dernierePiecePosee;
+            set => _dernierePiecePosee = value;
+            
+        }
+
 
         /// <summary>
         /// Constructeur de Joueur.
@@ -56,9 +65,13 @@ namespace BlokusLibrary
         /// <param name="couleur">Couleur du joueur.</param>
         public Joueur(int couleur)
         {
-            Couleur = couleur;
-            inventaire = new Piece[21];
-            dernierePiecePosee = null;
+            this.Couleur = couleur;
+            this._score = -89;
+            this.inventaire = new List<Piece>(inventaire); //[A FAIRE] -> Faire en sorte de creer l'inventaire avec toutes les pieces de base.
+            Inventaire = new ReadOnlyCollection<Piece>(this.inventaire);
+
+            Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.
+            _dernierePiecePosee = new Piece([po1], Couleur, -1);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
         /// <summary>
@@ -67,7 +80,7 @@ namespace BlokusLibrary
         /// <returns>Renvoie true si l'inventaire est vide, false sinon.</returns>
         public bool InventaireVide()
         {
-            if (inventaire == null || inventaire.Length == 0)
+            if (inventaire.Count == 0)
             {
                 return true;
             }
@@ -85,24 +98,30 @@ namespace BlokusLibrary
             Score += p.LesCellules.Count;
         }
 
-        /*
+        /// <summary>
+        /// Méthode pour ajouter un bonus en toute fin de partie.
+        /// </summary>
         public void AjouterBonus()
         {
-
-            if (InventaireVide() && dernierePiecePosee.Id != 1)
+            if(DernierePiecePosee.Id == -1)
+            {
+                return;
+            }
+            if (!InventaireVide())
+            {
+                return;
+            }
+            if (InventaireVide() && DernierePiecePosee.Id != 1)
             {
                 Score += 15;
             }
 
-            else
+            if(InventaireVide() && DernierePiecePosee.Id == 1)
             {
                 Score += 20;
             }
         }
-        */
+
 
     }
 }
-
-
-

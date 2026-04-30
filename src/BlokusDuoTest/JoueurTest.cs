@@ -15,5 +15,25 @@ namespace BlokusDuoTest
             Assert.Equal(1, j1.Couleur);
         }
 
+        [Fact]
+        public void Creation_Joueur_CouleurInvalide()
+        {
+            //Arrange && Act
+            var act = () => new Joueur(3);
+
+            //Assert
+            Assert.Throws<ArgumentException>(act);
+
+        }
+
+        [Fact]
+        public void Inventaire_Vide()
+        {
+            //Arrange
+            
+            //Act
+
+            //Asser
+        }
     }
 }
