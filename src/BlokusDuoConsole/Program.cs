@@ -8,6 +8,25 @@
 /// Méthode qui permet à un joueur de placer une pièce sur le plateau de jeu.
 /// </summary>
 /// <param name="p">La pièce p que le joueur veut placer.</param>
+/// 
+
+public void AfficherPlateau()
+        {
+            Console.WriteLine("+---------------------------+");
+            for (int ligne = 0; ligne < plateau.GetLength(0); ligne++)
+            {
+                Console.Write("|");
+                for (int colonne = 0; colonne < plateau.GetLength(1); colonne++)
+                {
+                    if (plateau[ligne, colonne] == -1) Console.Write("o|");
+                    if (plateau[ligne, colonne] == 0) Console.Write(" |");
+                }
+                Console.WriteLine();
+                Console.WriteLine("+---------------------------+");
+            }
+
+        }
+
 void Placer(Piece p)
 {
     if (InventaireVide())
