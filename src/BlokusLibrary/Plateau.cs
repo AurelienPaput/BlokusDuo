@@ -13,30 +13,15 @@ namespace BlokusLibrary
         int[,] plateau;
         bool estBloque=false;
 
+        public delegate void PlateauModifie(Plateau plateau);
+        public event PlateauModifie? OnPlateauModifie;
         public Plateau()
         {
             plateau = new int[14, 14];
             plateau[4, 4] = -1;
-            plateau [9, 9] = -1;
+            plateau[9, 9] = -1;
         }
-        public void AfficherPlateau()
-        {
-            Console.WriteLine("+---------------------------+");
-            for (int ligne = 0; ligne < plateau.GetLength(0); ligne++)
-            {
-                Console.Write("|");
-                for (int colonne = 0; colonne < plateau.GetLength(1); colonne++)
-                {
-                    if (plateau[ligne, colonne] == -1) Console.Write("o|");
-                    if (plateau[ligne, colonne] == 0) Console.Write(" |");
-                    if (plateau[ligne, colonne] == 1) Console.Write("X|");
-                    if (plateau[ligne, colonne] == 2) Console.Write("Y|");
-                }
-                Console.WriteLine();
-                Console.WriteLine("+---------------------------+");
-            }
-
-        }
+    }
         /* CHANGER ET NE PAS VERIFIER LES ADJACENTES ET LES DIAGONALE EN MEME TEMPS (adjacence => == col / diagonale => != col )
             public bool RecevoirPiece(Piece p, Position posi)
             {
@@ -134,4 +119,3 @@ namespace BlokusLibrary
             }
         */
     }
-}
