@@ -67,13 +67,46 @@ namespace BlokusLibrary
         {
             this.Couleur = couleur;
             this._score = -89;
-            this.inventaire = new List<Piece>(inventaire); //[A FAIRE] -> Faire en sorte de creer l'inventaire avec toutes les pieces de base.
+            //pièce de 1 cellule
+            Piece p1 = new Piece([new Position(0, 0)], 1,couleur);
+
+            //pièce de 2 cellule
+            Piece p2 = new Piece([new Position(0, 0),new Position(0, 1)], 2, couleur);
+
+            //pièce de 3 cellule
+            Piece p3 = new Piece([new Position(0, -1),new Position(0, 0), new Position(0, 1)], 3, couleur);
+            Piece p4 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, 1)], 4, couleur);
+
+            //pièce de 4 cellule
+            Piece p5 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, 1), new Position(0, 2)], 5, couleur);
+            Piece p6 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(2, 0)], 6, couleur);
+            Piece p7 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(-1, 0)], 7, couleur);
+            Piece p8 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(1, 1)], 8, couleur);
+            Piece p9 = new Piece([new Position(0, 0), new Position(-1, 1), new Position(1, 0), new Position(0, 1)], 9, couleur);
+
+            //pièce de 5 cellule
+            Piece p10 = new Piece([new Position(0, 0), new Position(0, 1), new Position(0, 2), new Position(0, -1), new Position(0, -2)], 10, couleur);
+            Piece p11 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(0, 1), new Position(0, 2), new Position(0, 3)], 11, couleur);
+            Piece p12 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(-1, -1), new Position(0, 1), new Position(0, 2)], 12, couleur);
+            Piece p13 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(-1, -1), new Position(0, 1), new Position(0, -1)], 13, couleur);
+            Piece p14 = new Piece([new Position(0, 0), new Position(0, -1), new Position(-1, -1), new Position(0, 1), new Position(-1, 1)], 14, couleur);
+            Piece p15 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, -2), new Position(1, 0), new Position(0, 1)], 15, couleur);
+            Piece p16 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(1, 0), new Position(0, 1), new Position(0, 2)], 16, couleur);
+            Piece p17 = new Piece([new Position(0, 0), new Position(0, 1), new Position(0, 2), new Position(1, 0), new Position(2, 0)], 17, couleur);
+            Piece p18 = new Piece([new Position(0, 0), new Position(0, 1), new Position(-1, 1), new Position(1, 0), new Position(1, -1)], 18, couleur);
+            Piece p19 = new Piece([new Position(0, 0), new Position(1, 0), new Position(1, -1), new Position(-1, 0), new Position(-1, 1)], 19, couleur);
+            Piece p20 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, -1), new Position(-1, 0), new Position(-1, 1)], 20, couleur);
+            Piece p21 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, -1), new Position(-1, 0), new Position(0, 1)], 21, couleur);
+
+
+            this.inventaire = new List<Piece>([p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21]);
             Inventaire = new ReadOnlyCollection<Piece>(this.inventaire);
 
             Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.
             _dernierePiecePosee = new Piece([po1], Couleur, -1);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
+       
         /// <summary>
         /// Méthode qui vérifie si l'inventaire de pièces du joueur est vide ou non.
         /// </summary>
