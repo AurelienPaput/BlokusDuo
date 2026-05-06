@@ -27,10 +27,23 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void Inventaire_Vide()
+        public void Inventaire_NonVide()
         {
             //Arrange && Act
             var j1 = new Joueur(1);
+
+            //Assert
+            Assert.False(j1.InventaireVide());
+        }
+
+        [Fact]
+        public void Inventaire_Vide()
+        {
+            ////Arrange
+            var j1 = new Joueur(1);
+
+            //Act
+            
 
             //Assert
             Assert.True(j1.InventaireVide());
