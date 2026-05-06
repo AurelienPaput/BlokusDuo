@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BlokusLibrary
+{
+    public class Bot : Joueur
+    {
+
+        /// <summary>
+        /// Constructeur du Joueur Bot.
+        /// </summary>
+        /// <param name="couleur"></param>
+        public Bot(int couleur)
+            : base(couleur) 
+        {}
+
+
+        /// <summary>
+        /// Méthode qui permet au Joueur Bot de jouer un Tour (algorithme basique qui teste tout les possibilités de 
+        /// </summary>
+        /// <param name="plat"></param>
+        public void jouerUnTour(Plateau plat)
+        {
+            foreach (Piece piece in Inventaire)
+            {
+                for (int x = 0; x < plat.plateau.GetLength(0); x++)
+                {
+                    for(int y = 0; y < plat.plateau.GetLength(1); y++)
+                    {
+                        plat.RecevoirPiece(piece,new Position(x,y));
+                    }
+                }
+            }
+        }  
+        
+    }
+}
