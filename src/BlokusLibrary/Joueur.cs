@@ -67,7 +67,7 @@ namespace BlokusLibrary
         {
             this.Couleur = couleur;
             this._score = -89;
-            this.inventaire = new List<Piece>(inventaire); //[A FAIRE] -> Faire en sorte de creer l'inventaire avec toutes les pieces de base.
+            this.inventaire = new List<Piece>(); //[A FAIRE] -> Faire en sorte de creer l'inventaire avec toutes les pieces de base.
             Inventaire = new ReadOnlyCollection<Piece>(this.inventaire);
 
             Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.

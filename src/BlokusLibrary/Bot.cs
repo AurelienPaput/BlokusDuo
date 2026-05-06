@@ -20,6 +20,8 @@ namespace BlokusLibrary
         /// Méthode qui permet au Joueur Bot de jouer un Tour (algorithme basique qui teste tout les possibilités de 
         /// </summary>
         /// <param name="plat"></param>
+        
+        /* Code commenté tant que Plateau n'est pas bon
         public void jouerUnTour(Plateau plat)
         {
             foreach (Piece piece in Inventaire)
@@ -32,7 +34,8 @@ namespace BlokusLibrary
                     }
                 }
             }
-        }  
+        } 
+        */
         
     }
 }

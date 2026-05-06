@@ -29,11 +29,11 @@ namespace BlokusDuoTest
         [Fact]
         public void Inventaire_Vide()
         {
-            //Arrange
-            
-            //Act
+            //Arrange && Act
+            var j1 = new Joueur(1);
 
-            //Asser
+            //Assert
+            Assert.True(j1.InventaireVide());
         }
     }
 }
