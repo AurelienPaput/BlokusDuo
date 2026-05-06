@@ -136,14 +136,35 @@ public class Program
 
 
         // boucle de jeu
+        /*
+ 
+        plateau.PlateauModifie += plateau.AfficherPlateau;
+        LancerPartie(plateau, joueurManager);               //On abonnes l'affichage a cet événement avant d'appler LancerPartie.
 
         static void LancerPartie(Plateau plateau, JoueurManager joueurManager)
         {
-            //pas fait j'en peux plus      
-        }
+            while (true)
+            {
+                Joueur joueurActuel = joueurManager.JoueurCourant;
+                if (joueurManager.EstBlocke(plateau))
+                {
+                    Console.WriteLine($"{joueurActuel} ne peut plus jouer !");
+                    joueurManager.ChangerDeJoueur(joueurManager.Joueur2);
 
+                    if (joueurManager.EstBlocke(plateau){
+                        Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
+                        AfficherResultats();
+                        break;
+                    }
+                    continue;
+                }
+                Console.WriteLine($"\nC'est au tour de : {joueurActuel}");
+                joueurActuel.Placer(null);
+                joueurManager.ChangerDeJoueur(joueurManager.Joueur2);
+            }
 
-        // résultat
+        */
+            // résultat
 
         static void AfficherResultats(JoueurManager joueurManager)
         {
