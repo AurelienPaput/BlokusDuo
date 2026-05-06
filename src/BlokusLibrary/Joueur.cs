@@ -48,7 +48,7 @@ namespace BlokusLibrary
         /// </summary>
         public ReadOnlyCollection<Piece> Inventaire
         { get; private init; }
-        private readonly List<Piece> inventaire;
+        protected readonly List<Piece> inventaire;
 
         private Piece _dernierePiecePosee;
         public Piece DernierePiecePosee
@@ -105,6 +105,23 @@ namespace BlokusLibrary
             Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.
             _dernierePiecePosee = new Piece([po1], -1, Couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
+        
+        /// <summary>
+        /// Une méthode pour retirer une pièce de la liste des pièces
+        /// </summary>
+        /// <param name="p"></param>
+        /// <returns></returns>
+        protected bool RetirerPiece(Piece p)
+        {   
+            if (Inventaire.Contains(p)){
+                inventaire.Remove(p);
+                return true;
+            }
+            return false;
+            
+        }
+
+
 
        
         /// <summary>
