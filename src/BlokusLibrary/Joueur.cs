@@ -8,7 +8,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace BlokusLibrary
 {
     /// <summary>
-    /// Un joueur du jeu
+    /// Un Joueur du jeu.
     /// </summary>
     public class Joueur
     {
@@ -16,7 +16,7 @@ namespace BlokusLibrary
 
         private int _couleur;
         /// <summary>
-        /// La valeur (en entier) pour différencier la couleur d'un joueur A et un joueur B.
+        /// La valeur (en entier) pour différencier la couleur d'un Joueur A et un Joueur B.
         /// </summary>
         /// <exception cref="ArgumentException">Renvoyée si la valeur pour la couleur n'est pas correcte.</exception>
         public int Couleur
@@ -33,10 +33,11 @@ namespace BlokusLibrary
         }
 
 
-        /// <summary>
-        /// Le score actuel du joueur.
-        /// </summary>
+        
         private int _score;
+        /// <summary>
+        /// Le score actuel du Joueur.
+        /// </summary>
         public int Score
         {
             get => _score;
@@ -44,13 +45,16 @@ namespace BlokusLibrary
         }
 
         /// <summary>
-        /// L'inventaire de pièces du joueur.
+        /// L'inventaire de pièces du Joueur.
         /// </summary>
         public ReadOnlyCollection<Piece> Inventaire
         { get; private init; }
         protected readonly List<Piece> inventaire;
 
         private Piece _dernierePiecePosee;
+        /// <summary>
+        /// La dernière pièce posée par le Joueur.
+        /// </summary>
         public Piece DernierePiecePosee
         {
             get => _dernierePiecePosee;
@@ -107,10 +111,10 @@ namespace BlokusLibrary
         }
         
         /// <summary>
-        /// Une méthode pour retirer une pièce de la liste des pièces
+        /// Une méthode pour retirer une pièce de l'inventaire.
         /// </summary>
-        /// <param name="p"></param>
-        /// <returns></returns>
+        /// <param name="p">La pièce que l'on veut supprimer.</param>
+        /// <returns>Renvoie True si la pièce à été retirée, false sinon.</returns>
         protected bool RetirerPiece(Piece p)
         {   
             if (Inventaire.Contains(p)){
@@ -125,7 +129,7 @@ namespace BlokusLibrary
 
        
         /// <summary>
-        /// Méthode qui vérifie si l'inventaire de pièces du joueur est vide ou non.
+        /// Méthode qui vérifie si l'inventaire de pièces du Joueur est vide ou non.
         /// </summary>
         /// <returns>Renvoie true si l'inventaire est vide, false sinon.</returns>
         public bool InventaireVide()

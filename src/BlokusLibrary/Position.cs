@@ -5,34 +5,39 @@ using System.Text;
 namespace BlokusLibrary
 {
     /// <summary>
-    /// A position with X and Y coordinates.
+    /// Une position avec des coordonées X (Longueur) et Y(Hauteur).
     /// </summary>
     public class Position : IEquatable<Position>
     {
-        /// <summary>
-        /// X coordinate of the position.
-        /// </summary>
-        /// <exception cref="ArgumentException">Thrown if the X coordinate given is negative. </exception>
-        /// 
-
         private int x;
+
+        /// <summary>
+        /// La coordonnée X (Longueur) de la position.
+        /// </summary>
         public int X { get; private set; }
-        /// <summary>
-        /// Y coordinate of the position.
-        /// </summary>
+        
         private int y;
-        public int Y { get => y; private set; }
         /// <summary>
-        /// Constructor of the Position.
+        /// La coordonée Y (Hauteur) de la position.
         /// </summary>
-        /// <param name="x">X coordinate of the position.</param>
-        /// <param name="y">Y coordinate of the position.</param>
+        public int Y { get => y; private set; }
+
+        /// <summary>
+        /// Constructeur de la position.
+        /// </summary>
+        /// <param name="x">Coordonée X de la position.</param>
+        /// <param name="y">Coordonée Y de la position.</param>
         public Position(int x, int y)
         {
             X = x;
             Y = y;
         }
 
+        /// <summary>
+        /// Méthode pour déplacer la position X et Y de la pièce.
+        /// </summary>
+        /// <param name="newX"> Nouvelle position X.</param>
+        /// <param name="newY"> Nouvelle position Y.</param>
         public void Deplacer(int newX, int newY)
         {
             X = newX;
