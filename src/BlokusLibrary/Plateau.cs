@@ -92,21 +92,35 @@ namespace BlokusLibrary
                    plateau[x, y + 1] == col || plateau[x - 1, y] == col)
                     return false;
             }
-
-            //recherche diagonale
+            //case départ
             foreach (Position pos in p.LesCellules)
             {
                 int x = posi.X + pos.X;
                 int y = posi.Y + pos.Y;
-                if (x == 0 && y == 0 && plateau[x + 1, y + 1] == col) diag = true; //haut gauche
-                if (x == 13 && y == 0 && plateau[x + 1, y + 1] == col) diag = true ; //haut droit
-                if (x == 0 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas gauche
-                if (x == 13 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas droit
-                if (diag == true) break;
+                if (plateau[x,y] == -1 )
+                {
+                    diag = true;
+                    break;
+                }
             }
+            //recherche diagonale
             if (diag == false)
             {
-                foreach (Position pos in p.LesCellules)
+                foreach (Position pos in p.LesCellules) //coins
+                {
+                    int x = posi.X + pos.X;
+                    int y = posi.Y + pos.Y;
+                    if (x == 0 && y == 0 && plateau[x + 1, y + 1] == col) diag = true; //haut gauche
+                    if (x == 13 && y == 0 && plateau[x + 1, y + 1] == col) diag = true ; //haut droit
+                    if (x == 0 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas gauche
+                    if (x == 13 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas droit
+                    if (diag == true) break;
+                }
+            }
+
+            if (diag == false)
+            {
+                foreach (Position pos in p.LesCellules) // cotés
                 {
                     int x = posi.X + pos.X;
                     int y = posi.Y + pos.Y;
@@ -127,7 +141,7 @@ namespace BlokusLibrary
             }
             if (diag == false)
             {
-                foreach (Position pos in p.LesCellules )
+                foreach (Position pos in p.LesCellules ) // cas général
                 {
                     int x = posi.X + pos.X;
                     int y = posi.Y + pos.Y;
