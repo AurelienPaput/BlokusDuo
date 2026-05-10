@@ -115,7 +115,7 @@ namespace BlokusLibrary
         /// </summary>
         /// <param name="p">La pièce que l'on veut supprimer.</param>
         /// <returns>Renvoie True si la pièce à été retirée, false sinon.</returns>
-        protected bool RetirerPiece(Piece p)
+        public bool RetirerPiece(Piece p)
         {   
             if (Inventaire.Contains(p)){
                 inventaire.Remove(p);

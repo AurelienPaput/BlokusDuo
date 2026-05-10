@@ -39,14 +39,36 @@ namespace BlokusDuoTest
         [Fact]
         public void Inventaire_Vide()
         {
-            ////Arrange
+            //Arrange
             var j1 = new Joueur(1);
 
             //Act
-            
+            List<Piece> test = new List<Piece>();
+            foreach (Piece p in j1.Inventaire)
+            {
+                test.Add(p);
+            }
+
+            foreach(Piece p in test)
+            {
+                j1.RetirerPiece(p);
+            }
 
             //Assert
             Assert.True(j1.InventaireVide());
+        }
+
+        [Fact]
+        public void ModificationScore()
+        {
+            //Arrange
+            var j1 = new Joueur(1);
+
+            //Act 
+            j1.ModifierScore(j1.Inventaire[0]);
+
+            //Assert
+            Assert.Equal(-88, j1.Score);
         }
     }
 }
