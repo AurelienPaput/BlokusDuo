@@ -39,7 +39,7 @@ namespace BlokusLibrary
             {
                 return true;
             }
-            foreach (Piece piece in JoueurCourant.inventaire)
+            foreach (Piece piece in JoueurCourant.Inventaire)
             {
                 for(int x = 0; x < 14; x++)
                 {

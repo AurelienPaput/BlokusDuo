@@ -61,21 +61,42 @@ public class Program
         }
     }
 
-    public void AfficherPlateau()
+    public static void AfficherPlateau(Plateau plateau)
     {
         Console.WriteLine("+---------------------------+");
-        for (int ligne = 0; ligne < plateau.GetLength(0); ligne++)
+        for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
         {
             Console.Write("|");
-            for (int colonne = 0; colonne < plateau.GetLength(1); colonne++)
+            for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
             {
-                if (plateau[ligne, colonne] == -1) Console.Write("o|");
-                if (plateau[ligne, colonne] == 0) Console.Write(" |");
+                int val = plateau.plateau[ligne, colonne];
+
+                if (val == 1)
+                {
+                    Console.BackgroundColor = ConsoleColor.DarkYellow; // orange approx
+                    Console.Write("  ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == 2)
+                {
+                    Console.BackgroundColor = ConsoleColor.Magenta; // violet approx
+                    Console.Write("  ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == -1)
+                {
+                    Console.Write("o|");
+                }
+                else
+                {
+                    Console.Write(" |");
+                }
             }
             Console.WriteLine();
             Console.WriteLine("+---------------------------+");
         }
-
     }
     /// <summary>
     /// Menu paramètres accessible en cours de partie.
@@ -113,7 +134,7 @@ public class Program
         Console.Clear();
 
         Console.Write("Entrez le pseudonyme du Joueur 1 : ");
-        string? pseudo1 = Console.ReadLine();
+        string pseudo1 = Console.ReadLine();
         Humain joueur1 = new Humain(pseudo1, 1);
 
         Joueur joueur2;
@@ -125,7 +146,7 @@ public class Program
         else
         {
             Console.Write("Entrez le pseudonyme du Joueur 2 : ");
-            string? pseudo2 = Console.ReadLine();
+            string pseudo2 = Console.ReadLine();
             joueur2 = new Humain(pseudo2, 2);
         }
 
@@ -136,68 +157,65 @@ public class Program
 
 
         // boucle de jeu
-        /*
- 
-        plateau.PlateauModifie += plateau.AfficherPlateau;
-        LancerPartie(plateau, joueurManager);               //On abonnes l'affichage a cet événement avant d'appler LancerPartie.
+
+
+        plateau.OnPlateauModifie += AfficherPlateau;
+        LancerPartie(plateau, joueurManager);
 
         static void LancerPartie(Plateau plateau, JoueurManager joueurManager)
         {
             while (true)
             {
-                Joueur joueurActuel = joueurManager.JoueurCourant;
                 if (joueurManager.EstBlocke(plateau))
                 {
-                    Console.WriteLine($"{joueurActuel} ne peut plus jouer !");
-                    joueurManager.ChangerDeJoueur(joueurManager.Joueur2);
+                    Console.WriteLine($"{joueurManager.JoueurCourant} ne peut plus jouer !");
+                    joueurManager.ChangerDeJoueur();
 
-                    if (joueurManager.EstBlocke(plateau){
+                    if (joueurManager.EstBlocke(plateau))
+                    {
                         Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
-                        AfficherResultats();
+                        AfficherResultats(joueurManager);
                         break;
                     }
                     continue;
                 }
-                Console.WriteLine($"\nC'est au tour de : {joueurActuel}");
-                joueurActuel.Placer(null);
-                joueurManager.ChangerDeJoueur(joueurManager.Joueur2);
+                Console.WriteLine($"\nC'est au tour de : {joueurManager.JoueurCourant}");
+                joueurManager.JoueurCourant.JouerUnTour();//joue un tour
+                joueurManager.ChangerDeJoueur();
             }
 
-        */
             // résultat
 
-        static void AfficherResultats(JoueurManager joueurManager)
-        {
-            Joueur j1 = joueurManager.JoueurCourant;
-            Joueur j2 = joueurManager.Joueur2;
-
-            j1.AjouterBonus();
-            j2.AjouterBonus();
-
-            string nomJ1 = j1 is Humain h1 ? h1.Pseudonyme : "Bot";
-            string nomJ2 = j2 is Humain h2 ? h2.Pseudonyme : "Bot";
-
-            Console.Clear();
-            Console.WriteLine("=== RESULTATS ===");
-            Console.WriteLine($"Joueur 1 - Score :{j1.Score}");
-            Console.WriteLine($"Joueur 2 - Score :{j2.Score}");
-
-            if (j1.Score > j2.Score)
+            static void AfficherResultats(JoueurManager joueurManager)
             {
-                Console.WriteLine($"{j1.Score} a gagné !");
-            }
-            else if (j2.Score > j1.Score)
-            {
-                Console.WriteLine($"{j2.Score}a gagné !");
-            }
-            else
-            {
-                Console.WriteLine("Egalité !");
-            }
+                joueurManager.Joueur1.AjouterBonus();
+                joueurManager.Joueur2.AjouterBonus();
 
-            Console.WriteLine("\nAppuyer sur une touche pour revenir au menu...");
-            Console.ReadKey();
-            AfficherMenuEntree();
+                string nomJ1 = joueurManager.Joueur1 is Humain h1 ? h1.Pseudonyme : "Bot";
+                string nomJ2 = joueurManager.Joueur2 is Humain h2 ? h2.Pseudonyme : "Bot";
+
+                Console.Clear();
+                Console.WriteLine("=== RESULTATS ===");
+                Console.WriteLine($"Joueur 1 - Score :{joueurManager.Joueur1.Score}");
+                Console.WriteLine($"Joueur 2 - Score :{joueurManager.Joueur2.Score}");
+
+                if (joueurManager.Joueur1.Score > joueurManager.Joueur2.Score)
+                {
+                    Console.WriteLine($"{joueurManager.Joueur1.Score} a gagné !");
+                }
+                else if (joueurManager.Joueur2.Score > joueurManager.Joueur1.Score)
+                {
+                    Console.WriteLine($"{joueurManager.Joueur2.Score}a gagné !");
+                }
+                else
+                {
+                    Console.WriteLine("Egalité !");
+                }
+
+                Console.WriteLine("\nAppuyer sur une touche pour revenir au menu...");
+                Console.ReadKey();
+                AfficherMenuEntree();
+            }
         }
     }
 }
