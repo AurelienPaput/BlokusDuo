@@ -5,5 +5,7 @@
   <Project Path="BlokusDuoConsole/BlokusDuoConsole.csproj" />
   <Project Path="BlokusDuoTest/BlokusDuoTest.csproj" />
   <Project Path="BlokusLibrary/BlokusLibrary.csproj" />
-  <Project Path="Persistance/Persistance.csproj" Id="e62d5dec-3aea-424d-b8fb-b18cc8a3be29" />
+  <Project Path="Persistance/Persistance.csproj" Id="e62d5dec-3aea-424d-b8fb-b18cc8a3be29">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
 </Solution>

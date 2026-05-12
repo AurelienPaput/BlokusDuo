@@ -1,11 +1,141 @@
-﻿using System;
+﻿using BlokusLibrary;
+using System;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello World");
+        Joueur joueur5 = new Joueur(1);
+        Joueur joueur6 = new Joueur(2);
+        Plateau plateauRempliEntierement = new Plateau();
+
+        //placement de toute les pieces du joueur 5
+        /*plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[19], new Position(10, 9));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[13], new Position(7, 10));
+        joueur5.Inventaire[17].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[17], new Position(5, 8));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[6], new Position(4, 12));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[20], new Position(2, 10));
+        joueur5.Inventaire[12].SeFaireTourner();
+        joueur5.Inventaire[12].SeFaireTourner();
+        joueur5.Inventaire[12].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[12], new Position(1, 13));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[3], new Position(0, 8));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[7], new Position(1, 6));
+        joueur5.Inventaire[10].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[10], new Position(3, 3));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[1], new Position(4, 6));
+        joueur5.Inventaire[16].SeFaireTourner();
+        joueur5.Inventaire[16].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[16], new Position(7, 4));
+        joueur5.Inventaire[14].SeFaireTourner();
+        joueur5.Inventaire[14].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[14], new Position(6, 2));
+        joueur5.Inventaire[11].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[11], new Position(2, 0));
+        joueur5.Inventaire[4].SeFaireTourner();
+        joueur5.Inventaire[4].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[4], new Position(8, 0));
+        joueur5.Inventaire[2].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[2], new Position(12, 1));
+        joueur5.Inventaire[8].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[8], new Position(9, 3));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[18], new Position(12, 4));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[0], new Position(12, 6));
+        joueur5.Inventaire[5].SeFaireTourner();
+        joueur5.Inventaire[5].SeFaireTourner();
+        joueur5.Inventaire[5].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[5], new Position(8, 13));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[9], new Position(13, 9));
+        joueur5.Inventaire[15].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[15], new Position(11, 11));
+
+        //placement de toute les pieces du joueur 6
+        joueur6.Inventaire[10].SeFaireTourner();
+        joueur6.Inventaire[10].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[10], new Position(4, 3));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[1], new Position(3, 6));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[7], new Position(5, 6));
+        joueur6.Inventaire[16].SeFaireTourner();
+        joueur6.Inventaire[16].SeFaireTourner();
+        joueur6.Inventaire[16].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[16], new Position(0, 4));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[17], new Position(2, 8));
+        joueur6.Inventaire[13].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[13], new Position(13, 10));
+        joueur6.Inventaire[6].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[6], new Position(3, 12));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[20], new Position(5, 10));
+        joueur6.Inventaire[12].RetournerPiece();
+        joueur6.Inventaire[12].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[12], new Position(6, 13));
+        joueur6.Inventaire[3].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[3], new Position(7, 8));
+        joueur6.Inventaire[15].SeFaireTourner();
+        joueur6.Inventaire[15].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[15], new Position(8, 10));
+        joueur6.Inventaire[11].SeFaireTourner();
+        joueur6.Inventaire[11].SeFaireTourner();
+        joueur6.Inventaire[11].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[11], new Position(1, 2));
+        joueur6.Inventaire[14].RetournerPiece();
+        joueur6.Inventaire[14].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[14], new Position(4, 0));
+        joueur6.Inventaire[4].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[4], new Position(9, 1));
+        joueur6.Inventaire[2].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[2], new Position(12, 0));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[8], new Position(12, 3));
+        joueur6.Inventaire[18].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[18], new Position(9, 4));
+        joueur6.Inventaire[19].RetournerPiece();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[19], new Position(10, 6));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[9], new Position(12, 9));
+        joueur6.Inventaire[5].RetournerPiece();
+        joueur6.Inventaire[5].SeFaireTourner();
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[5], new Position(13, 13));
+        plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[0], new Position(13, 6));
+        */
+        AfficherPlateau(plateauRempliEntierement);
     }
+    public static void AfficherPlateau(Plateau plateau)
+    {
+        Console.WriteLine("+---------------------------+");
+        for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
+        {
+            Console.Write("|");
+            for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
+            {
+                int val = plateau.plateau[ligne, colonne];
+
+                if (val == 1)
+                {
+                    Console.BackgroundColor = ConsoleColor.DarkYellow; // orange approx
+                    Console.Write(" ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == 2)
+                {
+                    Console.BackgroundColor = ConsoleColor.Magenta; // violet approx
+                    Console.Write(" ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == -1)
+                {
+                    Console.Write("o|");
+                }
+                else
+                {
+                    Console.Write(" |");
+                }
+            }
+            Console.WriteLine();
+            Console.WriteLine("+---------------------------+");
+        }
+    }
+
 }
 
 /*
