@@ -11,7 +11,6 @@ namespace BlokusLibrary
     public class Plateau
     {
         int[,] plateau;
-        bool estBloque = false;
 
         public delegate void PlateauModifie(Plateau plateau);
         public event PlateauModifie? OnPlateauModifie;
