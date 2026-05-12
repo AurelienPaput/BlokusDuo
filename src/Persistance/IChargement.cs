@@ -7,6 +7,6 @@ namespace Persistance
 {
     public interface IChargement
     {
-        public List<Plateau> ChargementGameHistory();
+        public List<GameHistory> ChargementGameHistory();
     }
 }

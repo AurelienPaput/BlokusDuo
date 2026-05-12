@@ -4,7 +4,7 @@ namespace Persistance
 {
     public class Chargement : IChargement
     {
-        public List<Plateau> ChargementGameHistory()
+        public List<GameHistory> ChargementGameHistory()
         {
             throw new NotImplementedException();
         }
