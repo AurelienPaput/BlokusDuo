@@ -87,8 +87,10 @@ namespace BlokusLibrary
                 int x = posi.X + pos.X;
                 int y = posi.Y + pos.Y;
 
-                if (plateau[x, y - 1] == col || plateau[x + 1, y] == col ||
-                   plateau[x, y + 1] == col || plateau[x - 1, y] == col)
+                if (x >= 1 && x <= 12 && 
+                    y >= 1 && y <= 12 && 
+                    (plateau[x, y - 1] == col || plateau[x + 1, y] == col ||
+                    plateau[x, y + 1] == col || plateau[x - 1, y] == col))
                     return false;
             }
             //case départ
@@ -110,9 +112,9 @@ namespace BlokusLibrary
                     int x = posi.X + pos.X;
                     int y = posi.Y + pos.Y;
                     if (x == 0 && y == 0 && plateau[x + 1, y + 1] == col) diag = true; //haut gauche
-                    if (x == 13 && y == 0 && plateau[x + 1, y + 1] == col) diag = true; //haut droit
-                    if (x == 0 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas gauche
-                    if (x == 13 && y == 13 && plateau[x + 1, y + 1] == col) diag = true; //bas droit
+                    if (x == 13 && y == 0 && plateau[x - 1, y + 1] == col) diag = true; //haut droit
+                    if (x == 0 && y == 13 && plateau[x + 1, y - 1] == col) diag = true; //bas gauche
+                    if (x == 13 && y == 13 && plateau[x - 1, y - 1] == col) diag = true; //bas droit
                     if (diag == true) break;
                 }
             }
@@ -144,8 +146,10 @@ namespace BlokusLibrary
                 {
                     int x = posi.X + pos.X;
                     int y = posi.Y + pos.Y;
-                    if (plateau[x - 1, y - 1] == col || plateau[x + 1, y - 1] == col ||
-                        plateau[x - 1, y + 1] == col || plateau[x + 1, y + 1] == col)
+                    if (x >= 1 && x <= 12 &&
+                        y >= 1 && y <= 12 && 
+                        (plateau[x - 1, y - 1] == col || plateau[x + 1, y - 1] == col ||
+                        plateau[x - 1, y + 1] == col || plateau[x + 1, y + 1] == col))
                         diag = true;
                     if (diag == true) break;
                 }
