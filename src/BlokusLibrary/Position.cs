@@ -41,7 +41,7 @@ namespace BlokusLibrary
             this._y = y;
         }
 
-        public void Deplacer(int newX, int newY)
+        public void SetNewPosition(int newX, int newY)
         {
             X = newX;
             Y = newY;

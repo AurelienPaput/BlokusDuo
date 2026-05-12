@@ -30,13 +30,13 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void Deplacer_Succes()
+        public void SetNewPosition_Succes()
         {
             //Arrange
             Position p1 = new Position(0, 0);
 
             //Act
-            p1.Deplacer(4, 7);
+            p1.SetNewPosition(4, 7);
 
             //Assert
             Assert.Equal(4, p1.X);
@@ -44,13 +44,13 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void Deplacer_CoordNegatives_Succes()
+        public void SetNewPosition_CoordNegatives_Succes()
         {
             //Arrange
             Position p1 = new Position(0, 0);
 
             //Act
-            p1.Deplacer(-4, -7);
+            p1.SetNewPosition(-4, -7);
 
             //Assert
             Assert.Equal(-4, p1.X);

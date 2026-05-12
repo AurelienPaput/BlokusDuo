@@ -46,14 +46,14 @@ namespace BlokusLibrary
                 int ancienX = UneCellule.X;
                 int ancienY = UneCellule.Y;
                 
-                UneCellule.Deplacer(ancienY, -ancienX);
+                UneCellule.SetNewPosition(ancienY, -ancienX);
             }
         }
         public void RetournerPiece()
         {
             foreach (Position cellule in _lesCellules)
             {
-                cellule.Deplacer(-cellule.X, cellule.Y);
+                cellule.SetNewPosition(-cellule.X, cellule.Y);
             }
         }
 
