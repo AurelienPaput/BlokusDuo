@@ -10,7 +10,7 @@ namespace BlokusLibrary
     /// <summary>
     /// Un Joueur du jeu.
     /// </summary>
-    public abstract class Joueur
+    public class Joueur
     {
 
 
@@ -186,8 +186,5 @@ namespace BlokusLibrary
                 Score += 20;
             }
         }
-
-        public abstract void JouerUnTour(Plateau plat);
-
     }
 }

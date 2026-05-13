@@ -20,7 +20,7 @@ namespace BlokusLibrary
         /// Méthode qui permet au Joueur Bot de jouer un Tour (algorithme basique qui teste tout les possibilités de 
         /// </summary>
         /// <param name="plat"></param>
-        public override void JouerUnTour(Plateau plat)
+        public void JouerUnTour(Plateau plat)
         {
             Position pos = new Position(0, 0);
             foreach (Piece piece in Inventaire)
