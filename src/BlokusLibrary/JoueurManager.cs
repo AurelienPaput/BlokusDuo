@@ -11,14 +11,18 @@ namespace BlokusLibrary
     public class JoueurManager
     {
         /// <summary>
-        /// Joueur dont c'est le tour.
+        /// Joueur fictif dont c'est le tour.
         /// </summary>
-        public Joueur JoueurCourant { get; set; }
-        
+        public Joueur JoueurCourant { get; private set; }
+
         /// <summary>
-        /// Joueur qui attend son tour.
+        /// Joueur 1 .
         /// </summary>
-        public Joueur Joueur2 { get; private set;  }
+        public Joueur Joueur1 { get; private init; }
+        /// <summary>
+        /// Joueur 2.
+        /// </summary>
+        public Joueur Joueur2 { get; private init; }
 
         /// <summary>
         /// Constructeur de JoueurManager
@@ -27,33 +31,26 @@ namespace BlokusLibrary
         /// <param name="joueur2">Objet de classe Joueur qui représente un des deux joueurs.</param>
         public JoueurManager(Joueur joueur1, Joueur joueur2)
         {
-            JoueurCourant = joueur1;
+            Joueur1 = joueur1;
             Joueur2 = joueur2;
+            JoueurCourant = Joueur1;
+
         }
 
         /// <summary>
         /// Méthode pour changer JoueurCourant avec le nouveau Joueur dont c'est le tour.
         /// </summary>
         /// <param name="joueur"></param>
-        public void ChangerDeJoueur(Joueur joueur)
+        public void ChangerDeJoueur()
         {
-            if (JoueurCourant == joueur)
+            if (JoueurCourant == Joueur1)
             {
-                JoueurCourant = (joueur == Joueur2) ? getAutreJoueur() : Joueur2;
+                JoueurCourant = Joueur2;
             }
             else
             {
-                JoueurCourant = joueur;
+                JoueurCourant = Joueur1;
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private Joueur getAutreJoueur()
-        {
-            return (JoueurCourant == Joueur2) ? Joueur2 : JoueurCourant;
         }
 
         /// <summary>
