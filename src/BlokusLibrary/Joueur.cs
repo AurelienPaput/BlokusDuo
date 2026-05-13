@@ -75,31 +75,31 @@ namespace BlokusLibrary
             Piece p1 = new Piece([new Position(0, 0)], 1, couleur);
 
             //pièce de 2 cellule
-            Piece p2 = new Piece([new Position(0, 0), new Position(0, 1)], 2, couleur);
+            Piece p2 = new Piece([new Position(0, 0), new Position(0, -1)], 2, couleur);
 
             //pièce de 3 cellule
             Piece p3 = new Piece([new Position(0, -1), new Position(0, 0), new Position(0, 1)], 3, couleur);
-            Piece p4 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, 1)], 4, couleur);
+            Piece p4 = new Piece([new Position(0, 0), new Position(0, -1), new Position(1, 0)], 4, couleur);
 
             //pièce de 4 cellule
-            Piece p5 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, 1), new Position(0, 2)], 5, couleur);
-            Piece p6 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(2, 0)], 6, couleur);
-            Piece p7 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(-1, 0)], 7, couleur);
-            Piece p8 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(1, 1)], 8, couleur);
-            Piece p9 = new Piece([new Position(0, 0), new Position(-1, 1), new Position(1, 0), new Position(0, 1)], 9, couleur);
+            Piece p5 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, 1), new Position(0, -2)], 5, couleur);
+            Piece p6 = new Piece([new Position(0, 0), new Position(0, -1), new Position(-1, 0), new Position(0, -2)], 6, couleur);
+            Piece p7 = new Piece([new Position(0, 0), new Position(0, 1), new Position(1, 0), new Position(0, -1)], 7, couleur);
+            Piece p8 = new Piece([new Position(0, 0), new Position(0, -1), new Position(1, 0), new Position(1, -1)], 8, couleur);
+            Piece p9 = new Piece([new Position(0, 0), new Position(-1, -1), new Position(1, 0), new Position(0, -1)], 9, couleur);
 
             //pièce de 5 cellule
             Piece p10 = new Piece([new Position(0, 0), new Position(0, 1), new Position(0, 2), new Position(0, -1), new Position(0, -2)], 10, couleur);
-            Piece p11 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(0, 1), new Position(0, 2), new Position(0, 3)], 11, couleur);
-            Piece p12 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(-1, -1), new Position(0, 1), new Position(0, 2)], 12, couleur);
-            Piece p13 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(-1, -1), new Position(0, 1), new Position(0, -1)], 13, couleur);
+            Piece p11 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(0, -1), new Position(0, -2), new Position(0, -3)], 11, couleur);
+            Piece p12 = new Piece([new Position(0, 0), new Position(0, -1), new Position(-1, 0), new Position(-1, 1), new Position(0, -2)], 12, couleur);
+            Piece p13 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(-1, 1), new Position(0, 1), new Position(0, -1)], 13, couleur);
             Piece p14 = new Piece([new Position(0, 0), new Position(0, -1), new Position(-1, -1), new Position(0, 1), new Position(-1, 1)], 14, couleur);
-            Piece p15 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, -2), new Position(1, 0), new Position(0, 1)], 15, couleur);
-            Piece p16 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(1, 0), new Position(0, 1), new Position(0, 2)], 16, couleur);
-            Piece p17 = new Piece([new Position(0, 0), new Position(0, 1), new Position(0, 2), new Position(1, 0), new Position(2, 0)], 17, couleur);
-            Piece p18 = new Piece([new Position(0, 0), new Position(0, 1), new Position(-1, 1), new Position(1, 0), new Position(1, -1)], 18, couleur);
-            Piece p19 = new Piece([new Position(0, 0), new Position(1, 0), new Position(1, -1), new Position(-1, 0), new Position(-1, 1)], 19, couleur);
-            Piece p20 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, -1), new Position(-1, 0), new Position(-1, 1)], 20, couleur);
+            Piece p15 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, 2), new Position(1, 0), new Position(0, 1)], 15, couleur);
+            Piece p16 = new Piece([new Position(0, 0), new Position(-1, 0), new Position(1, 0), new Position(0, -1), new Position(0, -2)], 16, couleur);
+            Piece p17 = new Piece([new Position(0, 0), new Position(0, -1), new Position(0, -2), new Position(1, 0), new Position(2, 0)], 17, couleur);
+            Piece p18 = new Piece([new Position(0, 0), new Position(0, -1), new Position(-1, -1), new Position(1, 0), new Position(1, 1)], 18, couleur);
+            Piece p19 = new Piece([new Position(0, 0), new Position(1, 0), new Position(-1, -1), new Position(-1, 0), new Position(1, 1)], 19, couleur);
+            Piece p20 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, 1), new Position(-1, 0), new Position(-1, -1)], 20, couleur);
             Piece p21 = new Piece([new Position(0, 0), new Position(1, 0), new Position(0, -1), new Position(-1, 0), new Position(0, 1)], 21, couleur);
 
 

@@ -1,5 +1,6 @@
 ﻿using BlokusLibrary;
 using System;
+using System.IO.Pipelines;
 
 class Program
 {
@@ -9,8 +10,12 @@ class Program
         Joueur joueur6 = new Joueur(2);
         Plateau plateauRempliEntierement = new Plateau();
 
+        for (int i = 0; i < joueur5.Inventaire.Count; i++)
+        {
+            AfficherPiece(joueur5.Inventaire[i], i);
+        }
         //placement de toute les pieces du joueur 5
-        /*plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[19], new Position(10, 9));
+        plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[19], new Position(9, 8));
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[13], new Position(7, 10));
         joueur5.Inventaire[17].SeFaireTourner();
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[17], new Position(5, 8));
@@ -49,7 +54,7 @@ class Program
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[9], new Position(13, 9));
         joueur5.Inventaire[15].SeFaireTourner();
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[15], new Position(11, 11));
-
+        
         //placement de toute les pieces du joueur 6
         joueur6.Inventaire[10].SeFaireTourner();
         joueur6.Inventaire[10].RetournerPiece();
@@ -95,8 +100,10 @@ class Program
         joueur6.Inventaire[5].SeFaireTourner();
         plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[5], new Position(13, 13));
         plateauRempliEntierement.RecevoirPiece(joueur6.Inventaire[0], new Position(13, 6));
-        */
+        
         AfficherPlateau(plateauRempliEntierement);
+
+
     }
     public static void AfficherPlateau(Plateau plateau)
     {
@@ -106,7 +113,7 @@ class Program
             Console.Write("|");
             for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
             {
-                int val = plateau.plateau[ligne, colonne];
+                int val = plateau.plateau[colonne, ligne];
 
                 if (val == 1)
                 {
@@ -117,7 +124,7 @@ class Program
                 }
                 else if (val == 2)
                 {
-                    Console.BackgroundColor = ConsoleColor.Magenta; // violet approx
+                    Console.BackgroundColor = ConsoleColor.DarkMagenta; // violet approx
                     Console.Write(" ");
                     Console.ResetColor();
                     Console.Write("|");
@@ -134,6 +141,50 @@ class Program
             Console.WriteLine();
             Console.WriteLine("+---------------------------+");
         }
+    }
+
+    public static void AfficherPiece(Piece piece, int numero)
+    {
+        int maxX = 0, maxY = 0, minX = 0, minY = 0;
+        foreach (Position pos in piece.LesCellules)
+        {
+            if (pos.X > maxX) maxX = pos.X;
+            if (pos.Y > maxY) maxY = pos.Y;
+            if (pos.X < minX) minX = pos.X;
+            if (pos.Y < minY) minY = pos.Y;
+        }
+
+        int offsetX = -minX;
+        int offsetY = -minY;
+        int largeur = maxX - minX + 1;
+        int hauteur = maxY - minY + 1;
+
+        for (int y = 0; y < hauteur; y++)
+        {
+            for (int x = 0; x < largeur; x++)
+            {
+                bool cellule = false;
+                foreach (Position pos in piece.LesCellules)
+                    if (pos.X + offsetX == x && pos.Y + offsetY == y) { cellule = true; break; }
+
+                if (cellule)
+                {
+                    bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
+                    Console.ForegroundColor = estOrigine
+                        ? ConsoleColor.White
+                        : (piece.Couleur == 1 ? ConsoleColor.DarkYellow : ConsoleColor.Magenta);
+                    Console.Write("■ ");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.Write("  ");
+                }
+            }
+            Console.WriteLine();
+        }
+        Console.WriteLine($"  [{numero+1}]");
+        Console.WriteLine();
     }
 
 }
