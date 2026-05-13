@@ -10,7 +10,7 @@ namespace BlokusLibrary
     /// </summary>
     public class Plateau
     {
-        int[,] plateau;
+        public int[,] plateau;
 
         public delegate void PlateauModifie(Plateau plateau);
         public event PlateauModifie? OnPlateauModifie;
