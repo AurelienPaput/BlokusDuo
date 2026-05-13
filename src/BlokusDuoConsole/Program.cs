@@ -10,10 +10,9 @@ class Program
         Joueur joueur6 = new Joueur(2);
         Plateau plateauRempliEntierement = new Plateau();
 
-        for (int i = 0; i < joueur5.Inventaire.Count; i++)
-        {
-            AfficherPiece(joueur5.Inventaire[i], i);
-        }
+       
+            AfficherPiece(joueur5   );
+        
         //placement de toute les pieces du joueur 5
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[19], new Position(9, 8));
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[13], new Position(7, 10));
@@ -105,8 +104,18 @@ class Program
 
 
     }
+    public static void AfficherPiece(Joueur joueur)
+    {
+
+        for (int i = 0; i < joueur.Inventaire.Count; i++)
+        {
+            AfficherUnePiece(joueur.Inventaire[i], i);
+        }
+    }
+
     public static void AfficherPlateau(Plateau plateau)
     {
+        AfficherLogo();
         Console.WriteLine("+---------------------------+");
         for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
         {
@@ -143,7 +152,7 @@ class Program
         }
     }
 
-    public static void AfficherPiece(Piece piece, int numero)
+    public static void AfficherUnePiece(Piece piece, int numero)
     {
         int maxX = 0, maxY = 0, minX = 0, minY = 0;
         foreach (Position pos in piece.LesCellules)
@@ -183,7 +192,81 @@ class Program
             }
             Console.WriteLine();
         }
-        Console.WriteLine($"  [{numero+1}]");
+        Console.WriteLine($"  [{numero + 1}]");
+        Console.WriteLine();
+    }
+
+    public static void AfficherLogo()
+    {
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.WriteLine("  ██████╗ ██╗      ██████╗ ██╗  ██╗██╗   ██╗███████╗");
+        Console.WriteLine("  ██╔══██╗██║     ██╔═══██╗██║ ██╔╝██║   ██║██╔════╝");
+        Console.WriteLine("  ██████╔╝██║     ██║   ██║█████╔╝ ██║   ██║███████╗");
+        Console.WriteLine("  ██╔══██╗██║     ██║   ██║██╔═██╗ ██║   ██║╚════██║");
+        Console.WriteLine("  ██████╔╝███████╗╚██████╔╝██║  ██╗╚██████╔╝███████║");
+        Console.WriteLine("  ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝");
+        Console.ResetColor();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ██████╗ ");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write("██╗   ██╗ ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write("██████╗  ");
+        Console.ResetColor();
+        Console.WriteLine();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ██╔══██╗");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write("██║   ██║ ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write("██╔═══██╗ ");
+        Console.ResetColor();
+        Console.WriteLine();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ██║  ██║");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write("██║   ██║ ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write("██║   ██║ ");
+        Console.ResetColor();
+        Console.WriteLine();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ██║  ██║");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write("██║   ██║ ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write("██║   ██║ ");
+        Console.ResetColor();
+        Console.WriteLine();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ██████╔╝");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write("╚██████╔╝ ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write("╚██████╔╝ ");
+        Console.ResetColor();
+        Console.WriteLine();
+
+        Console.Write("                        ");
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.Write("  ╚═════╝ ");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write(" ╚═════╝  ");
+        Console.ForegroundColor = ConsoleColor.Magenta;
+        Console.Write(" ╚═════╝  ");
+        Console.ResetColor();
+        Console.WriteLine();
+
         Console.WriteLine();
     }
 
