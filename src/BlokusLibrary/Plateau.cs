@@ -169,7 +169,7 @@ namespace BlokusLibrary
                 int y = posi.Y + pos.Y;
                 plateau[x, y] = p.Couleur;
             }
-
+            OnPlateauModifie?.Invoke(this);
         }
     }
 }
