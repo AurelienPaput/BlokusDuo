@@ -61,7 +61,14 @@ public class Program
         while (!res)
         {
             res = pla.RecevoirPiece(pi, pos);
+            Console.WriteLine("La pièce n'a pas pu être placée car elle ne respecte pas une des règles du jeu. Veuillez redonner de nouvelles positions X et Y.");
+            Console.WriteLine("Position X :");
+            string? NewX = Console.ReadLine();
+            Console.WriteLine("Position Y :");
+            string? NewY = Console.ReadLine();
         }
+
+        pla.PlacementPiece(pi, pos);
 
         return pi;
 
