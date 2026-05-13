@@ -6,12 +6,6 @@ class Program
 {
     static void Main(string[] args)
     {
-       
-        
-        AfficherPlateau(plateauRempliEntierement);
-        AfficherPiece(joueur5);
-        AfficherPiece(joueur6);
-
 
     }
     public static void AfficherPiece(Joueur joueur)
