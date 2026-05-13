@@ -7,8 +7,7 @@ namespace BlokusLibrary
 {
     /// <summary>
     /// Classe pour gérer les Joueurs en partie.
-    /// </summary>
-    /*
+    /// </summary>  
     public class JoueurManager
     {
         /// <summary>
@@ -82,5 +81,4 @@ namespace BlokusLibrary
             return true;
         }
     }
-    */
 }
