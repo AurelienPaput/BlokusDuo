@@ -994,21 +994,32 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        [Fact]
+        public void Diagonale_general_HorsBorne()
+        {
+            // Arrange
+            Plateau plateau = new Plateau();
+            Position posi = new Position(13, 13);
+            Position pos = new Position(0, 0);
+            Piece piece = new Piece([pos], 1, 1);
+            // Act
+            bool resultat = plateau.RecevoirPiece(piece, posi);
+
+            // Assert
+            Assert.False(resultat);
+        }
+
         //Pas de case départ, de voisin ni de diagonale
         [Fact]
         public void EchecFinalRetourneFalse()
         {
             // Arrange
             Plateau plateau = new Plateau();
-            Position posi1 = new Position(4, 4);
-            Position posi2 = new Position(7, 7);
-            Position pos1 = new Position(0, 0);
-            Position pos2 = new Position(0, 0);
-            Piece piece = new Piece([pos1], 1, 1);
-            Piece piece1 = new Piece([pos2], 2, 1);
-            plateau.RecevoirPiece(piece, posi1);
+            Position posi = new Position(7, 7);
+            Position pos = new Position(0, 0);
+            Piece piece = new Piece([pos], 1, 1);
             // Act
-            bool resultat = plateau.RecevoirPiece(piece1, posi2);
+            bool resultat = plateau.RecevoirPiece(piece, posi);
 
             // Assert
             Assert.False(resultat);
