@@ -309,11 +309,11 @@ class Program
     {
         for (int i = 0; i < joueur.Inventaire.Count; i++)
         {
-            AfficherUnePiece(joueur.Inventaire[i], i);
+            AfficherUnePiece(joueur.Inventaire[i]);
         }
     }
 
-    public static void AfficherUnePiece(Piece piece, int numero)
+    public static void AfficherUnePiece(Piece piece)
     {
         int maxX = 0, maxY = 0, minX = 0, minY = 0;
         foreach (Position pos in piece.LesCellules)
@@ -353,7 +353,7 @@ class Program
             }
             Console.WriteLine();
         }
-        Console.WriteLine($"  [{numero + 1}]");
+        Console.WriteLine($"  [{piece.Id}]");
         Console.WriteLine();
     }
 
