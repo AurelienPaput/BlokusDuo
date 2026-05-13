@@ -6,6 +6,68 @@ public class Program
     {
         AfficherMenuEntree();
     }
+
+    //Rotation des pièces
+    void Tourner(Joueur j, Piece p)
+    {
+        if (j.InventaireVide())
+        {
+            Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
+            return;
+        }
+
+        if (!j.Inventaire.Contains<Piece>(p))
+        {
+            Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
+            return;
+        }
+        p.SeFaireTourner();
+        Console.WriteLine("La pièce à été tournée.");
+    }
+
+    void Retourner(Joueur j, Piece p)
+    {
+        if (j.InventaireVide())
+        {
+            Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
+            return;
+        }
+
+        if (!j.Inventaire.Contains<Piece>(p))
+        {
+            Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
+            return;
+        }
+        p.RetournerPiece();
+        Console.WriteLine("La pièce à été retournée.");
+    }
+
+    Piece? Placer(Joueur j, Piece pi, Position pos, Plateau pla)
+    {
+        if (j.InventaireVide())
+        {
+            Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
+            return null;
+        }
+
+        if (!j.Inventaire.Contains<Piece>(pi))
+        {
+            Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
+            return null;
+        }
+
+        bool res = false;
+
+        while (!res)
+        {
+            res = pla.RecevoirPiece(pi, pos);
+        }
+
+        return pi;
+
+    }
+
+
     //affichage
     static void AfficherMenuEntree()
     {
@@ -219,58 +281,3 @@ public class Program
         }
     }
 }
-
-
-
-//plus bon on doit faire jouer un tour
-/*
-void Placer(Piece p)
-{
-    if (InventaireVide())
-    {
-        Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
-    }
-
-    if (!inventaire.Contains<Piece>(p))
-    {
-        Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
-    }
-
-    Console.WriteLine("La pièce à été placée.");
-}
-*/
-/// <summary>
-/// Méthode qui permet à un joueur de faire tourner sa pièce en 2 dimension de 90°.
-/// </summary>
-/// <param name="p">La pièce p que le joueur veut tourner.</param>
-
-
-//pareil
-/*
-void Tourner(Piece p)
-{
-    if (InventaireVide())
-    {
-        Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
-    }
-    Console.WriteLine("La pièce à été tournée.");
-}
-
-/// <summary>
-/// Méthode qui permet à un joueur de retourner sa pièce en 3 dimension de 180°. (Image mirroir de la pièce)
-/// </summary>
-/// <param name="p">La pièce p que le joueur veut retourner.</param>
-/// 
-
-
-
-void Retourner(Piece p)
-{
-    if (InventaireVide())
-    {
-        Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
-    }
-
-    Console.WriteLine("La pièce à été retrounée.");
-}
-*/
