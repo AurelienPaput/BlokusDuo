@@ -13,6 +13,8 @@ namespace BlokusLibrary
         public string Pseudonyme
         { get; private init; }
 
+        public event Action OnPlayerChoice;
+
         /// <summary>
         /// Constructeur du Joueur Humain.
         /// </summary>
@@ -22,6 +24,12 @@ namespace BlokusLibrary
         {
             this._pseudonyme = pseudonyme;
             Pseudonyme = this._pseudonyme;
+        }
+
+        public override void JouerUnTour(Plateau plat,Piece p)
+        {
+            OnPlayerChoice?.Invoke();
+            RetirerPiece(p);
         }
     }
 }

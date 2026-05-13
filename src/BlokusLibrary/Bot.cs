@@ -22,16 +22,13 @@ namespace BlokusLibrary
         /// <param name="plat"></param>
         
         /* Code commenté tant que Plateau n'est pas bon
-        public void jouerUnTour(Plateau plat)
+        public override void JouerUnTour(Plateau plat, Piece p)
         {
-            foreach (Piece piece in Inventaire)
+            for (int x = 0; x < plat.plateau.GetLength(0); x++)
             {
-                for (int x = 0; x < plat.plateau.GetLength(0); x++)
-                {
-                    for(int y = 0; y < plat.plateau.GetLength(1); y++)
-                    {
-                        plat.RecevoirPiece(piece,new Position(x,y));
-                    }
+                for(int y = 0; y < plat.plateau.GetLength(1); y++)
+                {            
+                    plat.RecevoirPiece(piece,new Position(x,y));
                 }
             }
         } 
