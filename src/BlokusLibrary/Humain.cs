@@ -13,7 +13,7 @@ namespace BlokusLibrary
         public string Pseudonyme
         { get; private init; }
 
-        public event Action OnPieceRotation;
+        public event Action? OnPieceRotation;
 
         public delegate Piece OnPlayerPlaceHandler();
         public event OnPlayerPlaceHandler? OnPlayerPlace;
@@ -29,10 +29,16 @@ namespace BlokusLibrary
             Pseudonyme = this._pseudonyme;
         }
 
+        public Humain(int couleur)
+            : base(couleur)
+        {
+            this._pseudonyme = "John Doe";
+            Pseudonyme = this._pseudonyme;
+        }
+
         public override void JouerUnTour(Plateau plat)
         {
             OnPieceRotation?.Invoke();
-
             Piece? res = OnPlayerPlace?.Invoke();
             if (res != null)
             {

@@ -9,7 +9,7 @@ namespace BlokusDuoTest
         public void Creation_Joueur_Valide()
         {
             //Arrange && Act
-            var j1 = new Joueur(1);
+            var j1 = new Humain(1);
 
             //Assert
             Assert.Equal(1, j1.Couleur);
@@ -19,7 +19,7 @@ namespace BlokusDuoTest
         public void Creation_Joueur_CouleurInvalide()
         {
             //Arrange && Act
-            var act = () => new Joueur(3);
+            var act = () => new Humain(3);
 
             //Assert
             Assert.Throws<ArgumentException>(act);
@@ -30,7 +30,7 @@ namespace BlokusDuoTest
         public void Inventaire_NonVide()
         {
             //Arrange && Act
-            var j1 = new Joueur(1);
+            var j1 = new Humain(1);
 
             //Assert
             Assert.False(j1.InventaireVide());
@@ -40,7 +40,7 @@ namespace BlokusDuoTest
         public void Inventaire_Vide()
         {
             //Arrange
-            var j1 = new Joueur(1);
+            var j1 = new Humain(1);
 
             //Act
             List<Piece> test = new List<Piece>();
@@ -62,7 +62,7 @@ namespace BlokusDuoTest
         public void ModificationScore()
         {
             //Arrange
-            var j1 = new Joueur(1);
+            var j1 = new Humain(1);
 
             //Act 
             j1.ModifierScore(j1.Inventaire[0]);
