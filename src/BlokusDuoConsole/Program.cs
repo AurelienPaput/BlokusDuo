@@ -435,7 +435,7 @@ class Program
             }
             Console.WriteLine();
         }
-        Console.WriteLine($"  [{numero + 1}]");
+        Console.WriteLine($"  [{piece.Id}]");
         Console.WriteLine();
     }
 
@@ -503,5 +503,6 @@ class Program
 
         pla.PlacementPiece(pi, pos);
         Console.WriteLine("La pièce à été placée sur le plateau.");
+        j.RetirerPiece(pi);
     }
 }
