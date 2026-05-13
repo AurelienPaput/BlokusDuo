@@ -140,43 +140,7 @@ public class Program
         }
     }
 
-    public static void AfficherPlateau(Plateau plateau)
-    {
-        Console.WriteLine("+---------------------------+");
-        for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
-        {
-            Console.Write("|");
-            for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
-            {
-                int val = plateau.plateau[ligne, colonne];
-
-                if (val == 1)
-                {
-                    Console.BackgroundColor = ConsoleColor.DarkYellow; // orange approx
-                    Console.Write("  ");
-                    Console.ResetColor();
-                    Console.Write("|");
-                }
-                else if (val == 2)
-                {
-                    Console.BackgroundColor = ConsoleColor.Magenta; // violet approx
-                    Console.Write("  ");
-                    Console.ResetColor();
-                    Console.Write("|");
-                }
-                else if (val == -1)
-                {
-                    Console.Write("o|");
-                }
-                else
-                {
-                    Console.Write(" |");
-                }
-            }
-            Console.WriteLine();
-            Console.WriteLine("+---------------------------+");
-        }
-    }
+    
     /// <summary>
     /// Menu paramètres accessible en cours de partie.
     /// Retourne true si le joueur veut continuer, false s'il veut quitter.
@@ -295,6 +259,95 @@ public class Program
                 Console.ReadKey();
                 AfficherMenuEntree();
             }
+            public static void AfficherPiece(Joueur joueur)
+    {
+
+        for (int i = 0; i < joueur.Inventaire.Count; i++)
+        {
+            AfficherUnePiece(joueur.Inventaire[i], i);
         }
     }
+
+    public static void AfficherPlateau(Plateau plateau)
+    {
+        Console.WriteLine("+---------------------------+");
+        for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
+        {
+            Console.Write("|");
+            for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
+            {
+                int val = plateau.plateau[colonne, ligne];
+
+                if (val == 1)
+                {
+                    Console.BackgroundColor = ConsoleColor.DarkYellow; // orange approx
+                    Console.Write(" ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == 2)
+                {
+                    Console.BackgroundColor = ConsoleColor.DarkMagenta; // violet approx
+                    Console.Write(" ");
+                    Console.ResetColor();
+                    Console.Write("|");
+                }
+                else if (val == -1)
+                {
+                    Console.Write("o|");
+                }
+                else
+                {
+                    Console.Write(" |");
+                }
+            }
+            Console.WriteLine();
+            Console.WriteLine("+---------------------------+");
+        }
+    }
+
+    public static void AfficherUnePiece(Piece piece, int numero)
+    {
+        int maxX = 0, maxY = 0, minX = 0, minY = 0;
+        foreach (Position pos in piece.LesCellules)
+        {
+            if (pos.X > maxX) maxX = pos.X;
+            if (pos.Y > maxY) maxY = pos.Y;
+            if (pos.X < minX) minX = pos.X;
+            if (pos.Y < minY) minY = pos.Y;
+        }
+
+        int offsetX = -minX;
+        int offsetY = -minY;
+        int largeur = maxX - minX + 1;
+        int hauteur = maxY - minY + 1;
+
+        for (int y = 0; y < hauteur; y++)
+        {
+            for (int x = 0; x < largeur; x++)
+            {
+                bool cellule = false;
+                foreach (Position pos in piece.LesCellules)
+                    if (pos.X + offsetX == x && pos.Y + offsetY == y) { cellule = true; break; }
+
+                if (cellule)
+                {
+                    bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
+                    Console.ForegroundColor = estOrigine
+                        ? ConsoleColor.White
+                        : (piece.Couleur == 1 ? ConsoleColor.DarkYellow : ConsoleColor.Magenta);
+                    Console.Write("■ ");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.Write("  ");
+                }
+            }
+            Console.WriteLine();
+        }
+        Console.WriteLine($"  [{numero + 1}]");
+        Console.WriteLine();
+    }
 }
+    
