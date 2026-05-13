@@ -110,6 +110,16 @@ namespace BlokusLibrary
             _dernierePiecePosee = new Piece([po1], -1, Couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
+        public int RechercherPiece(int id)
+        {
+            for (int i = 0; i < inventaire.Count; i++)
+            {
+                if (inventaire[i].Id == id)
+                    return i;
+            }
+            return -1;
+        }
+
         /// <summary>
         /// Une méthode pour retirer une pièce de l'inventaire.
         /// </summary>
@@ -170,12 +180,6 @@ namespace BlokusLibrary
             {
                 Score += 15;
             }
-
-            if (InventaireVide() && DernierePiecePosee.Id == 1)
-            {
-                Score += 20;
-            }
-        }
 
             if (InventaireVide() && DernierePiecePosee.Id == 1)
             {
