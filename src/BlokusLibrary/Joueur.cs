@@ -109,7 +109,17 @@ namespace BlokusLibrary
             Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.
             _dernierePiecePosee = new Piece([po1], -1, Couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
-        
+
+        public int RechercherPiece(int id)
+        {
+            for (int i = 0; i < inventaire.Count; i++)
+            {
+                if (inventaire[i].Id == id)
+                    return i;
+            }
+            return -1;
+        }
+
         /// <summary>
         /// Une méthode pour retirer une pièce de l'inventaire.
         /// </summary>
