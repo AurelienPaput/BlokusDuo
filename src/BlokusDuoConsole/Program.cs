@@ -1,4 +1,5 @@
 ﻿using BlokusLibrary;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public class Program
 {
@@ -60,16 +61,25 @@ public class Program
 
         while (!res)
         {
+            int newX;
+            int newY;
             res = pla.RecevoirPiece(pi, pos);
             Console.WriteLine("La pièce n'a pas pu être placée car elle ne respecte pas une des règles du jeu. Veuillez redonner de nouvelles positions X et Y.");
             Console.WriteLine("Position X :");
-            string? NewX = Console.ReadLine();
+            while (!int.TryParse(Console.ReadLine(), out newX))
+            {
+                Console.Write("Valeur invalide pour X, recommencez : ");
+            }
             Console.WriteLine("Position Y :");
-            string? NewY = Console.ReadLine();
+            while (!int.TryParse(Console.ReadLine(), out newY))
+            {
+                Console.Write("Valeur invalide pour Y, recommencez : ");
+            }
+            pos.SetNewPosition(newX, newY);
         }
-
+        
         pla.PlacementPiece(pi, pos);
-
+        Console.WriteLine("La pièce à été placée sur le plateau.");
         return pi;
 
     }

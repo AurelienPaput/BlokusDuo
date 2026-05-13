@@ -13,7 +13,6 @@ namespace BlokusLibrary
         /// X coordinate of the position.
         /// </summary>
         /// <exception cref="ArgumentException">Thrown if the X coordinate given is negative. </exception>
-        /// 
 
         private int x;
         public int X { get; private set; }
@@ -33,7 +32,7 @@ namespace BlokusLibrary
             Y = y;
         }
 
-        public void Deplacer(int newX, int newY)
+        public void SetNewPosition(int newX, int newY)
         {
             X = newX;
             Y = newY;
