@@ -1,0 +1,77 @@
+stages:
+    - 🏗️build
+    - 🧪tests
+    - ☢️code-analysis
+    - 📦push
+    - 🚀deploy
+
+include:
+  - project: 'IUT_INF63/generic-ci'
+    ref: 'main'
+    file:
+      - 'build/.documentation-build.yml'
+      - 'deploy/.docker-deploy.yml'
+
+build :
+    stage: 🏗️build
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    script:
+        - cd src
+        - dotnet restore BlokusDuo_SansMaui.slnx
+        - dotnet build BlokusDuo_SansMaui.slnx -c Release --no-restore
+        - dotnet publish BlokusDuo_SansMaui.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+
+test :
+    stage: 🧪tests
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    script:
+        - cd src
+        - dotnet restore BlokusDuo_SansMaui.slnx
+        - dotnet test BlokusDuo_SansMaui.slnx -c Release --no-restore
+    needs:
+        - job: build
+
+sonar_analysis :
+    stage: ☢️code-analysis
+    image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet10:main
+    variables:
+        SONAR_PROJECT_KEY: BlokusDuoMAEA
+    script:
+        - cd src
+        - dotnet restore BlokusDuo_SansMaui.slnx
+        - dotnet sonarscanner begin /k:$SONAR_PROJECT_KEY /d:sonar.host.url=$SONAR_HOST /d:sonar.coverageReportPaths="coveragereport/SonarQube.xml" /d:sonar.coverage.exclusions="Tests/**" /d:sonar.login=$SONAR_TOKEN
+        - dotnet build BlokusDuo_SansMaui.slnx -c Release --no-restore
+        - dotnet test BlokusDuo_SansMaui.slnx --logger trx --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect "XPlat Code Coverage"
+        - reportgenerator -reports:"**/coverage.cobertura.xml" -reporttypes:SonarQube -targetdir:"coveragereport"
+        - dotnet publish BlokusDuo_SansMaui.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+        - dotnet sonarscanner end /d:sonar.login=$SONAR_TOKEN
+    needs:
+        - job: build
+
+build-doxygen-documentation:
+  extends: .build-documentation
+  stage: 🏗️build
+  variables:
+    DOXYGEN_FOLDER_PATH: Documentation/doxygen/
+    DOC_TYPE: DOXYGEN
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/depotsetudiantsr2.02-03_2025-26/equipe_leclerc_paput_morel_forestier
+    DESTINATION_REGISTRY_IMAGE_VERSION: main
+  needs:
+    - job: build
+
+push-doxygen-documentation:
+  extends: .push-documentation-image
+  stage: 📦push
+  needs:
+    - build-doxygen-documentation
+
+# deploy-my-pod:
+#   extends: .deploy-image
+#   stage: 🚀deploy
+#   variables:
+#       CONTAINER_NAME: shoppingdoc
+#       CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/mchsamples/preparationamphis/doxygen:main
+#       NAMESPACE_NAME: iut-inf63-mchsamples
+#       NAMESPACE_TOKEN: $NAMESPACE_TOKEN
+#   needs:
+#     - push-doxygen-documentation
