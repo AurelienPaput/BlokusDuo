@@ -9,9 +9,6 @@ class Program
         Joueur joueur5 = new Joueur(1);
         Joueur joueur6 = new Joueur(2);
         Plateau plateauRempliEntierement = new Plateau();
-
-       
-            AfficherPiece(joueur5   );
         
         //placement de toute les pieces du joueur 5
         plateauRempliEntierement.RecevoirPiece(joueur5.Inventaire[19], new Position(9, 8));
