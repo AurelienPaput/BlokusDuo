@@ -157,15 +157,19 @@ namespace BlokusLibrary
             //placement pièce
             if (diag == true)
             {
-                foreach (Position pos in p.LesCellules)
-                {
-                    int x = posi.X + pos.X;
-                    int y = posi.Y + pos.Y;
-                    plateau[x, y] = col;
-                }
                 return true;
             }
             return false;
+        }
+        public void PlacementPiece(Piece p, Position posi)
+        {
+            foreach (Position pos in p.LesCellules)
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+                plateau[x, y] = p.Couleur;
+            }
+            OnPlateauModifie?.Invoke(this);
         }
     }
 }
