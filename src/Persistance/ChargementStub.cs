@@ -12,16 +12,16 @@ namespace Persistance
             List<GameHistory> LesGameHistory = new();
 
             // plateau vide
-            Joueur joueur1 = new Joueur(1);
-            Joueur joueur2 = new Joueur(2);
+            Joueur joueur1 = new Humain(1);
+            Joueur joueur2 = new Humain(2);
 
             Plateau plateauVide = new Plateau();
 
             GameHistory historyVide = new GameHistory(DateTime.Now, plateauVide, joueur1, joueur2);
 
             // plateau avec pièces de départ la 21 le +
-            Joueur joueur3 = new Joueur(1);
-            Joueur joueur4 = new Joueur(2);
+            Joueur joueur3 = new Humain(1);
+            Joueur joueur4 = new Humain(2);
 
             Plateau plateauPieceDepart = new Plateau();
 
@@ -31,8 +31,8 @@ namespace Persistance
             GameHistory historyPieceDepart = new GameHistory(DateTime.Now,plateauPieceDepart,joueur3,joueur4);
 
             // plateau avec toute les pièces posés
-            Joueur joueur5 = new Joueur(1);
-            Joueur joueur6 = new Joueur(2);
+            Joueur joueur5 = new Humain(1);
+            Joueur joueur6 = new Humain(2);
             Plateau plateauRempliEntierement = new Plateau();
 
             //placement de toute les pieces du joueur 5
