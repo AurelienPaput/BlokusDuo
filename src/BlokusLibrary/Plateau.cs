@@ -23,142 +23,43 @@ namespace BlokusLibrary
         public bool RecevoirPiece(Piece p, Position posi)
         {
             int col = p.Couleur;
-            bool diag = false;
-            if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false; //Place une pièce en dehors du plateau
-            if (plateau[posi.X, posi.Y] > 0) return false; //Centre occupé
-            foreach (Position pos in p.LesCellules)
+
+            // Hors plateau
+            if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false;
+            if (plateau[posi.X, posi.Y] > 0) return false;
+
+            // Précalcul des positions absolues
+            var cellules = p.LesCellules
+                .Select(pos => (x: posi.X + pos.X, y: posi.Y + pos.Y))
+                .ToList();
+
+            // Dépassement ou case occupée
+            foreach (var (x, y) in cellules)
             {
-                int x = posi.X + pos.X;
-                int y = posi.Y + pos.Y;
-
-                if (x > 13 || x < 0 ||
-                   y > 13 || y < 0)
-                    return false; //La pièce dépasse
-
-                if (plateau[x, y] > 0) return false; //Une case de la pièce est occupé
+                if (x < 0 || x > 13 || y < 0 || y > 13) return false;
+                if (plateau[x, y] > 0) return false;
             }
 
-            //adjacence
-            foreach (Position pos in p.LesCellules) //coins
+            // Adjacence (aucun voisin orthogonal de même couleur)
+            foreach (var (x, y) in cellules)
             {
-                int x = posi.X + pos.X;
-                int y = posi.Y + pos.Y;
-
-                if (x == 0 && y == 0 &&
-                   (plateau[x + 1, y] == col || plateau[x, y + 1] == col))
-                    return false; // haut gauche
-
-                if (x == 13 && y == 0 &&
-                   (plateau[x - 1, y] == col || plateau[x, y + 1] == col))
-                    return false; // haut droit
-
-                if (x == 0 && y == 13 &&
-                   (plateau[x + 1, y] == col || plateau[x, y - 1] == col))
-                    return false; // bas gauche
-
-                if (x == 13 && y == 13 &&
-                   (plateau[x - 1, y] == col || plateau[x, y - 1] == col))
-                    return false; // bas droit
-            }
-            foreach (Position pos in p.LesCellules) // cotés
-            {
-                int x = posi.X + pos.X;
-                int y = posi.Y + pos.Y;
-                if (x >= 1 && x <= 12 && y == 0 &&
-                   (plateau[x - 1, y] == col || plateau[x + 1, y] == col ||
-                   plateau[x, y + 1] == col))
-                    return false;//Horizontal haut
-                if (x >= 1 && x <= 12 && y == 13 &&
-                   (plateau[x - 1, y] == col || plateau[x + 1, y] == col ||
-                   plateau[x, y - 1] == col))
-                    return false;//Horizontal bas
-
-                if (x == 0 && y >= 1 && y <= 12 &&
-                   (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
-                   plateau[x + 1, y] == col))
-                    return false;//Verticale gauche
-                if (x == 13 && y >= 1 && y <= 12 &&
-                   (plateau[x, y + 1] == col || plateau[x, y - 1] == col ||
-                   plateau[x - 1, y] == col))
-                    return false;//Verticale droite
-            }
-            foreach (Position pos in p.LesCellules) // cas général
-            {
-                int x = posi.X + pos.X;
-                int y = posi.Y + pos.Y;
-
-                if (x >= 1 && x <= 12 &&
-                    y >= 1 && y <= 12 &&
-                    (plateau[x, y - 1] == col || plateau[x + 1, y] == col ||
-                    plateau[x, y + 1] == col || plateau[x - 1, y] == col))
-                    return false;
-            }
-            //case départ
-            foreach (Position pos in p.LesCellules)
-            {
-                int x = posi.X + pos.X;
-                int y = posi.Y + pos.Y;
-                if (plateau[x, y] == -1)
-                {
-                    diag = true;
-                    break;
-                }
-            }
-            //recherche diagonale
-            if (diag == false)
-            {
-                foreach (Position pos in p.LesCellules) //coins
-                {
-                    int x = posi.X + pos.X;
-                    int y = posi.Y + pos.Y;
-                    if (x == 0 && y == 0 && plateau[x + 1, y + 1] == col) diag = true; //haut gauche
-                    if (x == 13 && y == 0 && plateau[x - 1, y + 1] == col) diag = true; //haut droit
-                    if (x == 0 && y == 13 && plateau[x + 1, y - 1] == col) diag = true; //bas gauche
-                    if (x == 13 && y == 13 && plateau[x - 1, y - 1] == col) diag = true; //bas droit
-                    if (diag == true) break;
-                }
+                if (x > 0 && plateau[x - 1, y] == col) return false;
+                if (x < 13 && plateau[x + 1, y] == col) return false;
+                if (y > 0 && plateau[x, y - 1] == col) return false;
+                if (y < 13 && plateau[x, y + 1] == col) return false;
             }
 
-            if (diag == false)
+            // Case départ ou diagonale de même couleur
+            foreach (var (x, y) in cellules)
             {
-                foreach (Position pos in p.LesCellules) // cotés
-                {
-                    int x = posi.X + pos.X;
-                    int y = posi.Y + pos.Y;
-                    if (x >= 1 && x <= 12 && y == 0 &&
-                       (plateau[x - 1, y + 1] == col || plateau[x + 1, y + 1] == col))
-                        diag = true; //haut
-                    if (x >= 1 && x <= 12 && y == 13 &&
-                        (plateau[x - 1, y - 1] == col || plateau[x + 1, y - 1] == col))
-                        diag = true; //bas
-                    if (y >= 1 && y <= 12 && x == 0 &&
-                        (plateau[x + 1, y - 1] == col || plateau[x + 1, y + 1] == col))
-                        diag = true; //gauche
-                    if (y >= 1 && y <= 12 && x == 13 &&
-                        (plateau[x - 1, y - 1] == col || plateau[x - 1, y + 1] == col))
-                        diag = true; //droite
-                    if (diag == true) break;
-                }
+                if (plateau[x, y] == -1) return true;
+
+                if (x > 0 && y > 0 && plateau[x - 1, y - 1] == col) return true;
+                if (x < 13 && y > 0 && plateau[x + 1, y - 1] == col) return true;
+                if (x > 0 && y < 13 && plateau[x - 1, y + 1] == col) return true;
+                if (x < 13 && y < 13 && plateau[x + 1, y + 1] == col) return true;
             }
-            if (diag == false)
-            {
-                foreach (Position pos in p.LesCellules) // cas général
-                {
-                    int x = posi.X + pos.X;
-                    int y = posi.Y + pos.Y;
-                    if (x >= 1 && x <= 12 &&
-                        y >= 1 && y <= 12 &&
-                        (plateau[x - 1, y - 1] == col || plateau[x + 1, y - 1] == col ||
-                        plateau[x - 1, y + 1] == col || plateau[x + 1, y + 1] == col))
-                        diag = true;
-                    if (diag == true) break;
-                }
-            }
-            //placement pièce
-            if (diag == true)
-            {
-                return true;
-            }
+
             return false;
         }
         public void PlacementPiece(Piece p, Position posi)
