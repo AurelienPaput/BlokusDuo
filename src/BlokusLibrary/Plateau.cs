@@ -23,44 +23,41 @@ namespace BlokusLibrary
         public bool RecevoirPiece(Piece p, Position posi)
         {
             int col = p.Couleur;
+            int[] dx = { -1, 0, 1, 0 };
+            int[] dy = { 0, -1, 0, 1 };
+            int[] ddx = { -1, 1, -1, 1 };
+            int[] ddy = { -1, -1, 1, 1 };
 
-            // Hors plateau
             if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false;
             if (plateau[posi.X, posi.Y] > 0) return false;
 
-            // Précalcul des positions absolues
             var cellules = p.LesCellules
                 .Select(pos => (x: posi.X + pos.X, y: posi.Y + pos.Y))
                 .ToList();
 
-            // Dépassement ou case occupée
-            foreach (var (x, y) in cellules)
-            {
-                if (x < 0 || x > 13 || y < 0 || y > 13) return false;
-                if (plateau[x, y] > 0) return false;
-            }
+            if (cellules.Any(c => c.x < 0 || c.x > 13 || c.y < 0 || c.y > 13)) return false;
+            if (cellules.Any(c => plateau[c.x, c.y] > 0)) return false;
 
-            // Adjacence (aucun voisin orthogonal de même couleur)
-            foreach (var (x, y) in cellules)
-            {
-                if (x > 0 && plateau[x - 1, y] == col) return false;
-                if (x < 13 && plateau[x + 1, y] == col) return false;
-                if (y > 0 && plateau[x, y - 1] == col) return false;
-                if (y < 13 && plateau[x, y + 1] == col) return false;
-            }
+            // Aucun voisin orthogonal de même couleur
+            bool AdjacentMemeCouleur(int x, int y) =>
+                Enumerable.Range(0, 4).Any(i =>
+                {
+                    int nx = x + dx[i], ny = y + dy[i];
+                    return nx >= 0 && nx <= 13 && ny >= 0 && ny <= 13 && plateau[nx, ny] == col;
+                });
+
+            if (cellules.Any(c => AdjacentMemeCouleur(c.x, c.y))) return false;
 
             // Case départ ou diagonale de même couleur
-            foreach (var (x, y) in cellules)
-            {
-                if (plateau[x, y] == -1) return true;
+            bool DiagonaleValide(int x, int y) =>
+                plateau[x, y] == -1 ||
+                Enumerable.Range(0, 4).Any(i =>
+                {
+                    int nx = x + ddx[i], ny = y + ddy[i];
+                    return nx >= 0 && nx <= 13 && ny >= 0 && ny <= 13 && plateau[nx, ny] == col;
+                });
 
-                if (x > 0 && y > 0 && plateau[x - 1, y - 1] == col) return true;
-                if (x < 13 && y > 0 && plateau[x + 1, y - 1] == col) return true;
-                if (x > 0 && y < 13 && plateau[x - 1, y + 1] == col) return true;
-                if (x < 13 && y < 13 && plateau[x + 1, y + 1] == col) return true;
-            }
-
-            return false;
+            return cellules.Any(c => DiagonaleValide(c.x, c.y));
         }
         public void PlacementPiece(Piece p, Position posi)
         {
