@@ -1,4 +1,5 @@
 ﻿using BlokusLibrary;
+using System.Diagnostics;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public class Program
@@ -204,6 +205,44 @@ public class Program
     }
 
 
+                /*
+                if (joueurManager.JoueurCourant is Humain)
+                {
+                    int idPiece;
+                    Console.WriteLine("=== CHOIX DE PIECE ===");
+                    Console.WriteLine("Entrez l'ID de la pièce que vous voulez choisir.");
+                    Console.Write("Votre choix : ");
+                    while (!int.TryParse(Console.ReadLine(), out idPiece) || idPiece > 21 || idPiece < 1)
+                    {
+                        Console.Write("Valeur invalide pour l'id de la pièce, recommencez : ");
+                    }
+
+                    bool placed = false;
+                    while (!placed)
+                    {
+                        Console.WriteLine("=== CHOIX D'ACTION ===");
+                        Console.WriteLine("1. Tourner");
+                        Console.WriteLine("2. Retourner");
+                        Console.WriteLine("3. Placer");
+                        Console.Write("Votre choix : ");
+
+                        string? choix = Console.ReadLine();
+
+                        switch (choix)
+                        {
+                            
+                            case "1":
+                                joueurManager.JoueurCourant.OnPieceRotation += Tourner(joueurManager.JoueurCourant,pieceJouee);
+                            case "2":
+                                joueurManager.JoueurCourant.OnPieceRotation += Retourner(joueurManager.JoueurCourant, pieceJouee);
+                            case "3":
+                                Console.WriteLine("Choix invalide.");
+                                return AfficherMenuParametres();
+                        }
+                    }
+                    
+                }
+                */
 
 
     // Démarer une partie
@@ -259,7 +298,11 @@ public class Program
                     continue;
                 }
                 Console.WriteLine($"\nC'est au tour de : {joueurManager.JoueurCourant}");
-                joueurManager.JoueurCourant.JouerUnTour();//joue un tour
+                if (joueurManager.JoueurCourant is Bot)
+                {
+                    joueurManager.JoueurCourant.JouerUnTour(plateau);//joue un tour
+                    continue;
+                }
                 joueurManager.ChangerDeJoueur();
             }
 
