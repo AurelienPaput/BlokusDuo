@@ -13,7 +13,10 @@ namespace BlokusLibrary
         public string Pseudonyme
         { get; private init; }
 
-        public event Action OnPlayerChoice;
+        public event Action OnPieceRotation;
+
+        public delegate Piece OnPlayerPlaceHandler();
+        public event OnPlayerPlaceHandler? OnPlayerPlace;
 
         /// <summary>
         /// Constructeur du Joueur Humain.
@@ -26,10 +29,15 @@ namespace BlokusLibrary
             Pseudonyme = this._pseudonyme;
         }
 
-        public override void JouerUnTour(Plateau plat,Piece p)
+        public override void JouerUnTour(Plateau plat)
         {
-            OnPlayerChoice?.Invoke();
-            RetirerPiece(p);
+            OnPieceRotation?.Invoke();
+
+            Piece? res = OnPlayerPlace?.Invoke();
+            if (res != null)
+            {
+                RetirerPiece(res);
+            }
         }
     }
 }

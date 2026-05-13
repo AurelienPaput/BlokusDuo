@@ -177,7 +177,7 @@ namespace BlokusLibrary
         }
 
 
-        public abstract void JouerUnTour(Plateau plat, Piece p);
+        public abstract void JouerUnTour(Plateau plat);
 
 
     }
