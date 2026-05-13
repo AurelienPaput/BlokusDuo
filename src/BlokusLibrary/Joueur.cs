@@ -177,11 +177,13 @@ namespace BlokusLibrary
             }
         }
 
+            if (InventaireVide() && DernierePiecePosee.Id == 1)
+            {
+                Score += 20;
+            }
+        }
 
         public abstract void JouerUnTour(Plateau plat);
-
-    }
-}
 
     }
 }

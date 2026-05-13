@@ -12,7 +12,7 @@ namespace BlokusLibrary
         /// </summary>
         /// <param name="couleur"></param>
         public Bot(int couleur)
-            : base(couleur) 
+            : base(couleur)
         {}
 
 
@@ -35,7 +35,9 @@ namespace BlokusLibrary
                 }
             }
 
-        }
+        } 
+        */
 
     }
 }
+
