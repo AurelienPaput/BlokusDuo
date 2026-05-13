@@ -101,8 +101,10 @@ class Program
         Console.Clear();
 
         Console.Write("Entrez le pseudonyme du Joueur 1 : ");
-        string pseudo1 = Console.ReadLine();
-        Humain joueur1 = new Humain(pseudo1, 1);
+        string? pseudo1 = Console.ReadLine();
+        Humain joueur1 = string.IsNullOrWhiteSpace(pseudo1)
+            ? new Humain(1)
+            : new Humain(pseudo1, 1);
 
         Joueur joueur2;
         if (contreBot)
@@ -113,8 +115,10 @@ class Program
         else
         {
             Console.Write("Entrez le pseudonyme du Joueur 2 : ");
-            string pseudo2 = Console.ReadLine();
-            joueur2 = new Humain(pseudo2, 2);
+            string? pseudo2 = Console.ReadLine();
+            joueur2 = string.IsNullOrWhiteSpace(pseudo2)
+                ? new Humain(2)
+                : new Humain(pseudo2, 2);
         }
 
         Plateau plateau = new Plateau();
