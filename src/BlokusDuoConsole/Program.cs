@@ -1,5 +1,6 @@
 ﻿using BlokusLibrary;
 using System;
+using System.Runtime.ExceptionServices;
 
 class Program
 {
@@ -94,7 +95,9 @@ class Program
 
     static void AfficherMenuActions(Joueur joueur, Plateau plateau, Piece piece)
     {
-        Console.Clear();
+
+        AfficherPlateau(plateau);
+        AfficherUnePiece(piece, piece.Id);
         Console.WriteLine("=== ACTIONS ===");
         Console.WriteLine("1. Tourner");
         Console.WriteLine("2. Retourner");
@@ -119,7 +122,7 @@ class Program
 
             default:
                 Console.WriteLine("Choix invalide.");
-                AfficherMenuEntree();
+                AfficherMenuActions(joueur, plateau, piece);
                 break;
         }
     }
@@ -129,6 +132,7 @@ class Program
         int newX;
         int newY;
         Console.Clear();
+        AfficherPlateau(plateau);
         Console.WriteLine("=== PLACEMENT DE LA PIECE ==="); 
         Console.WriteLine("Veuillez entrer les coordonnées.");
         Console.WriteLine("Position X :");
@@ -214,8 +218,14 @@ class Program
                 }
                 continue;
             }
-
-            Console.WriteLine($"\nC'est au tour de : {joueurManager.JoueurCourant}");
+            if (joueurManager.JoueurCourant is Humain humain)
+            {
+                Console.WriteLine($"\nC'est au tour de : {humain.Pseudonyme}");
+            }
+            else
+            {
+                Console.WriteLine($"\nC'est au tour de : Bot");
+            }
 
             if (joueurManager.JoueurCourant is Bot)
             {
@@ -225,19 +235,31 @@ class Program
 
             if (joueurManager.JoueurCourant is Humain)
             {
+                AfficherPlateau(plateau);
+                int choix = AfficherMenuTour();
+
+                if (choix == 2)
+                {
+                    bool quitter=AfficherMenuParametres();
+                    if (quitter == false) Environment.Exit(0);
+                }
+                AfficherPlateau(plateau);
                 int idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
                 int PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
                 while(PositionInv == -1)
                 {
                     Console.WriteLine("L'Id de la pièce est faux ou la pièce n'est pas/plus présente dans l'inventaire. Veuillez choisir une autre pièce.");
+                    AfficherPlateau(plateau);
                     idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
                     PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
                 }
                 AfficherMenuActions(joueurManager.JoueurCourant,plateau, joueurManager.JoueurCourant.Inventaire[PositionInv]);
+
+                joueurManager.ChangerDeJoueur();
                 continue;
             }
 
-            joueurManager.ChangerDeJoueur();
+            
         }
     }
 
@@ -273,7 +295,23 @@ class Program
     // =========================================================
     // AFFICHAGE
     // =========================================================
+    static int AfficherMenuTour()
+    {
+        string choix;
+        do
+        {
+            Console.WriteLine("\n╔══════════════════════════╗");
+            Console.WriteLine("║        VOTRE TOUR        ║");
+            Console.WriteLine("╠══════════════════════════╣");
+            Console.WriteLine("║  1. Choisir une pièce    ║");
+            Console.WriteLine("║  2. Paramètres           ║");
+            Console.WriteLine("╚══════════════════════════╝");
+            Console.Write("Votre choix : ");
+            choix = Console.ReadLine();
+        } while (choix != "1" && choix != "2");
 
+        return int.Parse(choix);
+    }
     public static void AfficherLogo()
     {
         Console.ForegroundColor = ConsoleColor.DarkYellow;
