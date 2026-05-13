@@ -6,36 +6,58 @@ using System.Text;
 namespace BlokusLibrary
 {
     /// <summary>
-    /// The manager for the players of the game.
-    /// </summary>
+    /// Classe pour gérer les Joueurs en partie.
+    /// </summary>  
     public class JoueurManager
     {
-        public Joueur JoueurCourant { get; set; }
-        public Joueur Joueur2 { get; private set;  }
+        /// <summary>
+        /// Joueur fictif dont c'est le tour.
+        /// </summary>
+        public Joueur JoueurCourant { get; private set; }
 
+        /// <summary>
+        /// Joueur 1 .
+        /// </summary>
+        public Joueur Joueur1 { get; private init; }
+        /// <summary>
+        /// Joueur 2.
+        /// </summary>
+        public Joueur Joueur2 { get; private init; }
+
+        /// <summary>
+        /// Constructeur de JoueurManager
+        /// </summary>
+        /// <param name="joueur1">Objet de classe Joueur qui représente un des deux joueurs.</param>
+        /// <param name="joueur2">Objet de classe Joueur qui représente un des deux joueurs.</param>
         public JoueurManager(Joueur joueur1, Joueur joueur2)
         {
-            JoueurCourant = joueur1;
+            Joueur1 = joueur1;
             Joueur2 = joueur2;
+            JoueurCourant = Joueur1;
+
         }
 
-        public void ChangerDeJoueur(Joueur joueur)
+        /// <summary>
+        /// Méthode pour changer JoueurCourant avec le nouveau Joueur dont c'est le tour.
+        /// </summary>
+        /// <param name="joueur"></param>
+        public void ChangerDeJoueur()
         {
-            if (JoueurCourant == joueur)
+            if (JoueurCourant == Joueur1)
             {
-                JoueurCourant = (joueur == Joueur2) ? getAutreJoueur() : Joueur2;
+                JoueurCourant = Joueur2;
             }
             else
             {
-                JoueurCourant = joueur;
+                JoueurCourant = Joueur1;
             }
         }
 
-        private Joueur getAutreJoueur()
-        {
-            return (JoueurCourant == Joueur2) ? Joueur2 : JoueurCourant;
-        }
-
+        /// <summary>
+        /// Méthode pour savoir si JoueurCourant ne peux plus jouer.
+        /// </summary>
+        /// <param name="plateau">Le plateau de jeu sur lequel se passe la partie.</param>
+        /// <returns>True si JoueurCourant est bloqué, false sinon.</returns>
         public bool EstBlocke(Plateau plateau)
         {
             if (JoueurCourant.InventaireVide())
