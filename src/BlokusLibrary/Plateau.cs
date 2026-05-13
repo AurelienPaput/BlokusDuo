@@ -87,8 +87,8 @@ namespace BlokusLibrary
                 int x = posi.X + pos.X;
                 int y = posi.Y + pos.Y;
 
-                if (x >= 1 && x <= 12 && 
-                    y >= 1 && y <= 12 && 
+                if (x >= 1 && x <= 12 &&
+                    y >= 1 && y <= 12 &&
                     (plateau[x, y - 1] == col || plateau[x + 1, y] == col ||
                     plateau[x, y + 1] == col || plateau[x - 1, y] == col))
                     return false;
@@ -147,7 +147,7 @@ namespace BlokusLibrary
                     int x = posi.X + pos.X;
                     int y = posi.Y + pos.Y;
                     if (x >= 1 && x <= 12 &&
-                        y >= 1 && y <= 12 && 
+                        y >= 1 && y <= 12 &&
                         (plateau[x - 1, y - 1] == col || plateau[x + 1, y - 1] == col ||
                         plateau[x - 1, y + 1] == col || plateau[x + 1, y + 1] == col))
                         diag = true;
@@ -157,15 +157,19 @@ namespace BlokusLibrary
             //placement pièce
             if (diag == true)
             {
-                foreach (Position pos in p.LesCellules)
-                {
-                    int x = posi.X + pos.X;
-                    int y = posi.Y + pos.Y;
-                    plateau[x, y] = col;
-                }
                 return true;
             }
             return false;
+        }
+        public void PlacementPiece(Piece p, Position posi)
+        {
+            foreach (Position pos in p.LesCellules)
+            {
+                int x = posi.X + pos.X;
+                int y = posi.Y + pos.Y;
+                plateau[x, y] = p.Couleur;
+            }
+            OnPlateauModifie?.Invoke(this);
         }
     }
 }

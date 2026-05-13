@@ -80,6 +80,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1], 1, 1);
             Piece piece1 = new Piece([pos1], 2, 1);
             plateau.RecevoirPiece(piece, posi);
+            plateau.PlacementPiece(piece, posi);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi);
 
@@ -181,6 +182,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos1,pos3,pos4], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -203,6 +205,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -223,6 +226,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -243,6 +247,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -263,6 +268,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -283,6 +289,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -303,6 +310,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -323,6 +331,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -343,6 +352,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -363,6 +373,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -383,6 +394,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -403,6 +415,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -423,6 +436,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -443,6 +457,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -463,6 +478,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -483,6 +499,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -503,6 +520,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -523,6 +541,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -543,6 +562,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -563,6 +583,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -583,6 +604,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -603,6 +625,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -623,6 +646,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -643,6 +667,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -663,6 +688,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -685,6 +711,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -705,6 +732,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -725,6 +753,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -745,6 +774,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -766,6 +796,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -786,6 +817,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -806,6 +838,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -826,6 +859,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -846,6 +880,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -866,6 +901,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -886,6 +922,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -906,6 +943,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -927,6 +965,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -947,6 +986,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -967,6 +1007,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
@@ -987,6 +1028,7 @@ namespace BlokusDuoTest
             Piece piece = new Piece([pos1, pos2], 1, 1);
             Piece piece1 = new Piece([pos3], 2, 1);
             plateau.RecevoirPiece(piece, posi1);
+            plateau.PlacementPiece(piece, posi1);
             // Act
             bool resultat = plateau.RecevoirPiece(piece1, posi2);
 
