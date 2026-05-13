@@ -28,7 +28,7 @@ namespace BlokusLibrary
             {
                 for(int y = 0; y < plat.plateau.GetLength(1); y++)
                 {            
-                    plat.RecevoirPiece(piece,new Position(x,y));
+                    plat.RecevoirPiece(p,new Position(x,y));
                 }
             }
         } 
