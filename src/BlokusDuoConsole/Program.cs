@@ -230,6 +230,7 @@ class Program
             if (joueurManager.JoueurCourant is Bot)
             {
                 (joueurManager.JoueurCourant as Bot).JouerUnTour(plateau);
+                joueurManager.ChangerDeJoueur();
                 continue;
             }
 

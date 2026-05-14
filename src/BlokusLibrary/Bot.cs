@@ -22,6 +22,7 @@ namespace BlokusLibrary
         /// <param name="plat"></param>
         public void JouerUnTour(Plateau plat)
         {
+            bool res = false;
             Position pos = new Position(0, 0);
             foreach (Piece piece in Inventaire)
             {
@@ -30,8 +31,16 @@ namespace BlokusLibrary
                     for (int y = 0; y < plat.plateau.GetLength(1); y++)
                     {
                         pos.SetNewPosition(x, y);
-                        plat.RecevoirPiece(piece, pos);
+                        res = plat.RecevoirPiece(piece, pos);
+                        if (res)
+                        {
+                            plat.PlacementPiece(piece, pos);
+                            RetirerPiece(piece);
+                            return;
+                        }
+                        
                     }
+                    
                 }
             }
 
