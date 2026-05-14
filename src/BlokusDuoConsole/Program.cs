@@ -1,5 +1,6 @@
 ﻿using BlokusLibrary;
 using System;
+using System.Runtime.ExceptionServices;
 
 class Program
 {
@@ -92,6 +93,77 @@ class Program
         }
     }
 
+    static void AfficherMenuActions(Joueur joueur, Plateau plateau, Piece piece)
+    {
+
+        AfficherPlateau(plateau);
+        AfficherUnePiece(piece, piece.Id);
+        Console.WriteLine("=== ACTIONS ===");
+        Console.WriteLine("1. Tourner");
+        Console.WriteLine("2. Retourner");
+        Console.WriteLine("3. Placer");
+        Console.Write("Votre choix : ");
+
+        string? choix = Console.ReadLine();
+
+        switch (choix)
+        {
+            case "1":
+                Tourner(joueur, piece);
+                AfficherMenuActions(joueur, plateau, piece);
+                break;
+            case "2":
+                Retourner(joueur, piece);
+                AfficherMenuActions(joueur, plateau, piece);
+                break;
+            case "3":
+                AfficherMenuPlacement(joueur, plateau, piece);
+                break;
+
+            default:
+                Console.WriteLine("Choix invalide.");
+                AfficherMenuActions(joueur, plateau, piece);
+                break;
+        }
+    }
+
+    static void AfficherMenuPlacement(Joueur joueur, Plateau plateau, Piece piece)
+    {
+        int newX;
+        int newY;
+        Console.Clear();
+        AfficherPlateau(plateau);
+        Console.WriteLine("=== PLACEMENT DE LA PIECE ==="); 
+        Console.WriteLine("Veuillez entrer les coordonnées.");
+        Console.WriteLine("Position X :");
+        while (!int.TryParse(Console.ReadLine(), out newX))
+        {
+            Console.Write("Valeur invalide pour X, recommencez : ");
+        }
+        Console.WriteLine("Position Y :");
+        while (!int.TryParse(Console.ReadLine(), out newY))
+        {
+            Console.Write("Valeur invalide pour Y, recommencez : ");
+        }
+        Placer(joueur, piece,new Position(newX,newY), plateau);
+    }
+
+    static int AfficherMenuChoixPiece(Joueur j)
+    {
+        int idPiece;
+        Console.WriteLine("=== CHOIX DE PIECE ===");
+        Console.WriteLine("Vos pièces restantes : ");
+        AfficherPiece(j);
+        Console.WriteLine("Entrez l'ID de la pièce que vous voulez choisir.");
+        Console.Write("Votre choix : ");
+        while (!int.TryParse(Console.ReadLine(), out idPiece) || idPiece > 21 || idPiece < 1)
+        {
+            Console.Write("Valeur invalide pour l'id de la pièce, recommencez : ");
+        }
+
+        return idPiece;
+    }
+
     // =========================================================
     // DEMARRAGE ET BOUCLE DE JEU
     // =========================================================
@@ -146,16 +218,49 @@ class Program
                 }
                 continue;
             }
-
-            Console.WriteLine($"\nC'est au tour de : {joueurManager.JoueurCourant}");
+            if (joueurManager.JoueurCourant is Humain humain)
+            {
+                Console.WriteLine($"\nC'est au tour de : {humain.Pseudonyme}");
+            }
+            else
+            {
+                Console.WriteLine($"\nC'est au tour de : Bot");
+            }
 
             if (joueurManager.JoueurCourant is Bot)
             {
-                joueurManager.JoueurCourant.JouerUnTour(plateau);
+                (joueurManager.JoueurCourant as Bot).JouerUnTour(plateau);
+                joueurManager.ChangerDeJoueur();
                 continue;
             }
 
-            joueurManager.ChangerDeJoueur();
+            if (joueurManager.JoueurCourant is Humain)
+            {
+                AfficherPlateau(plateau);
+                int choix = AfficherMenuTour();
+
+                if (choix == 2)
+                {
+                    bool quitter=AfficherMenuParametres();
+                    if (quitter == false) Environment.Exit(0);
+                }
+                AfficherPlateau(plateau);
+                int idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
+                int PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
+                while(PositionInv == -1)
+                {
+                    Console.WriteLine("L'Id de la pièce est faux ou la pièce n'est pas/plus présente dans l'inventaire. Veuillez choisir une autre pièce.");
+                    AfficherPlateau(plateau);
+                    idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
+                    PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
+                }
+                AfficherMenuActions(joueurManager.JoueurCourant,plateau, joueurManager.JoueurCourant.Inventaire[PositionInv]);
+
+                joueurManager.ChangerDeJoueur();
+                continue;
+            }
+
+            
         }
     }
 
@@ -191,7 +296,23 @@ class Program
     // =========================================================
     // AFFICHAGE
     // =========================================================
+    static int AfficherMenuTour()
+    {
+        string choix;
+        do
+        {
+            Console.WriteLine("\n╔══════════════════════════╗");
+            Console.WriteLine("║        VOTRE TOUR        ║");
+            Console.WriteLine("╠══════════════════════════╣");
+            Console.WriteLine("║  1. Choisir une pièce    ║");
+            Console.WriteLine("║  2. Paramètres           ║");
+            Console.WriteLine("╚══════════════════════════╝");
+            Console.Write("Votre choix : ");
+            choix = Console.ReadLine();
+        } while (choix != "1" && choix != "2");
 
+        return int.Parse(choix);
+    }
     public static void AfficherLogo()
     {
         Console.ForegroundColor = ConsoleColor.DarkYellow;
@@ -358,19 +479,16 @@ class Program
     }
 
     // =========================================================
-    // CODE COMMENTE (à implémenter)
+    // ACTIONS
     // =========================================================
 
-    /*
-    /// <summary>
-    /// Méthode qui permet à un joueur de placer une pièce sur le plateau de jeu.
-    /// </summary>
-    /// <param name="p">La pièce p que le joueur veut placer.</param>
-    void Placer(Piece p)
+    
+    public static void Tourner(Joueur j, Piece p)
     {
-        if (InventaireVide())
+        if (j.InventaireVide())
         {
             Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
+            return;
         }
 
         if (!j.Inventaire.Contains<Piece>(p))
@@ -382,7 +500,7 @@ class Program
         Console.WriteLine("La pièce à été tournée.");
     }
 
-    void Retourner(Joueur j, Piece p)
+    public static void Retourner(Joueur j, Piece p)
     {
         if (j.InventaireVide())
         {
@@ -399,27 +517,14 @@ class Program
         Console.WriteLine("La pièce à été retournée.");
     }
 
-    Piece? Placer(Joueur j, Piece pi, Position pos, Plateau pla)
+    public static void Placer(Joueur j, Piece pi, Position pos, Plateau pla)
     {
-        if (j.InventaireVide())
-        {
-            Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
-            return null;
-        }
-
-        if (!j.Inventaire.Contains<Piece>(pi))
-        {
-            Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
-            return null;
-        }
-
-        bool res = false;
+        bool res = pla.RecevoirPiece(pi, pos);
 
         while (!res)
         {
             int newX;
             int newY;
-            res = pla.RecevoirPiece(pi, pos);
             Console.WriteLine("La pièce n'a pas pu être placée car elle ne respecte pas une des règles du jeu. Veuillez redonner de nouvelles positions X et Y.");
             Console.WriteLine("Position X :");
             while (!int.TryParse(Console.ReadLine(), out newX))
@@ -432,52 +537,11 @@ class Program
                 Console.Write("Valeur invalide pour Y, recommencez : ");
             }
             pos.SetNewPosition(newX, newY);
+            res = pla.RecevoirPiece(pi, pos);
         }
 
         pla.PlacementPiece(pi, pos);
         Console.WriteLine("La pièce à été placée sur le plateau.");
-        return pi;
+        j.RetirerPiece(pi);
     }
-
-    // Tour du joueur humain (à implémenter dans LancerPartie)
-    if (joueurManager.JoueurCourant is Humain)
-    {
-        int idPiece;
-        Console.WriteLine("=== CHOIX DE PIECE ===");
-        Console.WriteLine("Entrez l'ID de la pièce que vous voulez choisir.");
-        Console.Write("Votre choix : ");
-        while (!int.TryParse(Console.ReadLine(), out idPiece) || idPiece > 21 || idPiece < 1)
-        {
-            Console.Write("Valeur invalide pour l'id de la pièce, recommencez : ");
-        }
-
-        bool placed = false;
-        while (!placed)
-        {
-            Console.WriteLine("=== CHOIX D'ACTION ===");
-            Console.WriteLine("1. Tourner");
-            Console.WriteLine("2. Retourner");
-            Console.WriteLine("3. Placer");
-            Console.Write("Votre choix : ");
-
-            string? choix = Console.ReadLine();
-
-            switch (choix)
-            {
-                case "1":
-                    joueurManager.JoueurCourant.OnPieceRotation += Tourner(joueurManager.JoueurCourant, pieceJouee);
-                    break;
-                case "2":
-                    joueurManager.JoueurCourant.OnPieceRotation += Retourner(joueurManager.JoueurCourant, pieceJouee);
-                    break;
-                case "3":
-                    // Placer la pièce
-                    break;
-                default:
-                    Console.WriteLine("Choix invalide.");
-                    break;
-            }
-        }
-    }
-    */
 }

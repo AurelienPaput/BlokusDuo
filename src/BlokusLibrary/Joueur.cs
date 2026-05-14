@@ -10,7 +10,7 @@ namespace BlokusLibrary
     /// <summary>
     /// Un Joueur du jeu.
     /// </summary>
-    public abstract class Joueur
+    public class Joueur
     {
 
 
@@ -107,7 +107,7 @@ namespace BlokusLibrary
             Inventaire = new ReadOnlyCollection<Piece>(this.inventaire);
 
             Position po1 = new Position(0, 0);                          //Crée une position afin de mettre une position pour la pièce "Non existante" pour DernierePiecePosee.
-            _dernierePiecePosee = new Piece([po1], -1, Couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
+            _dernierePiecePosee = new Piece([po1], -1, couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
         public int RechercherPiece(int id)
@@ -186,8 +186,5 @@ namespace BlokusLibrary
                 Score += 20;
             }
         }
-
-        public abstract void JouerUnTour(Plateau plat);
-
     }
 }
