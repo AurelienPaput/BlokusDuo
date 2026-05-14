@@ -24,28 +24,23 @@ namespace BlokusLibrary
         {
             bool res = false;
             Position pos = new Position(0, 0);
-            foreach (Piece piece in Inventaire)
+            Random rand = new Random();
+            int pieceprise = rand.Next(1, inventaire.Count() - 1);
+            for (int x = 0; x < plat.plateau.GetLength(0); x++)
             {
-                for (int x = 0; x < plat.plateau.GetLength(0); x++)
+                for (int y = 0; y < plat.plateau.GetLength(1); y++)
                 {
-                    for (int y = 0; y < plat.plateau.GetLength(1); y++)
+                    pos.SetNewPosition(x, y);
+                    res = plat.RecevoirPiece(Inventaire[pieceprise], pos);
+                    if (res)
                     {
-                        pos.SetNewPosition(x, y);
-                        res = plat.RecevoirPiece(piece, pos);
-                        if (res)
-                        {
-                            plat.PlacementPiece(piece, pos);
-                            RetirerPiece(piece);
-                            return;
-                        }
-                        
-                    }
-                    
-                }
+                        plat.PlacementPiece(Inventaire[pieceprise], pos);
+                        RetirerPiece(Inventaire[pieceprise]);
+                        return;
+                    } 
+                }     
             }
-
         }
-
     }
 }
 
