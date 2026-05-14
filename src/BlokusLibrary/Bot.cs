@@ -20,7 +20,7 @@ namespace BlokusLibrary
         /// Méthode qui permet au Joueur Bot de jouer un Tour (algorithme basique qui teste tout les possibilités de 
         /// </summary>
         /// <param name="plat"></param>
-        public void JouerUnTour(Plateau plat)
+        public bool JouerUnTour(Plateau plat)
         {
             bool res = false;
             Position pos = new Position(0, 0);
@@ -36,10 +36,12 @@ namespace BlokusLibrary
                     {
                         plat.PlacementPiece(Inventaire[pieceprise], pos);
                         RetirerPiece(Inventaire[pieceprise]);
-                        return;
-                    } 
+                        return true;
+                    }
+                    
                 }     
             }
+            return false;
         }
     }
 }

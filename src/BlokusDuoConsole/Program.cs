@@ -203,6 +203,7 @@ class Program
 
     static void LancerPartie(Plateau plateau, JoueurManager joueurManager)
     {
+        bool finPartieBot = true;
         while (true)
         {
             if (joueurManager.EstBlocke(plateau))
@@ -216,6 +217,14 @@ class Program
                     AfficherResultats(joueurManager);
                     break;
                 }
+
+                if (!finPartieBot)
+                {
+                    Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
+                    AfficherResultats(joueurManager);
+                    break;
+                }
+
                 continue;
             }
             if (joueurManager.JoueurCourant is Humain humain)
@@ -229,7 +238,7 @@ class Program
 
             if (joueurManager.JoueurCourant is Bot)
             {
-                (joueurManager.JoueurCourant as Bot).JouerUnTour(plateau);
+                finPartieBot = (joueurManager.JoueurCourant as Bot).JouerUnTour(plateau);
                 joueurManager.ChangerDeJoueur();
                 continue;
             }
