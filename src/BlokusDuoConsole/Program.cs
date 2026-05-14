@@ -97,7 +97,7 @@ class Program
     {
 
         AfficherPlateau(plateau);
-        AfficherUnePiece(piece, piece.Id);
+        AfficherUnePiece(piece);
         Console.WriteLine("=== ACTIONS ===");
         Console.WriteLine("1. Tourner");
         Console.WriteLine("2. Retourner");
