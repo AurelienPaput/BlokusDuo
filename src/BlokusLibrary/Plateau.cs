@@ -6,20 +6,34 @@ using System.Collections.ObjectModel;
 namespace BlokusLibrary
 {
     /// <summary>
-    /// The grid where the pieces can be placed
+    /// La grille sur laquelle se joue le jeu.
     /// </summary>
     public class Plateau
     {
+        /// <summary>
+        /// Le tableau d'entier à double entrées représentant le <see cref="Plateau"/> de jeu.
+        /// </summary>
         public int[,] plateau;
 
         public delegate void PlateauModifie(Plateau plateau);
         public event PlateauModifie? OnPlateauModifie;
+
+        /// <summary>
+        /// Constructeur d'un <see cref="Plateau"/>.
+        /// </summary>
         public Plateau()
         {
             plateau = new int[14, 14];
             plateau[4, 4] = -1;
             plateau[9, 9] = -1;
         }
+
+        /// <summary>
+        /// Méthode pour permettre au <see cref="Plateau"/> de définir si il peut recevoir ou Non une pièce à la position donnée.
+        /// </summary>
+        /// <param name="p"><see cref="Piece"/> que l'on essaye de placer dans le plateau.</param>
+        /// <param name="posi"><see cref="Position"/> de la pièce qu'on essaye de placer.</param>
+        /// <returns> <c>true</c> si la pièce peut être placée à cette position, <c>false</c> sinon.</returns>
         public bool RecevoirPiece(Piece p, Position posi)
         {
             if (!PositionDePartValidee(posi)) return false;
@@ -77,7 +91,11 @@ namespace BlokusLibrary
             }
             return false;
         }
-
+        /// <summary>
+        /// Méthode qui permet de placer la pièce sur la plateau de jeu via des évènements.
+        /// </summary>
+        /// <param name="p"> <see cref="Piece"/> p à placer dans le plateau. </param>
+        /// <param name="posi"> <see cref="Position"/> posi ou placer la pièce dans le plateau. </param>
         public void PlacementPiece(Piece p, Position posi)
         {
             foreach (Position pos in p.LesCellules)

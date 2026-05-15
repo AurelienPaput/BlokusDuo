@@ -16,7 +16,6 @@ namespace BlokusLibrary
         /// Coordonnée X de la position.
         /// </summary>
         /// <value>Un entier représentant la coordonnée horizontale.</value>
-        /// <exception cref="ArgumentException">Levée si la coordonnée X fournie est négative.</exception>
         private int _x;
         public int X
         {

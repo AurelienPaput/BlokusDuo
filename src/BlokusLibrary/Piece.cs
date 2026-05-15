@@ -6,7 +6,7 @@ using System.Collections.ObjectModel;
 namespace BlokusLibrary
 {
     /// <summary>
-    /// A piece that can be played.
+    /// Une pièce du jeu BlokusDuo.
     /// </summary>
     public class Piece
     {
