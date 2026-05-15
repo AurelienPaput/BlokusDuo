@@ -25,7 +25,9 @@ static class Program
         Console.Clear();
         Console.WriteLine("=== BLOKUS ===");
         Console.WriteLine("1. Nouvelle Partie");
-        Console.WriteLine("2. Quitter");
+        Console.WriteLine("2. Règle");
+        Console.WriteLine("3. Historique");
+        Console.WriteLine("4. Quitter");
         Console.Write(VotreChoix);
 
         string? choix = Console.ReadLine();
@@ -36,6 +38,12 @@ static class Program
                 AfficherMenuSelectionPartie();
                 break;
             case "2":
+                //règle
+                break;
+            case "3":
+                //historique
+                break;
+            case "4":
                 Environment.Exit(0);
                 break;
             default:
