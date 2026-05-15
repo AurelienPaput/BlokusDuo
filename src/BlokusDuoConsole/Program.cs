@@ -114,6 +114,8 @@ static class Program
     {
         AfficherPlateau(plateau);
         AfficherUnePiece(piece);
+        
+       
         Console.WriteLine("=== ACTIONS ===");
         Console.WriteLine("1. Tourner");
         Console.WriteLine("2. Retourner");
@@ -148,6 +150,12 @@ static class Program
         Console.Clear();
         AfficherPlateau(plateau);
         AfficherUnePiece(piece);
+
+        Console.WriteLine("=== RAPPEL ===");
+        Console.WriteLine("Les pièces possède un carré blanc, qui représente la position\n" +
+                          "(0,0) de la pièce. Quand le jeu vous demande ou placer la pièce,\n" +
+                          "la position demandée est celle du point blanc.\n");
+
         Console.WriteLine("=== PLACEMENT DE LA PIECE ===");
         Console.WriteLine("Veuillez entrer les coordonnées. (retour : -1)");
 
@@ -190,13 +198,18 @@ static class Program
     {
         Console.Clear();
         Console.WriteLine("=== REGLES DU JEU ===");
-        Console.WriteLine("\n=== MATÉRIEL ===\n\n-1 Plateau de jeu de 196 cases (14x14) \n-42 pièces (21 pièces Oranges | 21 pièces Violettes)");
+        Console.WriteLine("\n=== MATÉRIEL ===\n\n" +
+                          "-1 Plateau de jeu de 196 cases (14x14) \n" +
+                          "-42 pièces (21 pièces Oranges | 21 pièces Violettes)\n" +
+                          "Les pièces possède un carré blanc, qui représente la position\n" +
+                          "(0,0) de la pièce. Quand le jeu vous demande ou placer la pièce,\n" +
+                          "la position demandée est celle du point blanc.");
         Console.WriteLine("\n=== BUT DU JEU ===\n\nPour chaque joueur, l’objectif est de placer le maximum de carrés sur le plateau.");
         Console.WriteLine("\n=== DÉROULEMENT D'UNE PARTIE ===\n");
         Console.WriteLine("Chaque joueur possède 21 pièces d’une même couleur. Le joueur 1 est orange\n" +
                           "tandis que le deuxième est violet. Le premier joueur place la première pièce\n" +
                           "de son choix sur le plateau de telle sorte que celle-ci recouvre l’un des points\n" +
-                          "de départ du plateau\n");
+                          "de départ du plateau.\n");
         Console.WriteLine("Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de\n" +
                           "la même couleur par un ou plusieurs coins et jamais par les cotés. Cependant,\n" +
                           "les pièces de couleur différente peuvent se toucher par les cotés\n");
