@@ -188,5 +188,10 @@ namespace BlokusLibrary
                 Score += 20;
             }
         }
+
+        public override string ToString()
+        {
+            return "Joueur";
+        }
     }
 }

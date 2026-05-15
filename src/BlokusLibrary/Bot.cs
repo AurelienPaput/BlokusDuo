@@ -42,6 +42,11 @@ namespace BlokusLibrary
             }
             return res;
         }
+
+        public override string ToString()
+        {
+            return "Bot";
+        }
     }
 }
 

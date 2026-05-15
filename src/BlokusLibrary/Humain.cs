@@ -30,5 +30,10 @@ namespace BlokusLibrary
             this._pseudonyme = "John Doe";
             Pseudonyme = this._pseudonyme;
         }
+
+        public override string ToString()
+        {
+            return Pseudonyme;
+        }
     }
 }
