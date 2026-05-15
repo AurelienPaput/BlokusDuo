@@ -93,15 +93,15 @@ class Program
         }
     }
 
-    static void AfficherMenuActions(Joueur joueur, Plateau plateau, Piece piece)
+    static bool AfficherMenuActions(Joueur joueur, Plateau plateau, Piece piece)
     {
-
         AfficherPlateau(plateau);
         AfficherUnePiece(piece);
         Console.WriteLine("=== ACTIONS ===");
         Console.WriteLine("1. Tourner");
         Console.WriteLine("2. Retourner");
         Console.WriteLine("3. Placer");
+        Console.WriteLine("4. Retour");
         Console.Write("Votre choix : ");
 
         string? choix = Console.ReadLine();
@@ -110,45 +110,49 @@ class Program
         {
             case "1":
                 Tourner(joueur, piece);
-                AfficherMenuActions(joueur, plateau, piece);
-                break;
+                return AfficherMenuActions(joueur, plateau, piece);
             case "2":
                 Retourner(joueur, piece);
-                AfficherMenuActions(joueur, plateau, piece);
-                break;
+                return AfficherMenuActions(joueur, plateau, piece);
             case "3":
-                AfficherMenuPlacement(joueur, plateau, piece);
-                break;
-
+                return AfficherMenuPlacement(joueur, plateau, piece);
+            case "4":
+                return false; 
             default:
                 Console.WriteLine("Choix invalide.");
-                AfficherMenuActions(joueur, plateau, piece);
-                break;
+                return AfficherMenuActions(joueur, plateau, piece);
         }
     }
 
-    static void AfficherMenuPlacement(Joueur joueur, Plateau plateau, Piece piece)
+    static bool AfficherMenuPlacement(Joueur joueur, Plateau plateau, Piece piece)
     {
         int newX;
         int newY;
         Console.Clear();
         AfficherPlateau(plateau);
-        Console.WriteLine("=== PLACEMENT DE LA PIECE ==="); 
-        Console.WriteLine("Veuillez entrer les coordonnées.");
+        AfficherUnePiece(piece);
+        Console.WriteLine("=== PLACEMENT DE LA PIECE ===");
+        Console.WriteLine("Veuillez entrer les coordonnées. (retour : -1)");
+
         Console.WriteLine("Position X :");
         while (!int.TryParse(Console.ReadLine(), out newX))
-        {
             Console.Write("Valeur invalide pour X, recommencez : ");
-        }
+
+        if (newX == -1)
+            return AfficherMenuActions(joueur, plateau, piece);
+
         Console.WriteLine("Position Y :");
         while (!int.TryParse(Console.ReadLine(), out newY))
-        {
             Console.Write("Valeur invalide pour Y, recommencez : ");
-        }
-        Placer(joueur, piece,new Position(newX,newY), plateau);
+
+        if (newY == -1)
+            return AfficherMenuActions(joueur, plateau, piece);
+
+        return Placer(joueur, piece, new Position(newX, newY), plateau);
     }
 
-    static int AfficherMenuChoixPiece(Joueur j)
+
+        static int AfficherMenuChoixPiece(Joueur j)
     {
         int idPiece;
         Console.WriteLine("=== CHOIX DE PIECE ===");
@@ -247,29 +251,28 @@ class Program
             {
                 AfficherPlateau(plateau);
                 int choix = AfficherMenuTour();
-
+                    
                 if (choix == 2)
                 {
                     bool quitter=AfficherMenuParametres();
                     if (quitter == false) Environment.Exit(0);
+
                 }
                 AfficherPlateau(plateau);
                 int idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
                 int PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
-                while(PositionInv == -1)
+                while (PositionInv == -1)
                 {
                     Console.WriteLine("L'Id de la pièce est faux ou la pièce n'est pas/plus présente dans l'inventaire. Veuillez choisir une autre pièce.");
                     AfficherPlateau(plateau);
                     idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
                     PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
                 }
-                AfficherMenuActions(joueurManager.JoueurCourant,plateau, joueurManager.JoueurCourant.Inventaire[PositionInv]);
+                bool aPlace = AfficherMenuActions(joueurManager.JoueurCourant, plateau, joueurManager.JoueurCourant.Inventaire[PositionInv]);
 
-                joueurManager.ChangerDeJoueur();
+                    if (aPlace) joueurManager.ChangerDeJoueur();
                 continue;
             }
-
-            
         }
     }
 
@@ -322,6 +325,7 @@ class Program
 
         return int.Parse(choix);
     }
+
     public static void AfficherLogo()
     {
         Console.ForegroundColor = ConsoleColor.DarkYellow;
@@ -399,42 +403,60 @@ class Program
     public static void AfficherPlateau(Plateau plateau)
     {
         AfficherLogo();
-        Console.WriteLine("+---------------------------+");
-        for (int ligne = 0; ligne < plateau.plateau.GetLength(0); ligne++)
+        int nbColonnes = plateau.plateau.GetLength(0);
+        int nbLignes = plateau.plateau.GetLength(1);
+
+        int numWidth = Math.Max(nbLignes.ToString().Length, nbColonnes.ToString().Length);
+
+        Console.Write(new string(' ', numWidth + 2));
+        for (int colonne = 0; colonne < nbColonnes; colonne++)
+            Console.Write(colonne.ToString().PadLeft(numWidth) + " ");
+        Console.WriteLine();
+
+        Console.Write(new string(' ', numWidth + 1) + "+");
+        for (int colonne = 0; colonne < nbColonnes; colonne++)
+            Console.Write(new string('-', numWidth) + "+");
+        Console.WriteLine();
+
+        for (int ligne = 0; ligne < nbLignes; ligne++)
         {
-            Console.Write("|");
-            for (int colonne = 0; colonne < plateau.plateau.GetLength(1); colonne++)
+            Console.Write(ligne.ToString().PadLeft(numWidth) + " |");
+
+            for (int colonne = 0; colonne < nbColonnes; colonne++)
             {
                 int val = plateau.plateau[colonne, ligne];
 
                 if (val == 1)
                 {
                     Console.BackgroundColor = ConsoleColor.DarkYellow;
-                    Console.Write(" ");
+                    Console.Write(new string(' ', numWidth));
                     Console.ResetColor();
                     Console.Write("|");
                 }
                 else if (val == 2)
                 {
                     Console.BackgroundColor = ConsoleColor.DarkMagenta;
-                    Console.Write(" ");
+                    Console.Write(new string(' ', numWidth));
                     Console.ResetColor();
                     Console.Write("|");
                 }
                 else if (val == -1)
                 {
-                    Console.Write("o|");
+                    Console.Write(new string(' ', numWidth - 1) + "o|");
                 }
                 else
                 {
-                    Console.Write(" |");
+                    Console.Write(new string(' ', numWidth) + "|");
                 }
             }
             Console.WriteLine();
-            Console.WriteLine("+---------------------------+");
+
+            Console.Write(new string(' ', numWidth + 1) + "+");
+            for (int colonne = 0; colonne < nbColonnes; colonne++)
+                Console.Write(new string('-', numWidth) + "+");
+            Console.WriteLine();
         }
     }
-
     public static void AfficherPiece(Joueur joueur)
     {
         for (int i = 0; i < joueur.Inventaire.Count; i++)
@@ -526,7 +548,7 @@ class Program
         Console.WriteLine("La pièce à été retournée.");
     }
 
-    public static void Placer(Joueur j, Piece pi, Position pos, Plateau pla)
+    public static bool Placer(Joueur j, Piece pi, Position pos, Plateau pla)
     {
         bool res = pla.RecevoirPiece(pi, pos);
 
@@ -535,16 +557,20 @@ class Program
             int newX;
             int newY;
             Console.WriteLine("La pièce n'a pas pu être placée car elle ne respecte pas une des règles du jeu. Veuillez redonner de nouvelles positions X et Y.");
-            Console.WriteLine("Position X :");
+            Console.Write("Position X :");
             while (!int.TryParse(Console.ReadLine(), out newX))
-            {
                 Console.Write("Valeur invalide pour X, recommencez : ");
-            }
-            Console.WriteLine("Position Y :");
+
+            if (newX == -1)
+                return AfficherMenuActions(j, pla, pi);
+
+            Console.Write("Position Y :");
             while (!int.TryParse(Console.ReadLine(), out newY))
-            {
                 Console.Write("Valeur invalide pour Y, recommencez : ");
-            }
+
+            if (newY == -1)
+                return AfficherMenuActions(j, pla, pi);
+
             pos.SetNewPosition(newX, newY);
             res = pla.RecevoirPiece(pi, pos);
         }
@@ -552,5 +578,6 @@ class Program
         pla.PlacementPiece(pi, pos);
         Console.WriteLine("La pièce à été placée sur le plateau.");
         j.RetirerPiece(pi);
+        return true;
     }
 }
