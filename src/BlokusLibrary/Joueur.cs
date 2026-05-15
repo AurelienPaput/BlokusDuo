@@ -129,6 +129,7 @@ namespace BlokusLibrary
         {
             if (Inventaire.Contains(p))
             {
+                _dernierePiecePosee = p;
                 ModifierScore(p);
                 inventaire.Remove(p);
                 return true;
