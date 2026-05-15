@@ -22,34 +22,50 @@ namespace BlokusLibrary
         }
         public bool RecevoirPiece(Piece p, Position posi)
         {
-            int col = p.Couleur;
+            if (!PositionDePartValidee(posi)) return false;
 
-            // Hors plateau
-            if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false;
-            if (plateau[posi.X, posi.Y] > 0) return false;
-
-            // Précalcul des positions absolues
             var cellules = p.LesCellules
                 .Select(pos => (x: posi.X + pos.X, y: posi.Y + pos.Y))
                 .ToList();
 
-            // Dépassement ou case occupée
+            if (!CellulesValides(cellules)) return false;
+            if (AdjacenceInvalide(cellules, p.Couleur)) return false;
+            if (!DiagonaleOuDepartValide(cellules, p.Couleur)) return false;
+
+            return true;
+        }
+
+        private bool PositionDePartValidee(Position posi)
+        {
+            if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false;
+            if (plateau[posi.X, posi.Y] > 0) return false;
+            return true;
+        }
+
+        private bool CellulesValides(List<(int x, int y)> cellules)
+        {
             foreach (var (x, y) in cellules)
             {
                 if (x < 0 || x > 13 || y < 0 || y > 13) return false;
                 if (plateau[x, y] > 0) return false;
             }
+            return true;
+        }
 
-            // Adjacence (aucun voisin orthogonal de même couleur)
+        private bool AdjacenceInvalide(List<(int x, int y)> cellules, int col)
+        {
             foreach (var (x, y) in cellules)
             {
-                if (x > 0 && plateau[x - 1, y] == col) return false;
-                if (x < 13 && plateau[x + 1, y] == col) return false;
-                if (y > 0 && plateau[x, y - 1] == col) return false;
-                if (y < 13 && plateau[x, y + 1] == col) return false;
+                if (x > 0 && plateau[x - 1, y] == col) return true;
+                if (x < 13 && plateau[x + 1, y] == col) return true;
+                if (y > 0 && plateau[x, y - 1] == col) return true;
+                if (y < 13 && plateau[x, y + 1] == col) return true;
             }
+            return false;
+        }
 
-            // Case départ ou diagonale de même couleur
+        private bool DiagonaleOuDepartValide(List<(int x, int y)> cellules, int col)
+        {
             foreach (var (x, y) in cellules)
             {
                 if (plateau[x, y] == -1) return true;
@@ -59,7 +75,6 @@ namespace BlokusLibrary
                 if (x > 0 && y < 13 && plateau[x - 1, y + 1] == col) return true;
                 if (x < 13 && y < 13 && plateau[x + 1, y + 1] == col) return true;
             }
-
             return false;
         }
 
