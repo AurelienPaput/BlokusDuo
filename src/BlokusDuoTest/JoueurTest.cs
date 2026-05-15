@@ -70,5 +70,135 @@ namespace BlokusDuoTest
             //Assert
             Assert.Equal(-88, j1.Score);
         }
+
+        [Fact]
+        public void DernierePieceChangee()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece p;
+            p = j1.Inventaire[0];
+            j1.RetirerPiece(p);
+
+            //Assert
+            Assert.Equal(p, j1.DernierePiecePosee);
+        }
+
+        [Fact]
+        public void RecherchePieceReussie()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece p;
+            int pos;
+            p = j1.Inventaire[0];
+            pos = j1.RechercherPiece(p.Id);
+
+            //Assert
+            Assert.Equal(0, pos);
+        }
+
+        [Fact]
+        public void RecherchePieceRatee()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece p;
+            int pos;
+            p = j1.Inventaire[0];
+            j1.RetirerPiece(p);
+            pos = j1.RechercherPiece(p.Id);
+
+            //Assert
+            Assert.Equal(-1, pos);
+        }
+
+        [Fact]
+        public void RetirerPieceReussi()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece p;
+            bool res;
+            p = j1.Inventaire[0];
+            res = j1.RetirerPiece(p);
+
+            //Assert
+            Assert.True(res);
+        }
+
+        [Fact]
+        public void RetirerPieceEchec()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece p;
+            bool res;
+            p = j1.Inventaire[0];
+            j1.RetirerPiece(p);
+            res = j1.RetirerPiece(p);
+
+            //Assert
+            Assert.False(res);
+        }
+
+        [Fact]
+        public void AjoutBonusIdDiff1()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            List<Piece> test = new List<Piece>();
+            foreach (Piece p in j1.Inventaire)
+            {
+                test.Add(p);
+            }
+
+            foreach (Piece p in test)
+            {
+                j1.RetirerPiece(p);
+            }
+            j1.AjouterBonus();
+
+            //Assert
+            Assert.Equal(15, j1.Score);
+        }
+
+        [Fact]
+        public void AjoutBonusIdEgal1()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            Piece CubeSolo = j1.Inventaire[0];
+            List<Piece> test = new List<Piece>();
+            foreach (Piece p in j1.Inventaire)
+            {
+                test.Add(p);
+            }
+            test.Remove(CubeSolo);
+
+            foreach (Piece p in test)
+            {
+                j1.RetirerPiece(p);
+            }
+            j1.RetirerPiece(CubeSolo);
+            j1.AjouterBonus();
+
+            //Assert
+            Assert.Equal(20, j1.Score);
+        }
     }
 }
