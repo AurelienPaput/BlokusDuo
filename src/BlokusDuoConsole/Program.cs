@@ -8,6 +8,9 @@ static class Program
     static readonly string VotreChoix = "Votre choix : ";
     static readonly string ChoixInvalide = "Choix invalide.";
     static readonly string Space = "                        ";
+    static DateTime DebutPartie;
+    static DateTime FinPartie;
+
     static void Main(string[] args)
     {
         AfficherMenuEntree();
@@ -205,6 +208,7 @@ static class Program
         JoueurManager joueurManager = new JoueurManager(joueur1, joueur2);
 
         plateau.OnPlateauModifie += AfficherPlateau;
+        DebutPartie = DateTime.Now;
         LancerPartie(plateau, joueurManager);
     }
 
@@ -284,6 +288,7 @@ static class Program
 
     static void AfficherResultats(JoueurManager joueurManager)
     {
+        FinPartie = DateTime.Now;
         joueurManager.Joueur1.AjouterBonus();
         joueurManager.Joueur2.AjouterBonus();
 
@@ -301,6 +306,10 @@ static class Program
             Console.WriteLine($"{nomJ2} a gagné !");
         else
             Console.WriteLine("Egalité !");
+
+        TimeSpan duree = FinPartie - DebutPartie;
+
+        Console.Write($"La partie à duré {duree.Hours:D2}:{duree.Minutes:D2}:{duree.Seconds:D2}.");
 
         Console.WriteLine("\nAppuyer sur une touche pour revenir au menu...");
         Console.ReadKey();
