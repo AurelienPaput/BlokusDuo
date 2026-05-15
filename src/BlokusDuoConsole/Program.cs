@@ -170,7 +170,7 @@ class Program
     }
 
     // =========================================================
-    // DEMARRAGE ET BOUCLE DE JEU
+    // DEMARRAGE 
     // =========================================================
 
     static void DemarrerPartie(bool contreBot)
@@ -205,6 +205,9 @@ class Program
         LancerPartie(plateau, joueurManager);
     }
 
+    // =========================================================
+    // Boucle De Jeu
+    // =========================================================
 
     static void LancerPartie(Plateau plateau, JoueurManager joueurManager)
     {
@@ -216,65 +219,60 @@ class Program
                 Console.WriteLine($"{joueurManager.JoueurCourant} ne peut plus jouer !");
                 joueurManager.ChangerDeJoueur();
 
-                if (joueurManager.EstBlocke(plateau))
+                if (joueurManager.EstBlocke(plateau) || !finPartieBot)
                 {
                     Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
                     AfficherResultats(joueurManager);
                     break;
                 }
-
-                if (!finPartieBot)
-                {
-                    Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
-                    AfficherResultats(joueurManager);
-                    break;
-                }
-
                 continue;
             }
+
             if (joueurManager.JoueurCourant is Humain humain)
             {
                 Console.WriteLine($"\nC'est au tour de : {humain.Pseudonyme}");
+                bool aPlace = GererTourHumain(humain, plateau);
+                if (aPlace) joueurManager.ChangerDeJoueur();
             }
-            else
+            else if (joueurManager.JoueurCourant is Bot bot)
             {
                 Console.WriteLine($"\nC'est au tour de : Bot");
-            }
-
-            if (joueurManager.JoueurCourant is Bot)
-            {
-                finPartieBot = (joueurManager.JoueurCourant as Bot).JouerUnTour(plateau);
-                joueurManager.ChangerDeJoueur();
-                continue;
-            }
-
-            if (joueurManager.JoueurCourant is Humain)
-            {
-                AfficherPlateau(plateau);
-                int choix = AfficherMenuTour();
-                    
-                if (choix == 2)
-                {
-                    bool quitter=AfficherMenuParametres();
-                    if (quitter == false) Environment.Exit(0);
-
-                }
-                AfficherPlateau(plateau);
-                int idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
-                int PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
-                while (PositionInv == -1)
-                {
-                    Console.WriteLine("L'Id de la pièce est faux ou la pièce n'est pas/plus présente dans l'inventaire. Veuillez choisir une autre pièce.");
-                    AfficherPlateau(plateau);
-                    idPiece = AfficherMenuChoixPiece(joueurManager.JoueurCourant);
-                    PositionInv = joueurManager.JoueurCourant.RechercherPiece(idPiece);
-                }
-                bool aPlace = AfficherMenuActions(joueurManager.JoueurCourant, plateau, joueurManager.JoueurCourant.Inventaire[PositionInv]);
-
-                    if (aPlace) joueurManager.ChangerDeJoueur();
-                continue;
+                finPartieBot = GererTourBot(bot, plateau, joueurManager);
             }
         }
+    }
+
+    static bool GererTourHumain(Humain humain, Plateau plateau)
+    {
+        AfficherPlateau(plateau);
+
+        int choix = AfficherMenuTour();
+        if (choix == 2)
+        {
+            bool quitter = AfficherMenuParametres();
+            if (!quitter) Environment.Exit(0);
+        }
+
+        AfficherPlateau(plateau);
+        int idPiece = AfficherMenuChoixPiece(humain);
+        int posInv = humain.RechercherPiece(idPiece);
+
+        while (posInv == -1)
+        {
+            Console.WriteLine("L'Id de la pièce est faux ou la pièce n'est pas/plus présente dans l'inventaire. Veuillez choisir une autre pièce.");
+            AfficherPlateau(plateau);
+            idPiece = AfficherMenuChoixPiece(humain);
+            posInv = humain.RechercherPiece(idPiece);
+        }
+
+        return AfficherMenuActions(humain, plateau, humain.Inventaire[posInv]);
+    }
+
+    static bool GererTourBot(Bot bot, Plateau plateau, JoueurManager joueurManager)
+    {
+        bool finPartieBot = bot.JouerUnTour(plateau);
+        joueurManager.ChangerDeJoueur();
+        return finPartieBot;
     }
 
     // =========================================================
