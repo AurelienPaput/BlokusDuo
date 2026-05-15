@@ -5,6 +5,9 @@ using System.Runtime.ExceptionServices;
 namespace BlokusDuoConsole;
 static class Program
 {
+    static readonly string VotreChoix = "Votre choix : ";
+    static readonly string ChoixInvalide = "Choix invalide.";
+    static readonly string Space = "                        ";
     static void Main(string[] args)
     {
         AfficherMenuEntree();
@@ -20,7 +23,7 @@ static class Program
         Console.WriteLine("=== BLOKUS ===");
         Console.WriteLine("1. Nouvelle Partie");
         Console.WriteLine("2. Quitter");
-        Console.Write("Votre choix : ");
+        Console.Write(VotreChoix);
 
         string? choix = Console.ReadLine();
 
@@ -33,7 +36,7 @@ static class Program
                 Environment.Exit(0);
                 break;
             default:
-                Console.WriteLine("Choix invalide.");
+                Console.WriteLine(ChoixInvalide);
                 AfficherMenuEntree();
                 break;
         }
@@ -46,7 +49,7 @@ static class Program
         Console.WriteLine("1. Joueur vs Joueur");
         Console.WriteLine("2. Joueur vs Bot");
         Console.WriteLine("3. Retour");
-        Console.Write("Votre choix : ");
+        Console.Write(VotreChoix);
 
         string? choix = Console.ReadLine();
 
@@ -62,7 +65,7 @@ static class Program
                 AfficherMenuEntree();
                 break;
             default:
-                Console.WriteLine("Choix invalide.");
+                Console.WriteLine(ChoixInvalide);
                 AfficherMenuSelectionPartie();
                 break;
         }
@@ -78,7 +81,7 @@ static class Program
         Console.WriteLine("=== PARAMETRES ===");
         Console.WriteLine("1. Continuer la partie");
         Console.WriteLine("2. Quitter la partie");
-        Console.Write("Votre choix : ");
+        Console.Write(VotreChoix);
 
         string? choix = Console.ReadLine();
 
@@ -89,7 +92,7 @@ static class Program
             case "2":
                 return false;
             default:
-                Console.WriteLine("Choix invalide.");
+                Console.WriteLine(ChoixInvalide);
                 return AfficherMenuParametres();
         }
     }
@@ -103,7 +106,7 @@ static class Program
         Console.WriteLine("2. Retourner");
         Console.WriteLine("3. Placer");
         Console.WriteLine("4. Retour");
-        Console.Write("Votre choix : ");
+        Console.Write(VotreChoix);
 
         string? choix = Console.ReadLine();
 
@@ -120,7 +123,7 @@ static class Program
             case "4":
                 return false; 
             default:
-                Console.WriteLine("Choix invalide.");
+                Console.WriteLine(ChoixInvalide);
                 return AfficherMenuActions(joueur, plateau, piece);
         }
     }
@@ -160,7 +163,7 @@ static class Program
         Console.WriteLine("Vos pièces restantes : ");
         AfficherPiece(j);
         Console.WriteLine("Entrez l'ID de la pièce que vous voulez choisir.");
-        Console.Write("Votre choix : ");
+        Console.Write(VotreChoix);
         while (!int.TryParse(Console.ReadLine(), out idPiece) || idPiece > 21 || idPiece < 1)
         {
             Console.Write("Valeur invalide pour l'id de la pièce, recommencez : ");
@@ -318,7 +321,7 @@ static class Program
             Console.WriteLine("║  1. Choisir une pièce    ║");
             Console.WriteLine("║  2. Paramètres           ║");
             Console.WriteLine("╚══════════════════════════╝");
-            Console.Write("Votre choix : ");
+            Console.Write(VotreChoix);
             choix = Console.ReadLine();
         } while (choix != "1" && choix != "2");
 
@@ -336,7 +339,7 @@ static class Program
         Console.WriteLine("  ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝");
         Console.ResetColor();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ██████╗ ");
         Console.ForegroundColor = ConsoleColor.White;
@@ -346,7 +349,7 @@ static class Program
         Console.ResetColor();
         Console.WriteLine();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ██╔══██╗");
         Console.ForegroundColor = ConsoleColor.White;
@@ -356,7 +359,7 @@ static class Program
         Console.ResetColor();
         Console.WriteLine();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ██║  ██║");
         Console.ForegroundColor = ConsoleColor.White;
@@ -366,7 +369,7 @@ static class Program
         Console.ResetColor();
         Console.WriteLine();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ██║  ██║");
         Console.ForegroundColor = ConsoleColor.White;
@@ -376,7 +379,7 @@ static class Program
         Console.ResetColor();
         Console.WriteLine();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ██████╔╝");
         Console.ForegroundColor = ConsoleColor.White;
@@ -386,7 +389,7 @@ static class Program
         Console.ResetColor();
         Console.WriteLine();
 
-        Console.Write("                        ");
+        Console.Write(Space);
         Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.Write("  ╚═════╝ ");
         Console.ForegroundColor = ConsoleColor.White;
