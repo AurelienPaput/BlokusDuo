@@ -6,8 +6,8 @@ namespace BlokusLibrary
 {
     public struct GameHistory
     {
-        public DateTime Duree {  get; private init; }
-        private readonly DateTime _duree;
+        public TimeSpan Duree {  get; private init; }
+        private readonly TimeSpan _duree;
 
         public Plateau plateau { get; private init; }
         private readonly Plateau _plateau;
@@ -18,7 +18,7 @@ namespace BlokusLibrary
         public Joueur Joueur2 { get; private init; }
         private readonly Joueur _joueur2;
 
-        public GameHistory(DateTime duree, Plateau plateau, Joueur joueur1, Joueur joueur2)
+        public GameHistory(TimeSpan duree, Plateau plateau, Joueur joueur1, Joueur joueur2)
         {
             _duree = duree;
             _plateau = plateau;

@@ -17,7 +17,7 @@ namespace Persistance
 
             Plateau plateauVide = new Plateau();
 
-            GameHistory historyVide = new GameHistory(DateTime.Now, plateauVide, joueur1, joueur2);
+            GameHistory historyVide = new GameHistory(new TimeSpan(0, 1, 45), plateauVide, joueur1, joueur2);
 
             // plateau avec pièces de départ la 21 le +
             Joueur joueur3 = new Humain(1);
@@ -28,7 +28,7 @@ namespace Persistance
             plateauPieceDepart.RecevoirPiece(joueur3.Inventaire[21], new Position(4, 4));
             plateauPieceDepart.RecevoirPiece(joueur4.Inventaire[21], new Position(9, 9));
 
-            GameHistory historyPieceDepart = new GameHistory(DateTime.Now,plateauPieceDepart,joueur3,joueur4);
+            GameHistory historyPieceDepart = new GameHistory(new TimeSpan(0, 10, 35), plateauPieceDepart,joueur3,joueur4);
 
             // plateau avec toute les pièces posés
             Joueur joueur5 = new Humain(1);
@@ -123,7 +123,7 @@ namespace Persistance
             plateauRempliEntierement.PlacementPiece(joueur6.Inventaire[0], new Position(13, 6));
 
 
-            GameHistory historyRempliEntierement = new GameHistory(DateTime.Now, plateauRempliEntierement, joueur5, joueur6);
+            GameHistory historyRempliEntierement = new GameHistory(new TimeSpan(0, 45, 10), plateauRempliEntierement, joueur5, joueur6);
 
             LesGameHistory.Add(historyVide);
             LesGameHistory.Add(historyPieceDepart);

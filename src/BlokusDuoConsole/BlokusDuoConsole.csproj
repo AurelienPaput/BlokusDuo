@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BlokusLibrary\BlokusLibrary.csproj" />
+    <ProjectReference Include="..\Persistance\Persistance.csproj" />
   </ItemGroup>
 
 </Project>
