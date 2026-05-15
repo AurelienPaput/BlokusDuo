@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.ExceptionServices;
 
+namespace BlokusDuoConsole;
 class Program
 {
     static void Main(string[] args)
