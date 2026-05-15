@@ -153,6 +153,33 @@ namespace BlokusDuoTest
         }
 
         [Fact]
+        public void AjoutBonusIdNegatif()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            j1.AjouterBonus();
+
+            //Assert
+            Assert.Equal(-89, j1.Score);
+        }
+
+        [Fact]
+        public void AjoutBonusInventaireNonVide()
+        {
+            //Arrange
+            var j1 = new Humain(1);
+
+            //Act
+            j1.RetirerPiece(j1.Inventaire[0]);
+            j1.AjouterBonus();
+
+            //Assert
+            Assert.Equal(-88, j1.Score);
+        }
+
+        [Fact]
         public void AjoutBonusIdDiff1()
         {
             //Arrange
