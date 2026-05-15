@@ -22,11 +22,10 @@ namespace Persistance
             // plateau avec pièces de départ la 21 le +
             Joueur joueur3 = new Humain(1);
             Joueur joueur4 = new Humain(2);
-
             Plateau plateauPieceDepart = new Plateau();
 
-            plateauPieceDepart.RecevoirPiece(joueur3.Inventaire[21], new Position(4, 4));
-            plateauPieceDepart.RecevoirPiece(joueur4.Inventaire[21], new Position(9, 9));
+            plateauPieceDepart.PlacementPiece(joueur3.Inventaire[19], new Position(9, 8));
+            plateauPieceDepart.PlacementPiece(joueur4.Inventaire[13], new Position(4, 4));
 
             GameHistory historyPieceDepart = new GameHistory(new TimeSpan(0, 10, 35), plateauPieceDepart,joueur3,joueur4);
 
