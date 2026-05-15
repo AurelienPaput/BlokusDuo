@@ -466,6 +466,21 @@ static class Program
 
     public static void AfficherUnePiece(Piece piece)
     {
+        var (minX, minY, maxX, maxY) = CalculerBornes(piece);
+
+        int offsetX = -minX;
+        int offsetY = -minY;
+        int largeur = maxX - minX + 1;
+        int hauteur = maxY - minY + 1;
+
+        AfficherGrille(piece, offsetX, offsetY, largeur, hauteur);
+
+        Console.WriteLine($"  [{piece.Id}]");
+        Console.WriteLine();
+    }
+
+    private static (int minX, int minY, int maxX, int maxY) CalculerBornes(Piece piece)
+    {
         int maxX = 0, maxY = 0, minX = 0, minY = 0;
         foreach (Position pos in piece.LesCellules)
         {
@@ -474,45 +489,48 @@ static class Program
             if (pos.X < minX) minX = pos.X;
             if (pos.Y < minY) minY = pos.Y;
         }
+        return (minX, minY, maxX, maxY);
+    }
 
-        int offsetX = -minX;
-        int offsetY = -minY;
-        int largeur = maxX - minX + 1;
-        int hauteur = maxY - minY + 1;
-
+    private static void AfficherGrille(Piece piece, int offsetX, int offsetY, int largeur, int hauteur)
+    {
         for (int y = 0; y < hauteur; y++)
         {
             for (int x = 0; x < largeur; x++)
             {
-                bool cellule = false;
-                foreach (Position pos in piece.LesCellules)
-                    if (pos.X + offsetX == x && pos.Y + offsetY == y) { cellule = true; break; }
+                bool cellule = EstUneCellule(piece, x, y, offsetX, offsetY);
 
                 if (cellule)
-                {
-                    bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
-                    Console.ForegroundColor = estOrigine
-                        ? ConsoleColor.White
-                        : (piece.Couleur == 1 ? ConsoleColor.DarkYellow : ConsoleColor.Magenta);
-                    Console.Write("■ ");
-                    Console.ResetColor();
-                }
+                    AfficherCellule(piece, x, y, offsetX, offsetY);
                 else
-                {
                     Console.Write("  ");
-                }
             }
             Console.WriteLine();
         }
-        Console.WriteLine($"  [{piece.Id}]");
-        Console.WriteLine();
+    }
+
+    private static bool EstUneCellule(Piece piece, int x, int y, int offsetX, int offsetY)
+    {
+        foreach (Position pos in piece.LesCellules)
+            if (pos.X + offsetX == x && pos.Y + offsetY == y) return true;
+        return false;
+    }
+
+    private static void AfficherCellule(Piece piece, int x, int y, int offsetX, int offsetY)
+    {
+        bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
+        Console.ForegroundColor = estOrigine
+            ? ConsoleColor.White
+            : (piece.Couleur == 1 ? ConsoleColor.DarkYellow : ConsoleColor.Magenta);
+        Console.Write("■ ");
+        Console.ResetColor();
     }
 
     // =========================================================
     // ACTIONS
     // =========================================================
 
-    
+
     public static void Tourner(Joueur j, Piece p)
     {
         if (j.InventaireVide())
