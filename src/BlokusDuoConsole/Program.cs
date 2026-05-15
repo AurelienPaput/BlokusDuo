@@ -1,6 +1,8 @@
 ﻿using BlokusLibrary;
 using System;
+using System.Numerics;
 using System.Runtime.ExceptionServices;
+using System.Text;
 
 namespace BlokusDuoConsole;
 static class Program
@@ -38,7 +40,7 @@ static class Program
                 AfficherMenuSelectionPartie();
                 break;
             case "2":
-                //règle
+                ReglesDuJeu();
                 break;
             case "3":
                 //historique
@@ -167,7 +169,7 @@ static class Program
     }
 
 
-        static int AfficherMenuChoixPiece(Joueur j)
+    static int AfficherMenuChoixPiece(Joueur j)
     {
         int idPiece;
         Console.WriteLine("=== CHOIX DE PIECE ===");
@@ -181,6 +183,38 @@ static class Program
         }
 
         return idPiece;
+    }
+
+
+    static void ReglesDuJeu()
+    {
+        Console.Clear();
+        Console.WriteLine("=== REGLES DU JEU ===");
+        Console.WriteLine("\n=== MATÉRIEL ===\n\n-1 Plateau de jeu de 196 cases (14x14) \n-42 pièces (21 pièces Oranges | 21 pièces Violettes)");
+        Console.WriteLine("\n=== BUT DU JEU ===\n\nPour chaque joueur, l’objectif est de placer le maximum de carrés sur le plateau.");
+        Console.WriteLine("\n=== DÉROULEMENT D'UNE PARTIE ===\n");
+        Console.WriteLine("Chaque joueur possède 21 pièces d’une même couleur. Le joueur 1 est orange\n" +
+                          "tandis que le deuxième est violet. Le premier joueur place la première pièce\n" +
+                          "de son choix sur le plateau de telle sorte que celle-ci recouvre l’un des points\n" +
+                          "de départ du plateau\n");
+        Console.WriteLine("Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de\n" +
+                          "la même couleur par un ou plusieurs coins et jamais par les cotés. Cependant,\n" +
+                          "les pièces de couleur différente peuvent se toucher par les cotés\n");
+        Console.WriteLine("Les pièces du jeu peuvent être disposées dans n’importe quel sens sur le\n" +
+                          "plateau. Une pièce posée sur le plateau ne peut plus être déplacée jusqu’à la\n" +
+                          "fin de la partie.");
+        Console.WriteLine("\n=== FIN DE LA PARTIE ===\n");
+        Console.WriteLine("Lorsqu’un joueur ne peut plus placer de pièce, il laisse l’autre joueur jouer,\njusqu’au moment où ce dernier est bloqué à son tour.\n" +
+                          "Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu’il n’a\n" +
+                          "pu placer sur le plateau et calcule son résultat:\n" +
+                          "-1 point par carré non posé.\n" +
+                          "+15 points si les 21 pièces ont été posées \n" +
+                          "+20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position.");
+
+        Console.WriteLine("\n\nAppuyer sur une touche pour revenir au menu...");
+        Console.ReadKey();
+        AfficherMenuEntree();
+
     }
 
     // =========================================================
