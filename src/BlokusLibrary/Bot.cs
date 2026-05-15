@@ -36,12 +36,12 @@ namespace BlokusLibrary
                     {
                         plat.PlacementPiece(Inventaire[pieceprise], pos);
                         RetirerPiece(Inventaire[pieceprise]);
-                        return true;
+                        return res;
                     }
                     
                 }     
             }
-            return false;
+            return res;
         }
     }
 }
