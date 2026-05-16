@@ -555,7 +555,7 @@ static class Program
         int nbColonnes = plateau.plateau.GetLength(0);
         int nbLignes = plateau.plateau.GetLength(1);
 
-        int numWidth = Math.Max(nbLignes.ToString().Length, nbColonnes.ToString().Length);
+        int numWidth = Math.Max(nbLignes.ToString().Length, nbColonnes.ToString().Length); 
 
         Console.Write(new string(' ', numWidth + 2));
         for (int colonne = 0; colonne < nbColonnes; colonne++)
@@ -625,10 +625,12 @@ static class Program
     /// <param name="piece"><see cref="Piece"/> que l'on veut afficher.</param>
     public static void AfficherUnePiece(Piece piece)
     {
-        var (minX, minY, maxX, maxY) = CalculerBornes(piece);
+        var (minX, minY, maxX, maxY) = CalculerBornes(piece); //valeures minimales et maximales des positions des cellules d'une pièce.
 
-        int offsetX = -minX;
-        int offsetY = -minY;
+        int offsetX = -minX; //Calcul du décalage de X pour les valeurs négatives.
+        int offsetY = -minY; //Calcul du décalage de Y pour les valeurs négatives.
+
+        //Grille sur laquelle sera affichée la pièce en console.
         int largeur = maxX - minX + 1;
         int hauteur = maxY - minY + 1;
 
@@ -639,10 +641,10 @@ static class Program
     }
 
     /// <summary>
-    /// 
+    /// Calcule les positions minimales et maximales des X et Y d'une pièce pour l'affichage.
     /// </summary>
-    /// <param name="piece"></param>
-    /// <returns></returns>
+    /// <param name="piece"><see cref="Piece"/> dont on cherche les valeurs min et max de X et Y.</param>
+    /// <returns>positions minimales et maximales des X et Y d'une pièce</returns>
     private static (int minX, int minY, int maxX, int maxY) CalculerBornes(Piece piece)
     {
         int maxX = 0, maxY = 0, minX = 0, minY = 0;
@@ -657,13 +659,13 @@ static class Program
     }
 
     /// <summary>
-    /// 
+    /// Affichage des cellules d'une pièce selon sur un espace de la console dédié.
     /// </summary>
-    /// <param name="piece"></param>
-    /// <param name="offsetX"></param>
-    /// <param name="offsetY"></param>
-    /// <param name="largeur"></param>
-    /// <param name="hauteur"></param>
+    /// <param name="piece"><see cref="Piece"/> à afficher.</param>
+    /// <param name="offsetX">Décalage X pour les positions négatives.</param>
+    /// <param name="offsetY">Décalage Y pour les positions négatives.</param>
+    /// <param name="largeur">Largeur de la grille d'affichage.</param>
+    /// <param name="hauteur">hauteur de la grille d'affichage.</param>
     private static void AfficherGrille(Piece piece, int offsetX, int offsetY, int largeur, int hauteur)
     {
         for (int y = 0; y < hauteur; y++)
@@ -682,14 +684,14 @@ static class Program
     }
 
     /// <summary>
-    /// 
+    /// Permet de définir si on affiche une cellule ou un vide sur la console.
     /// </summary>
-    /// <param name="piece"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="offsetX"></param>
-    /// <param name="offsetY"></param>
-    /// <returns></returns>
+    /// <param name="piece"><see cref="Piece"/> que l'on cherche à afficher.</param>
+    /// <param name="x">Position X de la cellule.</param>
+    /// <param name="y">Position Y de la cellule.</param>
+    /// <param name="offsetX">Décalage de X pour les valeurs négatives.</param>
+    /// <param name="offsetY">Décalage de Y pour les valeurs négatives.</param>
+    /// <returns><c>true</c> si la cellule est bien présente dans la pièce, <c>false</c> sinon.</returns>
     private static bool EstUneCellule(Piece piece, int x, int y, int offsetX, int offsetY)
     {
         foreach (Position pos in piece.LesCellules)
@@ -700,11 +702,11 @@ static class Program
     /// <summary>
     /// Affichage en console de la cellule d'une pièce dans une couleure précise (Orange pour le joueur Orange, Magenta pour le joueur Violet, et Blanc pour le point (0,0) de la pièce.
     /// </summary>
-    /// <param name="piece"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="offsetX"></param>
-    /// <param name="offsetY"></param>
+    /// <param name="piece"><see cref="Piece"/> qu'on cherche à afficher.</param>
+    /// <param name="x">Position X de la cellule qu'on veut afficher.</param>
+    /// <param name="y">Position Y de la cellule qu'on veut afficher.</param>
+    /// <param name="offsetX">Décalage de X pour les valeurs négatives.</param>
+    /// <param name="offsetY">Décalage de Y pour les valeurs négatives.</param>
     private static void AfficherCellule(Piece piece, int x, int y, int offsetX, int offsetY)
     {
         bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
