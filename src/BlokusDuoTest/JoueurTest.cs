@@ -6,7 +6,7 @@ namespace BlokusDuoTest
     public class JoueurTest
     {
         [Fact]
-        public void Creation_Joueur_Valide()
+        public void Creation_Humain_Valide()
         {
             //Arrange && Act
             var j1 = new Humain(1);
@@ -16,10 +16,31 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void Creation_Joueur_CouleurInvalide()
+        public void Creation_Humain_CouleurInvalide()
         {
             //Arrange && Act
             var act = () => new Humain(3);
+
+            //Assert
+            Assert.Throws<ArgumentException>(act);
+
+        }
+
+        [Fact]
+        public void Creation_Bot_Valide()
+        {
+            //Arrange && Act
+            var j1 = new Bot(1);
+
+            //Assert
+            Assert.Equal(1, j1.Couleur);
+        }
+
+        [Fact]
+        public void Creation_Bot_CouleurInvalide()
+        {
+            //Arrange && Act
+            var act = () => new Bot(3);
 
             //Assert
             Assert.Throws<ArgumentException>(act);
@@ -226,6 +247,38 @@ namespace BlokusDuoTest
 
             //Assert
             Assert.Equal(20, j1.Score);
+        }
+
+        [Fact]
+        public void JouerUnTourReussite()
+        {
+            //Arrange
+            var j1 = new Bot(1);
+            var plateau = new Plateau();
+
+            //Act
+            bool res = j1.JouerUnTour(plateau);
+
+            //Assert
+            Assert.True(res);
+        }
+
+        [Fact]
+        public void JouerUnTourEchec()
+        {
+            //Arrange
+            var j1 = new Bot(1);
+            var j2 = new Humain(2);
+            Plateau plateauBloque = new Plateau();
+
+
+            //Act
+            plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(4, 4));
+            plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(9, 9));
+            bool res = j1.JouerUnTour(plateauBloque);
+
+            //Assert
+            Assert.False(res);
         }
     }
 }
