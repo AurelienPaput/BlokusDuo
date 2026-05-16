@@ -447,67 +447,140 @@ static class Program
         AfficherMenuEntree();
     }
 
+    /// <summary>
+    /// Méthode pour Afficher l'Historique de parties enregistrées.
+    /// </summary>
     static void AfficherHistorique()
+    {
+        ChargerHistorique();
+
+        int index = 0;
+
+        while (true)
+        {
+            AfficherPartie(index);
+
+            ConsoleKey key = Console.ReadKey(true).Key;
+
+            if (key == ConsoleKey.Q)
+                return;
+
+            index = ChangerIndex(index, key);
+        }
+    }
+
+    /// <summary>
+    /// Méthode pour charger l'historique de parties enregistrées dans le Stub.
+    /// </summary>
+    static void ChargerHistorique()
     {
         if (_historique.Count == 0)
         {
             ChargementStub stub = new ChargementStub();
             _historique = stub.ChargementGameHistory();
         }
-
-        int index = 0;
-
-        while (true)
-        {
-            Console.Clear();
-            Console.WriteLine("=== HISTORIQUE ===");
-            Console.WriteLine($"Partie {index + 1} / {_historique.Count}");
-            Console.WriteLine("──────────────────────────────");
-
-            GameHistory h = _historique[index];
-
-            string nomJ1 = h.Joueur1 is Humain hum1 ? hum1.Pseudonyme : "Bot";
-            string nomJ2 = h.Joueur2 is Humain hum2 ? hum2.Pseudonyme : "Bot";
-
-            Console.WriteLine($"Durée    : {h.Duree.Hours:D2}:{h.Duree.Minutes:D2}:{h.Duree.Seconds:D2}");
-            Console.WriteLine($"{nomJ1} - Score : {h.Joueur1.Score}");
-            Console.WriteLine($"{nomJ2} - Score : {h.Joueur2.Score}");
-
-            if (h.Joueur1.Score > h.Joueur2.Score)
-                Console.WriteLine($"Gagnant : {nomJ1}");
-            else if (h.Joueur2.Score > h.Joueur1.Score)
-                Console.WriteLine($"Gagnant : {nomJ2}");
-            else
-                Console.WriteLine("Égalité !");
-
-            Console.WriteLine("──────────────────────────────");
-            Console.WriteLine("Plateau final :");
-            Console.WriteLine();
-
-            AfficherPlateau(h.plateau);
-
-            Console.WriteLine();
-            if (index > 0) Console.Write("<- | ");
-            Console.Write("Q pour quitter");
-            if (index < _historique.Count - 1) Console.Write(" | ->");
-            Console.WriteLine();
-
-            ConsoleKey key = Console.ReadKey(true).Key;
-
-            switch (key)
-            {
-                case ConsoleKey.LeftArrow:
-                    if (index > 0) index--;
-                    break;
-                case ConsoleKey.RightArrow:
-                    if (index < _historique.Count - 1) index++;
-                    break;
-                case ConsoleKey.Q:
-                    return;
-            }
-        }
     }
 
+    /// <summary>
+    /// Méthode utilisée par l'affichage d'historique pour afficher une partie.
+    /// </summary>
+    /// <param name="index">Index de la partie dans l'historique de parties.</param>
+    static void AfficherPartie(int index)
+    {
+        Console.Clear();
+
+        GameHistory h = _historique[index];
+
+        string nomJ1 = ObtenirNomJoueur(h.Joueur1);
+        string nomJ2 = ObtenirNomJoueur(h.Joueur2);
+
+        Console.WriteLine("=== HISTORIQUE ===");
+        Console.WriteLine($"Partie {index + 1} / {_historique.Count}");
+        Console.WriteLine("──────────────────────────────");
+
+        Console.WriteLine($"Durée : {h.Duree:hh\\:mm\\:ss}");
+        Console.WriteLine($"{nomJ1} - Score : {h.Joueur1.Score}");
+        Console.WriteLine($"{nomJ2} - Score : {h.Joueur2.Score}");
+
+        Console.WriteLine($"Gagnant : {DeterminerGagnant(h, nomJ1, nomJ2)}");
+
+        Console.WriteLine("──────────────────────────────");
+        Console.WriteLine("Plateau final :");
+        Console.WriteLine();
+
+        AfficherPlateau(h.plateau);
+
+        Console.WriteLine();
+        AfficherNavigation(index);
+    }
+
+    /// <summary>
+    /// Méthode pour obtenir le nom du joueur pour l'affichage de l'historique.
+    /// </summary>
+    /// <param name="joueur">Joueur dont on veut obtenir le nom.</param>
+    /// <returns>Le <c>nom</c> du joueur qu'on cherchais à obtenir.</returns>
+    static string ObtenirNomJoueur(Joueur joueur)
+    {
+        return joueur is Humain humain
+            ? humain.Pseudonyme
+            : "Bot";
+    }
+
+    /// <summary>
+    /// Méthode qui determine le gagnant de la partie pour l'affichage de l'historique de parties.
+    /// </summary>
+    /// <param name="h">Historique des parties.</param>
+    /// <param name="nomJ1">Nom du premier <see cref="Joueur"/>.</param>
+    /// <param name="nomJ2">Nom du deuxième <see cref="Joueur"/>.</param>
+    /// <returns>Le <c>nom du joueur 1</c> si c'est lui le gagnant, du <c>joueur 2</c> si c'est lui le gagnant, <c>Égalité</c> sinon.</returns>
+    static string DeterminerGagnant(GameHistory h, string nomJ1, string nomJ2)
+    {
+        if (h.Joueur1.Score > h.Joueur2.Score)
+            return nomJ1;
+
+        if (h.Joueur2.Score > h.Joueur1.Score)
+            return nomJ2;
+
+        return "Égalité";
+    }
+
+    /// <summary>
+    /// Affichage de la navigation dans l'historique de parties.
+    /// </summary>
+    /// <param name="index">Index de la partie actuellement visible.</param>
+    static void AfficherNavigation(int index)
+    {
+        if (index > 0)
+            Console.Write("<- | ");
+
+        Console.Write("Q pour quitter");
+
+        if (index < _historique.Count - 1)
+            Console.Write(" | ->");
+
+        Console.WriteLine();
+    }
+
+    /// <summary>
+    /// Méthode pour changer l'index de la partie que l'on observe actuellement sur l'historique.
+    /// </summary>
+    /// <param name="index">Index de la partie acutellement visible.</param>
+    /// <param name="key">la dernière touche préssée par le Joueur sur son Clavier.</param>
+    /// <returns>Le nouvel indexe de la partie à prendre dans l'historique.</returns>
+    static int ChangerIndex(int index, ConsoleKey key)
+    {
+        switch (key)
+        {
+            case ConsoleKey.LeftArrow:
+                return index > 0 ? index - 1 : index;
+
+            case ConsoleKey.RightArrow:
+                return index < _historique.Count - 1 ? index + 1 : index;
+
+            default:
+                return index;
+        }
+    }
     // =========================================================
     // AFFICHAGE
     // =========================================================
