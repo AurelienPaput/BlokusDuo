@@ -368,9 +368,9 @@ static class Program
             AfficherPlateau(h.plateau);
 
             Console.WriteLine();
-            if (index > 0) Console.Write("← ");
+            if (index > 0) Console.Write("<- | ");
             Console.Write("Q pour quitter");
-            if (index < _historique.Count - 1) Console.Write(" | →");
+            if (index < _historique.Count - 1) Console.Write(" | ->");
             Console.WriteLine();
 
             ConsoleKey key = Console.ReadKey(true).Key;
