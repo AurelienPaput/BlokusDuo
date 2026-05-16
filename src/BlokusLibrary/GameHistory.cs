@@ -12,8 +12,8 @@ namespace BlokusLibrary
         /// <summary>
         /// Durée d'une partie de BlokusDUO.
         /// </summary>
-        public DateTime Duree {  get; private init; }
-        private readonly DateTime _duree;
+        public TimeSpan Duree {  get; private init; }
+        private readonly TimeSpan _duree;
 
         /// <summary>
         /// État final du <see cref="Plateau"/> à la fin de la partie.
@@ -40,7 +40,7 @@ namespace BlokusLibrary
         /// <param name="plateau">État final du plateau lors de la partie.</param>
         /// <param name="joueur1">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
         /// <param name="joueur2">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
-        public GameHistory(DateTime duree, Plateau plateau, Joueur joueur1, Joueur joueur2)
+        public GameHistory(TimeSpan duree, Plateau plateau, Joueur joueur1, Joueur joueur2)
         {
             _duree = duree;
             _plateau = plateau;
