@@ -13,7 +13,6 @@ namespace BlokusLibrary
     public class Joueur
     {
 
-
         private int _couleur;
         /// <summary>
         /// La valeur (en entier) pour différencier la couleur d'un Joueur A et un Joueur B.
@@ -110,6 +109,11 @@ namespace BlokusLibrary
             _dernierePiecePosee = new Piece([po1], -1, couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
+        /// <summary>
+        /// Méthode pour rechercher la position d'une pièce dans l'inventaire du Joueur.
+        /// </summary>
+        /// <param name="id">Entier représentant <see cref="Piece.Id"/> (de 1 à 21) de la pièce.</param>
+        /// <returns>La <c>position dans l'inventaire</c> du Joueur de la pièce si elle à été trouvée, <c>-1</c> sinon</returns>
         public int RechercherPiece(int id)
         {
             for (int i = 0; i < inventaire.Count; i++)
@@ -138,9 +142,6 @@ namespace BlokusLibrary
 
         }
 
-
-
-
         /// <summary>
         /// Méthode qui vérifie si l'inventaire de pièces du Joueur est vide ou non.
         /// </summary>
@@ -158,8 +159,6 @@ namespace BlokusLibrary
         /// Méthode qui ajoute au Score du Joueur le score correspondant de la pièce.
         /// </summary>
         /// <param name="p">La pièce dont on doit ajouter la valeur au score.</param>
-
-
         public void ModifierScore(Piece p)
         {
             Score += p.LesCellules.Count;
