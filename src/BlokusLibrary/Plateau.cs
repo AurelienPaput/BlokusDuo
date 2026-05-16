@@ -49,6 +49,11 @@ namespace BlokusLibrary
             return true;
         }
 
+        /// <summary>
+        /// Une méthode qui verifie que la position donnée est comprise dans la taille du plateau, et que la position de départ n'est pas déjà occupée.
+        /// </summary>
+        /// <param name="posi">La <see cref="Position"/> qui est vérifiée.</param>
+        /// <returns><c>true</c> si la position est valide, <c>false</c> sinon.</returns>
         private bool PositionDePartValidee(Position posi)
         {
             if (posi.X < 0 || posi.X > 13 || posi.Y < 0 || posi.Y > 13) return false;
@@ -56,6 +61,11 @@ namespace BlokusLibrary
             return true;
         }
 
+        /// <summary>
+        /// Méthode qui vérifie si les cellules d'une pièce ont des positions valides par rapport a la grille du Plateau, et ne chevauchent pas une autre pièce.
+        /// </summary>
+        /// <param name="cellules">Liste des cellules de la <see cref="Piece"/> dont on cherche à valider la position.</param>
+        /// <returns><c>true</c> si chaque cellule est bien comprise dans le plateau, <c>false</c> sinon.</returns>
         private bool CellulesValides(List<(int x, int y)> cellules)
         {
             foreach (var (x, y) in cellules)
@@ -66,6 +76,12 @@ namespace BlokusLibrary
             return true;
         }
 
+        /// <summary>
+        /// Méthode qui vérifie si une pièce en touche une autre de la même couleur.
+        /// </summary>
+        /// <param name="cellules">Liste des cellules de la <see cref="Piece"/> dont on cherche à valider la position.</param>
+        /// <param name="col">Couleur dont on vérifie la présence sur le positions.</param>
+        /// <returns><c>true</c> si deux pièces de la même coleurs sont adjacentes, <c>false</c> sinon.</returns>
         private bool AdjacenceInvalide(List<(int x, int y)> cellules, int col)
         {
             foreach (var (x, y) in cellules)
@@ -78,6 +94,12 @@ namespace BlokusLibrary
             return false;
         }
 
+        /// <summary>
+        /// Méthode qui vérifie si une pièce en touche une autre de la même couleur via une diagonale, ou se trouve sur le point de Départ.
+        /// </summary>
+        /// <param name="cellules">Liste des cellules de la <see cref="Piece"/> dont on cherche à valider la position.</param>
+        /// <param name="col">Couleur dont on vérifie la présence sur les positions.</param>
+        /// <returns><c>true</c> si la pièce en diagonale à la même couleur, ou si la pièce placée est mise sur le point de départ, <c>false</c> sinon.</returns>
         private bool DiagonaleOuDepartValide(List<(int x, int y)> cellules, int col)
         {
             foreach (var (x, y) in cellules)
@@ -91,6 +113,7 @@ namespace BlokusLibrary
             }
             return false;
         }
+
         /// <summary>
         /// Méthode qui permet de placer la pièce sur la plateau de jeu via des évènements.
         /// </summary>
