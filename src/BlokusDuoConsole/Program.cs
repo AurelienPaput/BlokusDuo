@@ -479,7 +479,8 @@ static class Program
             ChargementStub stub = new ChargementStub();
             _historique = stub.ChargementGameHistory();
         }
-    }
+    }      
+    
 
     /// <summary>
     /// Méthode utilisée par l'affichage d'historique pour afficher une partie.
@@ -601,7 +602,7 @@ static class Program
             Console.WriteLine("║  2. Paramètres           ║");
             Console.WriteLine("╚══════════════════════════╝");
             Console.Write(VotreChoix);
-            choix = Console.ReadLine();
+            choix = Console.ReadLine() ?? string.Empty;
         } while (choix != "1" && choix != "2");
 
         return int.Parse(choix);
@@ -849,9 +850,13 @@ static class Program
     private static void AfficherCellule(Piece piece, int x, int y, int offsetX, int offsetY)
     {
         bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
+        ConsoleColor couleurPiece = piece.Couleur == 1
+            ? ConsoleColor.DarkYellow
+            : ConsoleColor.Magenta;
+
         Console.ForegroundColor = estOrigine
             ? ConsoleColor.White
-            : (piece.Couleur == 1 ? ConsoleColor.DarkYellow : ConsoleColor.Magenta);
+            : couleurPiece;
         Console.Write("■ ");
         Console.ResetColor();
     }

@@ -10,7 +10,7 @@ namespace BlokusLibrary
     /// <remarks>
     /// Implémente <see cref="IEquatable{T}"/> pour permettre la comparaison par valeur entre deux positions.
     /// </remarks>
-    public class Position : IEquatable<Position>
+    public sealed class Position : IEquatable<Position>
     {
         /// <summary>
         /// Coordonnée X de la position.
