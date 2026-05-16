@@ -4,6 +4,9 @@ using System.Text;
 
 namespace BlokusLibrary
 {
+    /// <summary>
+    /// <see cref="Joueur"/> qu'un utilisateur controle pour le jeu.
+    /// </summary>
     public class Humain : Joueur
     {
         /// <summary>
@@ -14,9 +17,10 @@ namespace BlokusLibrary
         { get; private init; }
 
         /// <summary>
-        /// Constructeur du Joueur Humain.
+        /// Constructeur du joueur <see cref="Humain"/>.
         /// </summary>
-        /// <param name="couleur"></param>
+        /// <param name="pseudonyme">Pseudonyme du joueur.</param>
+        /// <param name="couleur">Valeur entière qui definit la couleur du joueur.</param>
         public Humain(string pseudonyme,int couleur)
             : base(couleur)
         {
@@ -24,6 +28,10 @@ namespace BlokusLibrary
             Pseudonyme = this._pseudonyme;
         }
 
+        /// <summary>
+        /// Constructeur du joueur <see cref="Humain"/>. (qui ne nécéssite pas de pseudo)
+        /// </summary>
+        /// <param name="couleur">Valeur entière qui definit la couleur du joueur.</param>
         public Humain(int couleur)
             : base(couleur)
         {
