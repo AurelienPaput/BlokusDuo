@@ -10,8 +10,12 @@ namespace BlokusDuoTest
         [Fact]
         public void CreePosition_Succes()
         {
-            //Arrange && Act
-            Position p1 = new Position(3, 5);
+            //Arrange
+            int x = 3;
+            int y = 5;
+
+            //Act
+            Position p1 = new Position(x, y);
 
             //Assert
             Assert.Equal(3, p1.X);
@@ -21,8 +25,12 @@ namespace BlokusDuoTest
         [Fact]
         public void CreePosition_CoordNegatives_Succes()
         {
-            //Arrange && Act
-            Position p1 = new Position(-3, -5);
+            //Arrange
+            int x = -3;
+            int y = -5;
+
+            //Act
+            Position p1 = new Position(x, y);
 
             //Assert
             Assert.Equal(-3, p1.X);
@@ -90,9 +98,10 @@ namespace BlokusDuoTest
         {
             //Arrange
             Position p1 = new Position(3, 5);
+            Position? p2 = null;
 
             //Act
-            bool result = p1.Equals(null);
+            bool result = p1.Equals(p2);
 
             //Assert
             Assert.False(result);
@@ -132,8 +141,12 @@ namespace BlokusDuoTest
             Position p1 = new Position(3, 5);
             Position p2 = new Position(3, 5);
 
-            //Act && Assert
-            Assert.Equal(p1.GetHashCode(), p2.GetHashCode());
+            //Act
+            int hash1 = p1.GetHashCode();
+            int hash2 = p2.GetHashCode();
+
+            //Assert
+            Assert.Equal(hash1, hash2);
         }
 
         [Fact]
@@ -143,8 +156,12 @@ namespace BlokusDuoTest
             Position p1 = new Position(3, 5);
             Position p2 = new Position(1, 2);
 
-            //Act && Assert
-            Assert.NotEqual(p1.GetHashCode(), p2.GetHashCode());
+            //Act
+            int hash1 = p1.GetHashCode();
+            int hash2 = p2.GetHashCode();
+
+            //Assert
+            Assert.NotEqual(hash1, hash2);
         }
 
         [Fact]
@@ -166,8 +183,8 @@ namespace BlokusDuoTest
         {
             //Arrange
             Position p1 = new Position(3, 5);
-            Object? o=new Object();
-            o = null;
+            object? o = null;
+
             //Act
             bool result = p1.Equals(o);
 

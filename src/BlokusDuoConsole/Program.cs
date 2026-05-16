@@ -1,7 +1,8 @@
-﻿using BlokusLibrary;
-using System;
+﻿using System;
 using System.Numerics;
 using System.Runtime.ExceptionServices;
+using BlokusLibrary;
+using Persistance;
 using System.Text;
 
 namespace BlokusDuoConsole;
@@ -21,6 +22,7 @@ static class Program
     /// Variable pour Variable pour afficher une suite d'espaces pour l'affichage de logos.
     /// </summary>
     static readonly string Space = "                        ";
+    static List<GameHistory> _historique = new();
 
     /// <summary>
     /// Variable qui retient l'heure de départ de la partie.
@@ -65,7 +67,7 @@ static class Program
                 ReglesDuJeu();
                 break;
             case "3":
-                //historique
+                AfficherHistorique();
                 break;
             case "4":
                 Environment.Exit(0);
@@ -338,6 +340,9 @@ static class Program
                 if (joueurManager.EstBlocke(plateau) || !finPartieBot)
                 {
                     Console.WriteLine("Les deux joueurs sont bloqués. Fin de la partie !");
+                    FinPartie = DateTime.Now;
+                    TimeSpan duree = FinPartie - DebutPartie;
+                    _historique.Add(new GameHistory(duree, plateau, joueurManager.Joueur1, joueurManager.Joueur2));
                     AfficherResultats(joueurManager);
                     break;
                 }
@@ -405,7 +410,7 @@ static class Program
     }
 
     // =========================================================
-    // RESULTATS
+    // RESULTATS/HISTORIQUE
     // =========================================================
 
     /// <summary>
@@ -440,6 +445,67 @@ static class Program
         Console.WriteLine("\nAppuyer sur une touche pour revenir au menu...");
         Console.ReadKey();
         AfficherMenuEntree();
+    }
+
+    static void AfficherHistorique()
+    {
+        if (_historique.Count == 0)
+        {
+            ChargementStub stub = new ChargementStub();
+            _historique = stub.ChargementGameHistory();
+        }
+
+        int index = 0;
+
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("=== HISTORIQUE ===");
+            Console.WriteLine($"Partie {index + 1} / {_historique.Count}");
+            Console.WriteLine("──────────────────────────────");
+
+            GameHistory h = _historique[index];
+
+            string nomJ1 = h.Joueur1 is Humain hum1 ? hum1.Pseudonyme : "Bot";
+            string nomJ2 = h.Joueur2 is Humain hum2 ? hum2.Pseudonyme : "Bot";
+
+            Console.WriteLine($"Durée    : {h.Duree.Hours:D2}:{h.Duree.Minutes:D2}:{h.Duree.Seconds:D2}");
+            Console.WriteLine($"{nomJ1} - Score : {h.Joueur1.Score}");
+            Console.WriteLine($"{nomJ2} - Score : {h.Joueur2.Score}");
+
+            if (h.Joueur1.Score > h.Joueur2.Score)
+                Console.WriteLine($"Gagnant : {nomJ1}");
+            else if (h.Joueur2.Score > h.Joueur1.Score)
+                Console.WriteLine($"Gagnant : {nomJ2}");
+            else
+                Console.WriteLine("Égalité !");
+
+            Console.WriteLine("──────────────────────────────");
+            Console.WriteLine("Plateau final :");
+            Console.WriteLine();
+
+            AfficherPlateau(h.plateau);
+
+            Console.WriteLine();
+            if (index > 0) Console.Write("<- | ");
+            Console.Write("Q pour quitter");
+            if (index < _historique.Count - 1) Console.Write(" | ->");
+            Console.WriteLine();
+
+            ConsoleKey key = Console.ReadKey(true).Key;
+
+            switch (key)
+            {
+                case ConsoleKey.LeftArrow:
+                    if (index > 0) index--;
+                    break;
+                case ConsoleKey.RightArrow:
+                    if (index < _historique.Count - 1) index++;
+                    break;
+                case ConsoleKey.Q:
+                    return;
+            }
+        }
     }
 
     // =========================================================
