@@ -16,16 +16,16 @@ namespace BlokusLibrary
         public Joueur JoueurCourant { get; private set; }
 
         /// <summary>
-        /// Joueur 1 .
+        /// Joueur 1 de la partie en cours.
         /// </summary>
         public Joueur Joueur1 { get; private init; }
         /// <summary>
-        /// Joueur 2.
+        /// Joueur 2 de la partie en cours.
         /// </summary>
         public Joueur Joueur2 { get; private init; }
 
         /// <summary>
-        /// Constructeur de JoueurManager
+        /// Constructeur de JoueurManager.
         /// </summary>
         /// <param name="joueur1">Objet de classe Joueur qui représente un des deux joueurs.</param>
         /// <param name="joueur2">Objet de classe Joueur qui représente un des deux joueurs.</param>
@@ -39,8 +39,7 @@ namespace BlokusLibrary
 
         /// <summary>
         /// Méthode pour changer JoueurCourant avec le nouveau Joueur dont c'est le tour.
-        /// </summary>
-        /// <param name="joueur"></param>
+        /// </summary>Z
         public void ChangerDeJoueur()
         {
             if (JoueurCourant == Joueur1)
@@ -57,7 +56,7 @@ namespace BlokusLibrary
         /// Méthode pour savoir si JoueurCourant ne peux plus jouer.
         /// </summary>
         /// <param name="plateau">Le plateau de jeu sur lequel se passe la partie.</param>
-        /// <returns>True si JoueurCourant est bloqué, false sinon.</returns>
+        /// <returns><c>True</c> si JoueurCourant est bloqué, <c>false</c> sinon.</returns>
         public bool EstBlocke(Plateau plateau)
         {
             if (JoueurCourant.InventaireVide())
