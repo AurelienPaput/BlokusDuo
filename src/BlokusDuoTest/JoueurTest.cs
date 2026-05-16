@@ -280,5 +280,35 @@ namespace BlokusDuoTest
             //Assert
             Assert.False(res);
         }
+
+        [Fact]
+        public void ToStringFonctionnelJoueur()
+        {
+            //Arrange && Act
+            var j1 = new Joueur(1);
+
+            //Assert 
+            Assert.Equal("Joueur", j1.ToString());
+        }
+
+        [Fact]
+        public void ToStringFonctionnelHumain()
+        {
+            //Arrange && Act
+            var j1 = new Humain(1);
+
+            //Assert 
+            Assert.Equal(j1.Pseudonyme, j1.ToString());
+        }
+
+        [Fact]
+        public void ToStringFonctionnelBot()
+        {
+            //Arrange && Act
+            var j1 = new Bot(1);
+
+            //Assert 
+            Assert.Equal("Bot", j1.ToString());
+        }
     }
 }
