@@ -7,10 +7,29 @@ using System.Text;
 namespace BlokusDuoConsole;
 static class Program
 {
+    /// <summary>
+    /// Variable pour afficher "Votre Choix :".
+    /// </summary>
     static readonly string VotreChoix = "Votre choix : ";
+
+    /// <summary>
+    /// Variable pour afficher "Choix invalide".
+    /// </summary>
     static readonly string ChoixInvalide = "Choix invalide.";
+
+    /// <summary>
+    /// Variable pour Variable pour afficher une suite d'espaces pour l'affichage de logos.
+    /// </summary>
     static readonly string Space = "                        ";
+
+    /// <summary>
+    /// Variable qui retient l'heure de départ de la partie.
+    /// </summary>
     static DateTime DebutPartie;
+
+    /// <summary>
+    /// Variable qui retient l'heure de fin de la partie.
+    /// </summary>
     static DateTime FinPartie;
 
     static void Main(string[] args)
@@ -22,6 +41,9 @@ static class Program
     // MENUS
     // =========================================================
 
+    /// <summary>
+    /// Affichage du Menu d'entrée dans l'application console.
+    /// </summary>
     static void AfficherMenuEntree()
     {
         Console.Clear();
@@ -55,6 +77,9 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// Affichage du Menu pour selectioner le mode de jeu.
+    /// </summary>
     static void AfficherMenuSelectionPartie()
     {
         Console.Clear();
@@ -85,9 +110,9 @@ static class Program
     }
 
     /// <summary>
-    /// Menu paramètres accessible en cours de partie.
-    /// Retourne true si le joueur veut continuer, false s'il veut quitter.
+    /// Menu paramètres accessible en cours de partie pour choisir si on veut continuer ou arrêter la partie en cours.
     /// </summary>
+    /// <returns> <c>true</c> si le joueur veut continuer, <c>false</c> s'il veut quitter.</returns>
     static bool AfficherMenuParametres()
     {
         Console.Clear();
@@ -110,6 +135,13 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// Affichage du menu d'actions faisables par le Joueur.
+    /// </summary>
+    /// <param name="joueur">Le <see cref="Joueur"/> qui fait actuellement ses actions.</param>
+    /// <param name="plateau">Le <see cref="Plateau"/> sur lequel les actions du joueur vont faire effet.</param>
+    /// <param name="piece">La <see cref="Piece"/> choisie par le joueur pour son tour.</param>
+    /// <returns>Le code retour de <see cref="AfficherMenuPlacement"/>. si on choisi de placer la pièce, <c>false</c> si on décide de retourner en arrière.</returns>
     static bool AfficherMenuActions(Joueur joueur, Plateau plateau, Piece piece)
     {
         AfficherPlateau(plateau);
@@ -143,10 +175,17 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// Affichage du menu permettant au Joueur de choisir où placer la pièce qu'il à choisi.
+    /// </summary>
+    /// <param name="joueur">Le <see cref="Joueur"/> qui fait actuellement ses actions.</param>
+    /// <param name="plateau">Le <see cref="Plateau"/> sur lequel les actions du joueur vont faire effet.</param>
+    /// <param name="piece">La <see cref="Piece"/> choisie par le joueur pour son tour.</param>
+    /// <returns>Le code retour de <see cref="Placer"/>.</returns>
     static bool AfficherMenuPlacement(Joueur joueur, Plateau plateau, Piece piece)
     {
-        int newX;
-        int newY;
+        int newX; //Position X qui sera utilisée pour la pièce.
+        int newY; //Position Y qui sera utilisée pour la pièce.
         Console.Clear();
         AfficherPlateau(plateau);
         AfficherUnePiece(piece);
@@ -176,13 +215,17 @@ static class Program
         return Placer(joueur, piece, new Position(newX, newY), plateau);
     }
 
-
-    static int AfficherMenuChoixPiece(Joueur j)
+    /// <summary>
+    /// Affichage du menu pour le choix d'une pièce par un joueur.
+    /// </summary>
+    /// <param name="joueur">Le <see cref="Joueur"/> qui fait actuellement ses actions.</param>
+    /// <returns>Le <see cref="Piece.Id"/> de la pièce qui à été choisie par le joueur.</returns>
+    static int AfficherMenuChoixPiece(Joueur joueur)
     {
         int idPiece;
         Console.WriteLine("=== CHOIX DE PIECE ===");
         Console.WriteLine("Vos pièces restantes : ");
-        AfficherPiece(j);
+        AfficherPiece(joueur);
         Console.WriteLine("Entrez l'ID de la pièce que vous voulez choisir.");
         Console.Write(VotreChoix);
         while (!int.TryParse(Console.ReadLine(), out idPiece) || idPiece > 21 || idPiece < 1)
@@ -193,7 +236,9 @@ static class Program
         return idPiece;
     }
 
-
+    /// <summary>
+    /// Affichage des règles du jeu BlokusDUO.
+    /// </summary>
     static void ReglesDuJeu()
     {
         Console.Clear();
@@ -234,6 +279,10 @@ static class Program
     // DEMARRAGE 
     // =========================================================
 
+    /// <summary>
+    /// Méthode pour définir les variables de bases qui serviront à lancer une partie.
+    /// </summary>
+    /// <param name="contreBot"><c>true</c> si la partie se fait contre un <see cref="Bot"/>, false si elle se fait contre un <see cref="Joueur"/>. </param>
     static void DemarrerPartie(bool contreBot)
     {
         Console.Clear();
@@ -241,8 +290,8 @@ static class Program
         Console.Write("Entrez le pseudonyme du Joueur 1 : ");
         string? pseudo1 = Console.ReadLine();
         Humain joueur1 = string.IsNullOrWhiteSpace(pseudo1)
-            ? new Humain(1)
-            : new Humain(pseudo1, 1);
+            ? new Humain(1) //Création d'un Humain sans Pseudo ("John Doe").
+            : new Humain(pseudo1, 1); //Création d'un humain avec le pseudo donné.
 
         Joueur joueur2;
         if (contreBot)
@@ -259,11 +308,11 @@ static class Program
                 : new Humain(pseudo2, 2);
         }
 
-        Plateau plateau = new Plateau();
-        JoueurManager joueurManager = new JoueurManager(joueur1, joueur2);
+        Plateau plateau = new Plateau(); //Création du plateau sur lequel sera joué la partie.
+        JoueurManager joueurManager = new JoueurManager(joueur1, joueur2); //Création du gérant de la partie (Définit qui est le joueur courant, permet l'accès aux variables des joueurs, etc).
 
         plateau.OnPlateauModifie += AfficherPlateau;
-        DebutPartie = DateTime.Now;
+        DebutPartie = DateTime.Now; //Prend l'heure de départ de la partie.
         LancerPartie(plateau, joueurManager);
     }
 
@@ -271,9 +320,14 @@ static class Program
     // Boucle De Jeu
     // =========================================================
 
+    /// <summary>
+    /// Boucle qui permet au jeu d'être joué.
+    /// </summary>
+    /// <param name="plateau"> Le <see cref="Plateau"/> sur lequel sera joué la partie.</param>
+    /// <param name="joueurManager"> Le gestionaire des <see cref="Joueur"/> pour la partie.</param>
     static void LancerPartie(Plateau plateau, JoueurManager joueurManager)
     {
-        bool finPartieBot = true;
+        bool finPartieBot = true; //Variable pour savoir si le Bot n'arrive plus à jouer.
         while (true)
         {
             if (joueurManager.EstBlocke(plateau))
@@ -293,7 +347,7 @@ static class Program
             if (joueurManager.JoueurCourant is Humain humain)
             {
                 Console.WriteLine($"\nC'est au tour de : {humain.Pseudonyme}");
-                bool aPlace = GererTourHumain(humain, plateau);
+                bool aPlace = GererTourHumain(humain, plateau); //Booléen pour savoir si le joueur à placé sa pièce, afin de tester si on peut passer au joueur suivant.
                 if (aPlace) joueurManager.ChangerDeJoueur();
             }
             else if (joueurManager.JoueurCourant is Bot bot)
@@ -304,6 +358,12 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// Méthode qui s'occupe de la gestion du tour d'un <see cref="Humain"/>.
+    /// </summary>
+    /// <param name="humain">L'<see cref="Humain"/> dont c'est le tour</param>
+    /// <param name="plateau">le <see cref="Plateau"/> sur lequel la partie à lieu.</param>
+    /// <returns>Le code de retour de <see cref="AfficherMenuActions(Joueur, Plateau, Piece)"/>.</returns>
     static bool GererTourHumain(Humain humain, Plateau plateau)
     {
         AfficherPlateau(plateau);
@@ -316,8 +376,8 @@ static class Program
         }
 
         AfficherPlateau(plateau);
-        int idPiece = AfficherMenuChoixPiece(humain);
-        int posInv = humain.RechercherPiece(idPiece);
+        int idPiece = AfficherMenuChoixPiece(humain); //Id de la pièce que le Joueur Humain veut utiliser.
+        int posInv = humain.RechercherPiece(idPiece); //Position dans l'inventaire du Joueur de la pièce
 
         while (posInv == -1)
         {
@@ -330,6 +390,13 @@ static class Program
         return AfficherMenuActions(humain, plateau, humain.Inventaire[posInv]);
     }
 
+    /// <summary>
+    /// Méthode qui s'occupe de la gestion du tour d'un <see cref="Bot"/>
+    /// </summary>
+    /// <param name="bot">Le <see cref="Bot"/> dont c'est le tour.</param>
+    /// <param name="plateau">Le <see cref="Plateau"/> sur lequel la partie à lieu.</param>
+    /// <param name="joueurManager">Le gestionaire de <see cref="Joueur"/> qui sert à changer le joueur dont c'est le tour.</param>
+    /// <returns><c>true</c> si le bot est bloqué, <c>false</c> sinon</returns>
     static bool GererTourBot(Bot bot, Plateau plateau, JoueurManager joueurManager)
     {
         bool finPartieBot = bot.JouerUnTour(plateau);
@@ -341,9 +408,13 @@ static class Program
     // RESULTATS
     // =========================================================
 
+    /// <summary>
+    /// Affichage des résultats de la fin de la partie.
+    /// </summary>
+    /// <param name="joueurManager">Le <see cref="JoueurManager"/> qui s'occupait de la gestion des <see cref="Joueur"/> en partie.</param>
     static void AfficherResultats(JoueurManager joueurManager)
     {
-        FinPartie = DateTime.Now;
+        FinPartie = DateTime.Now; //Prend l'heure de fin de la partie.
         joueurManager.Joueur1.AjouterBonus();
         joueurManager.Joueur2.AjouterBonus();
 
@@ -362,7 +433,7 @@ static class Program
         else
             Console.WriteLine("Egalité !");
 
-        TimeSpan duree = FinPartie - DebutPartie;
+        TimeSpan duree = FinPartie - DebutPartie; //Calcul de la durée totale de la partie.
 
         Console.Write($"La partie à duré {duree.Hours:D2}:{duree.Minutes:D2}:{duree.Seconds:D2}.");
 
@@ -374,6 +445,11 @@ static class Program
     // =========================================================
     // AFFICHAGE
     // =========================================================
+
+    /// <summary>
+    /// Affichage du menu de selection de choix du Joueur Courant.
+    /// </summary>
+    /// <returns><c>1</c> si le joueur choisi de placer une <see cref="Piece"/>, <c>2</c> si le joueur veut accéder aux paramètres en pleine partie.</returns>
     static int AfficherMenuTour()
     {
         string choix;
@@ -392,6 +468,9 @@ static class Program
         return int.Parse(choix);
     }
 
+    /// <summary>
+    /// Affichage du Logo du Jeu en Console.
+    /// </summary>
     public static void AfficherLogo()
     {
         Console.ForegroundColor = ConsoleColor.DarkYellow;
@@ -466,6 +545,10 @@ static class Program
         Console.WriteLine();
     }
 
+    /// <summary>
+    /// Affichage du plateau de jeu en Console.
+    /// </summary>
+    /// <param name="plateau"></param>
     public static void AfficherPlateau(Plateau plateau)
     {
         AfficherLogo();
@@ -523,6 +606,11 @@ static class Program
             Console.WriteLine();
         }
     }
+
+    /// <summary>
+    /// Affichage en console de toutes les <see cref="Piece"/> d'un <see cref="Joueur"/>.
+    /// </summary>
+    /// <param name="joueur">Le <see cref="Joueur"/> dont on affiche les <see cref="Piece"/>.</param>
     public static void AfficherPiece(Joueur joueur)
     {
         for (int i = 0; i < joueur.Inventaire.Count; i++)
@@ -531,6 +619,10 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// Affichage d'une seule pièce.
+    /// </summary>
+    /// <param name="piece"><see cref="Piece"/> que l'on veut afficher.</param>
     public static void AfficherUnePiece(Piece piece)
     {
         var (minX, minY, maxX, maxY) = CalculerBornes(piece);
@@ -546,6 +638,11 @@ static class Program
         Console.WriteLine();
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="piece"></param>
+    /// <returns></returns>
     private static (int minX, int minY, int maxX, int maxY) CalculerBornes(Piece piece)
     {
         int maxX = 0, maxY = 0, minX = 0, minY = 0;
@@ -559,6 +656,14 @@ static class Program
         return (minX, minY, maxX, maxY);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="piece"></param>
+    /// <param name="offsetX"></param>
+    /// <param name="offsetY"></param>
+    /// <param name="largeur"></param>
+    /// <param name="hauteur"></param>
     private static void AfficherGrille(Piece piece, int offsetX, int offsetY, int largeur, int hauteur)
     {
         for (int y = 0; y < hauteur; y++)
@@ -576,6 +681,15 @@ static class Program
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="piece"></param>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    /// <param name="offsetX"></param>
+    /// <param name="offsetY"></param>
+    /// <returns></returns>
     private static bool EstUneCellule(Piece piece, int x, int y, int offsetX, int offsetY)
     {
         foreach (Position pos in piece.LesCellules)
@@ -583,6 +697,14 @@ static class Program
         return false;
     }
 
+    /// <summary>
+    /// Affichage en console de la cellule d'une pièce dans une couleure précise (Orange pour le joueur Orange, Magenta pour le joueur Violet, et Blanc pour le point (0,0) de la pièce.
+    /// </summary>
+    /// <param name="piece"></param>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    /// <param name="offsetX"></param>
+    /// <param name="offsetY"></param>
     private static void AfficherCellule(Piece piece, int x, int y, int offsetX, int offsetY)
     {
         bool estOrigine = (x - offsetX) == 0 && (y - offsetY) == 0;
@@ -597,71 +719,88 @@ static class Program
     // ACTIONS
     // =========================================================
 
-
-    public static void Tourner(Joueur j, Piece p)
+    /// <summary>
+    /// Méthode pour gérer l'action de tourner une pièce pour le Joueur actuel.
+    /// </summary>
+    /// <param name="joueur"><see cref="Joueur"/> qui essaye de tourner la pièce.</param>
+    /// <param name="piece"><see cref="Piece"/> que le joueur tente de tourner.</param>
+    public static void Tourner(Joueur joueur, Piece piece)
     {
-        if (j.InventaireVide())
+        if (joueur.InventaireVide())
         {
             Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
             return;
         }
 
-        if (!j.Inventaire.Contains<Piece>(p))
+        if (!joueur.Inventaire.Contains<Piece>(piece))
         {
             Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
             return;
         }
-        p.SeFaireTourner();
+        piece.SeFaireTourner();
         Console.WriteLine("La pièce à été tournée.");
     }
 
-    public static void Retourner(Joueur j, Piece p)
+    /// <summary>
+    /// Méthode pour gérer l'action de retourner une pièce pour le Joueur acutel. (Retourner consiste à se retrouver avec le mirroir de la pièce)
+    /// </summary>
+    /// <param name="joueur"><see cref="Joueur"/> qui essaye de retourner la pièce.</param>
+    /// <param name="piece"><see cref="Piece"/> que le joueur tente de retourner</param>
+    public static void Retourner(Joueur joueur, Piece piece)
     {
-        if (j.InventaireVide())
+        if (joueur.InventaireVide())
         {
             Console.WriteLine("Plus de pièces disponibles : l'inventaire est vide.");
             return;
         }
 
-        if (!j.Inventaire.Contains<Piece>(p))
+        if (!joueur.Inventaire.Contains<Piece>(piece))
         {
             Console.WriteLine("La pièce à déjà été placée lors d'un tour précédent.");
             return;
         }
-        p.RetournerPiece();
+        piece.RetournerPiece();
         Console.WriteLine("La pièce à été retournée.");
     }
 
-    public static bool Placer(Joueur j, Piece pi, Position pos, Plateau pla)
+    /// <summary>
+    /// Méthode pour gérer l'action de Placement d'un pièce sur le Plateau de jeu par le Joueur actuel.
+    /// </summary>
+    /// <param name="joueur"><see cref="Joueur"/> qui essaye de placer une pièce.</param>
+    /// <param name="piece"><see cref="Piece"/> qui tente d'être placée par le joueur.</param>
+    /// <param name="position"><see cref="Position"/> donnée à l'origine par le joueur courant pour le placement de la pièce.</param>
+    /// <param name="plateau"><see cref="Plateau"/>sur lequel va être placé la pièce.</param>
+    /// <returns><c>true</c> si la pièce à bien été placée, le code de retour de <see cref="AfficherMenuActions"/> si <c>-1</c> est donné pour retourner en arrière.</returns>
+    public static bool Placer(Joueur joueur, Piece piece, Position position, Plateau plateau)
     {
-        bool res = pla.RecevoirPiece(pi, pos);
+        bool res = plateau.RecevoirPiece(piece, position); //True si la placement de base de la pièce est bon, false si le joueur doit donner des positions valides.
 
         while (!res)
         {
-            int newX;
-            int newY;
+            int newX; //Nouvelle position X demandée au joueur.
+            int newY; //Nouvelle position Y demandée au joueur.
             Console.WriteLine("La pièce n'a pas pu être placée car elle ne respecte pas une des règles du jeu. Veuillez redonner de nouvelles positions X et Y.");
             Console.Write("Position X :");
             while (!int.TryParse(Console.ReadLine(), out newX))
                 Console.Write("Valeur invalide pour X, recommencez : ");
 
             if (newX == -1)
-                return AfficherMenuActions(j, pla, pi);
+                return AfficherMenuActions(joueur, plateau, piece);
 
             Console.Write("Position Y :");
             while (!int.TryParse(Console.ReadLine(), out newY))
                 Console.Write("Valeur invalide pour Y, recommencez : ");
 
             if (newY == -1)
-                return AfficherMenuActions(j, pla, pi);
+                return AfficherMenuActions(joueur, plateau, piece);
 
-            pos.SetNewPosition(newX, newY);
-            res = pla.RecevoirPiece(pi, pos);
+            position.SetNewPosition(newX, newY);
+            res = plateau.RecevoirPiece(piece, position);
         }
 
-        pla.PlacementPiece(pi, pos);
+        plateau.PlacementPiece(piece, position);
         Console.WriteLine("La pièce à été placée sur le plateau.");
-        j.RetirerPiece(pi);
+        joueur.RetirerPiece(piece);
         return true;
     }
 }
