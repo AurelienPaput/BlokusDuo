@@ -56,6 +56,10 @@
 
 	</ItemGroup>
 	<ItemGroup>
+	  <ProjectReference Include="..\BlokusLibrary\BlokusLibrary.csproj" />
+	  <ProjectReference Include="..\Persistance\Persistance.csproj" />
+	</ItemGroup>
+	<ItemGroup>
 	  <Compile Update="LaunchScreen.xaml.cs">
 	    <DependentUpon>LaunchScreen.xaml</DependentUpon>
 	  </Compile>
