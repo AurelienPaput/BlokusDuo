@@ -91,6 +91,7 @@
                     RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     ColumnSpacing="2.5"
                     RowSpacing="2.5">
+                   
                     <Grid.Resources>
                         <Style TargetType="Rectangle">
                             <Setter Property="Fill" Value="DarkGray"/>
