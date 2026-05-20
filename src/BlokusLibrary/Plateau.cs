@@ -30,6 +30,13 @@ namespace BlokusLibrary
             plateau[4, 4] = -1;
             plateau[9, 9] = -1;
             AffectationDeCellule();
+            OnPlateauModifie += SyncCells; 
+        }
+
+        public void SyncCells(Plateau p)
+        {
+            foreach (var cell in Cells)
+                cell.Value = plateau[cell.Row, cell.Column];
         }
 
         private void AffectationDeCellule()
