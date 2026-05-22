@@ -16,7 +16,8 @@
                         Text="VS. IA"
                         FontSize="30"
                         HeightRequest="100"
-                        Background="#6346cf"/>
+                        Background="#6346cf"
+                        Clicked="OnClickedChooseBot"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
             <VerticalStackLayout VerticalOptions="Center">
@@ -26,13 +27,15 @@
                     FontSize="50"
                     Text="Play" 
                     Padding="50,15" 
-                    FontAutoScalingEnabled="False" 
-                    Margin="0,0,0,15"/>
+                    FontAutoScalingEnabled="False"
+                    Margin="0,0,0,15"
+                    Clicked="OnClickedStartGame"/>
                 <Button
                     Background="Black"
                     FontSize="32"
                     Text="Couleur"
-                    Margin="0,0,0,15"/>
+                    Margin="0,0,0,15"
+                    Clicked="OnClickedChangeColor"/>
                 <Button
                     Text="Retour au Menu Principal"
                     FontSize="32"
@@ -47,6 +50,7 @@
                             Text="Vs. Joueur"
                             FontSize="30"
                             HeightRequest="100"
+                            Clicked="OnClickedChooseHuman"
                             BackgroundColor="#e87917"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
