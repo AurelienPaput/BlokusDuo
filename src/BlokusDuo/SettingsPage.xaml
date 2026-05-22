@@ -3,14 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              Title="Paramètre"
              x:Class="BlokusDuo.SettingsPage"
-             BackgroundColor="DarkCyan">
+             BackgroundColor="LightCyan">
     <Grid VerticalOptions="Center" HorizontalOptions="Center">
-        <Border Stroke="#AAAAAA"
+        <Border Stroke="Black"
                 StrokeThickness="2"
                 StrokeShape="RoundRectangle 12"
                 Padding="100"
                 WidthRequest="800"
-                BackgroundColor="AliceBlue">
+                BackgroundColor="DarkGray">
             <VerticalStackLayout Spacing="20">
                 <Label Text="Paramètre"
                        FontSize="24"
@@ -25,28 +25,31 @@
                         <HorizontalStackLayout Spacing="10">
                             <Button Text="ᴠᴏʟᴜᴍᴇ : ▮▮▮▮▮▮▮▮"
                                     WidthRequest="200"
-                                    BackgroundColor="DarkCyan"/>
+                                    BackgroundColor="LightCyan"
+                                    TextColor="Black"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="End">
-                        <Label Text="COLORS"
+                        <Label Text="THEMES"
                                FontSize="20"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
                         <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                            <BoxView Color="LightGray"
-                                     WidthRequest="40"
+                            <Button BackgroundColor="LightCyan"
+                                     WidthRequest="85"
                                      HeightRequest="40"
-                                     CornerRadius="8"/>
-                            <BoxView Color="Black"
-                                     WidthRequest="40"
+                                     CornerRadius="8"
+                                    Text="Clair" TextColor="Black" FontSize="15"/>
+                            <Button BackgroundColor="Black"
+                                     WidthRequest="85"
                                      HeightRequest="40"
-                                     CornerRadius="8"/>
+                                     CornerRadius="8"
+                                    Text="Sombre" TextColor="White" FontSize="15"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </Grid>
                 <BoxView HeightRequest="1"
-                         Color="#CCCCCC"
+                         Color="Black"
                          HorizontalOptions="Fill"/>
                 <VerticalStackLayout Spacing="10">
                     <Label Text="MUSIC"
@@ -54,9 +57,9 @@
                            FontAttributes="Bold"
                            HorizontalOptions="Center"/>
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="◄◄" WidthRequest="150" BackgroundColor="DarkCyan"/>
-                        <Button Text="▐▐ "      WidthRequest="150" BackgroundColor="DarkCyan"/>
-                        <Button Text="►►"   WidthRequest="150" BackgroundColor="DarkCyan"/>
+                        <Button Text="◄◄" WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
+                        <Button Text="▐▐ "      WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
+                        <Button Text="►►"   WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>
@@ -65,8 +68,8 @@
                 WidthRequest="36"
                 HeightRequest="36"
                 CornerRadius="18"
-                FontSize="14"
-                BackgroundColor="#AAAAAA"
+                FontSize="14"   
+                BackgroundColor="Black"
                 TextColor="White"
                 HorizontalOptions="End"
                 VerticalOptions="Start"
