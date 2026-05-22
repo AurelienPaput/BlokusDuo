@@ -19,6 +19,8 @@ namespace BlokusLibrary
         public delegate void PlateauModifie(Plateau plateau);
         public event PlateauModifie? OnPlateauModifie;
 
+        public ObservableCollection<Cellule> Cells { get; } = new();
+
         /// <summary>
         /// Constructeur d'un <see cref="Plateau"/>.
         /// </summary>
@@ -27,7 +29,23 @@ namespace BlokusLibrary
             plateau = new int[14, 14];
             plateau[4, 4] = -1;
             plateau[9, 9] = -1;
+            AffectationDeCellule();
+            OnPlateauModifie += SyncCells; 
         }
+
+        public void SyncCells(Plateau p)
+        {
+            foreach (var cell in Cells)
+                cell.Value = plateau[cell.Row, cell.Column];
+        }
+
+        private void AffectationDeCellule()
+        {
+            for (int row = 0; row < 14; row++)
+                for (int col = 0; col < 14; col++)
+                    Cells.Add(new Cellule { Row = row, Column = col, Value = plateau[row, col] });
+        }
+
 
         /// <summary>
         /// Méthode pour permettre au <see cref="Plateau"/> de définir si il peut recevoir ou Non une pièce à la position donnée.

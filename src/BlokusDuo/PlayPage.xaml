@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BlokusDuo.PlayPage">
+             x:Class="BlokusDuo.PlayPage"
+             xmlns:local="clr-namespace:BlokusDuo"
+             xmlns:lib="clr-namespace:BlokusLibrary;assembly=BlokusLibrary">
+
+    <ContentPage.Resources>
+        <local:CelluleColorConverter x:Key="CelluleColorConverter"/>
+    </ContentPage.Resources>
+    
     <Grid
         BackgroundColor="LightCyan"
         ColumnDefinitions="*,2*,*">
@@ -41,7 +48,7 @@
         </Grid>
         <Grid
             Grid.Column="1"
-            RowDefinitions="*,10*"
+            RowDefinitions="*,9*,*"
             ColumnDefinitions="*,7*,*">
             <Grid
                 Grid.Row="0"
@@ -75,6 +82,8 @@
                     HorizontalOptions="Center" 
                     VerticalOptions="Center"/>
             </Grid>
+
+
             <Border
                     Grid.Row="1"
                     Grid.Column="1"
@@ -90,230 +99,35 @@
                     ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     ColumnSpacing="2.5"
-                    RowSpacing="2.5">
-                    <Grid.Resources>
-                        <Style TargetType="Rectangle">
-                            <Setter Property="Fill" Value="DarkGray"/>
-                        </Style>
-                    </Grid.Resources>
-                    <Rectangle Grid.Row="0" Grid.Column="0"/>
-                    <Rectangle Grid.Row="0" Grid.Column="1"/>
-                    <Rectangle Grid.Row="0" Grid.Column="2"/>
-                    <Rectangle Grid.Row="0" Grid.Column="3"/>
-                    <Rectangle Grid.Row="0" Grid.Column="4"/>
-                    <Rectangle Grid.Row="0" Grid.Column="5"/>
-                    <Rectangle Grid.Row="0" Grid.Column="6"/>
-                    <Rectangle Grid.Row="0" Grid.Column="7"/>
-                    <Rectangle Grid.Row="0" Grid.Column="8"/>
-                    <Rectangle Grid.Row="0" Grid.Column="9"/>
-                    <Rectangle Grid.Row="0" Grid.Column="10"/>
-                    <Rectangle Grid.Row="0" Grid.Column="11"/>
-                    <Rectangle Grid.Row="0" Grid.Column="12"/>
-                    <Rectangle Grid.Row="0" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="1" Grid.Column="0"/>
-                    <Rectangle Grid.Row="1" Grid.Column="1"/>
-                    <Rectangle Grid.Row="1" Grid.Column="2"/>
-                    <Rectangle Grid.Row="1" Grid.Column="3"/>
-                    <Rectangle Grid.Row="1" Grid.Column="4"/>
-                    <Rectangle Grid.Row="1" Grid.Column="5"/>
-                    <Rectangle Grid.Row="1" Grid.Column="6"/>
-                    <Rectangle Grid.Row="1" Grid.Column="7"/>
-                    <Rectangle Grid.Row="1" Grid.Column="8"/>
-                    <Rectangle Grid.Row="1" Grid.Column="9"/>
-                    <Rectangle Grid.Row="1" Grid.Column="10"/>
-                    <Rectangle Grid.Row="1" Grid.Column="11"/>
-                    <Rectangle Grid.Row="1" Grid.Column="12"/>
-                    <Rectangle Grid.Row="1" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="2" Grid.Column="0"/>
-                    <Rectangle Grid.Row="2" Grid.Column="1"/>
-                    <Rectangle Grid.Row="2" Grid.Column="2"/>
-                    <Rectangle Grid.Row="2" Grid.Column="3"/>
-                    <Rectangle Grid.Row="2" Grid.Column="4"/>
-                    <Rectangle Grid.Row="2" Grid.Column="5"/>
-                    <Rectangle Grid.Row="2" Grid.Column="6"/>
-                    <Rectangle Grid.Row="2" Grid.Column="7"/>
-                    <Rectangle Grid.Row="2" Grid.Column="8"/>
-                    <Rectangle Grid.Row="2" Grid.Column="9"/>
-                    <Rectangle Grid.Row="2" Grid.Column="10"/>
-                    <Rectangle Grid.Row="2" Grid.Column="11"/>
-                    <Rectangle Grid.Row="2" Grid.Column="12"/>
-                    <Rectangle Grid.Row="2" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="3" Grid.Column="0"/>
-                    <Rectangle Grid.Row="3" Grid.Column="1"/>
-                    <Rectangle Grid.Row="3" Grid.Column="2"/>
-                    <Rectangle Grid.Row="3" Grid.Column="3"/>
-                    <Rectangle Grid.Row="3" Grid.Column="4"/>
-                    <Rectangle Grid.Row="3" Grid.Column="5"/>
-                    <Rectangle Grid.Row="3" Grid.Column="6"/>
-                    <Rectangle Grid.Row="3" Grid.Column="7"/>
-                    <Rectangle Grid.Row="3" Grid.Column="8"/>
-                    <Rectangle Grid.Row="3" Grid.Column="9"/>
-                    <Rectangle Grid.Row="3" Grid.Column="10"/>
-                    <Rectangle Grid.Row="3" Grid.Column="11"/>
-                    <Rectangle Grid.Row="3" Grid.Column="12"/>
-                    <Rectangle Grid.Row="3" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="4" Grid.Column="0"/>
-                    <Rectangle Grid.Row="4" Grid.Column="1"/>
-                    <Rectangle Grid.Row="4" Grid.Column="2"/>
-                    <Rectangle Grid.Row="4" Grid.Column="3"/>
-                    <Rectangle Grid.Row="4" Grid.Column="4"/>
-                    <Rectangle Grid.Row="4" Grid.Column="5"/>
-                    <Rectangle Grid.Row="4" Grid.Column="6"/>
-                    <Rectangle Grid.Row="4" Grid.Column="7"/>
-                    <Rectangle Grid.Row="4" Grid.Column="8"/>
-                    <Rectangle Grid.Row="4" Grid.Column="9"/>
-                    <Rectangle Grid.Row="4" Grid.Column="10"/>
-                    <Rectangle Grid.Row="4" Grid.Column="11"/>
-                    <Rectangle Grid.Row="4" Grid.Column="12"/>
-                    <Rectangle Grid.Row="4" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="5" Grid.Column="0"/>
-                    <Rectangle Grid.Row="5" Grid.Column="1"/>
-                    <Rectangle Grid.Row="5" Grid.Column="2"/>
-                    <Rectangle Grid.Row="5" Grid.Column="3"/>
-                    <Rectangle Grid.Row="5" Grid.Column="4"/>
-                    <Rectangle Grid.Row="5" Grid.Column="5"/>
-                    <Rectangle Grid.Row="5" Grid.Column="6"/>
-                    <Rectangle Grid.Row="5" Grid.Column="7"/>
-                    <Rectangle Grid.Row="5" Grid.Column="8"/>
-                    <Rectangle Grid.Row="5" Grid.Column="9"/>
-                    <Rectangle Grid.Row="5" Grid.Column="10"/>
-                    <Rectangle Grid.Row="5" Grid.Column="11"/>
-                    <Rectangle Grid.Row="5" Grid.Column="12"/>
-                    <Rectangle Grid.Row="5" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="6" Grid.Column="0"/>
-                    <Rectangle Grid.Row="6" Grid.Column="1"/>
-                    <Rectangle Grid.Row="6" Grid.Column="2"/>
-                    <Rectangle Grid.Row="6" Grid.Column="3"/>
-                    <Rectangle Grid.Row="6" Grid.Column="4"/>
-                    <Rectangle Grid.Row="6" Grid.Column="5"/>
-                    <Rectangle Grid.Row="6" Grid.Column="6"/>
-                    <Rectangle Grid.Row="6" Grid.Column="7"/>
-                    <Rectangle Grid.Row="6" Grid.Column="8"/>
-                    <Rectangle Grid.Row="6" Grid.Column="9"/>
-                    <Rectangle Grid.Row="6" Grid.Column="10"/>
-                    <Rectangle Grid.Row="6" Grid.Column="11"/>
-                    <Rectangle Grid.Row="6" Grid.Column="12"/>
-                    <Rectangle Grid.Row="6" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="7" Grid.Column="0"/>
-                    <Rectangle Grid.Row="7" Grid.Column="1"/>
-                    <Rectangle Grid.Row="7" Grid.Column="2"/>
-                    <Rectangle Grid.Row="7" Grid.Column="3"/>
-                    <Rectangle Grid.Row="7" Grid.Column="4"/>
-                    <Rectangle Grid.Row="7" Grid.Column="5"/>
-                    <Rectangle Grid.Row="7" Grid.Column="6"/>
-                    <Rectangle Grid.Row="7" Grid.Column="7"/>
-                    <Rectangle Grid.Row="7" Grid.Column="8"/>
-                    <Rectangle Grid.Row="7" Grid.Column="9"/>
-                    <Rectangle Grid.Row="7" Grid.Column="10"/>
-                    <Rectangle Grid.Row="7" Grid.Column="11"/>
-                    <Rectangle Grid.Row="7" Grid.Column="12"/>
-                    <Rectangle Grid.Row="7" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="8" Grid.Column="0"/>
-                    <Rectangle Grid.Row="8" Grid.Column="1"/>
-                    <Rectangle Grid.Row="8" Grid.Column="2"/>
-                    <Rectangle Grid.Row="8" Grid.Column="3"/>
-                    <Rectangle Grid.Row="8" Grid.Column="4"/>
-                    <Rectangle Grid.Row="8" Grid.Column="5"/>
-                    <Rectangle Grid.Row="8" Grid.Column="6"/>
-                    <Rectangle Grid.Row="8" Grid.Column="7"/>
-                    <Rectangle Grid.Row="8" Grid.Column="8"/>
-                    <Rectangle Grid.Row="8" Grid.Column="9"/>
-                    <Rectangle Grid.Row="8" Grid.Column="10"/>
-                    <Rectangle Grid.Row="8" Grid.Column="11"/>
-                    <Rectangle Grid.Row="8" Grid.Column="12"/>
-                    <Rectangle Grid.Row="8" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="9" Grid.Column="0"/>
-                    <Rectangle Grid.Row="9" Grid.Column="1"/>
-                    <Rectangle Grid.Row="9" Grid.Column="2"/>
-                    <Rectangle Grid.Row="9" Grid.Column="3"/>
-                    <Rectangle Grid.Row="9" Grid.Column="4"/>
-                    <Rectangle Grid.Row="9" Grid.Column="5"/>
-                    <Rectangle Grid.Row="9" Grid.Column="6"/>
-                    <Rectangle Grid.Row="9" Grid.Column="7"/>
-                    <Rectangle Grid.Row="9" Grid.Column="8"/>
-                    <Rectangle Grid.Row="9" Grid.Column="9"/>
-                    <Rectangle Grid.Row="9" Grid.Column="10"/>
-                    <Rectangle Grid.Row="9" Grid.Column="11"/>
-                    <Rectangle Grid.Row="9" Grid.Column="12"/>
-                    <Rectangle Grid.Row="9" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="10" Grid.Column="0"/>
-                    <Rectangle Grid.Row="10" Grid.Column="1"/>
-                    <Rectangle Grid.Row="10" Grid.Column="2"/>
-                    <Rectangle Grid.Row="10" Grid.Column="3"/>
-                    <Rectangle Grid.Row="10" Grid.Column="4"/>
-                    <Rectangle Grid.Row="10" Grid.Column="5"/>
-                    <Rectangle Grid.Row="10" Grid.Column="6"/>
-                    <Rectangle Grid.Row="10" Grid.Column="7"/>
-                    <Rectangle Grid.Row="10" Grid.Column="8"/>
-                    <Rectangle Grid.Row="10" Grid.Column="9"/>
-                    <Rectangle Grid.Row="10" Grid.Column="10"/>
-                    <Rectangle Grid.Row="10" Grid.Column="11"/>
-                    <Rectangle Grid.Row="10" Grid.Column="12"/>
-                    <Rectangle Grid.Row="10" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="11" Grid.Column="0"/>
-                    <Rectangle Grid.Row="11" Grid.Column="1"/>
-                    <Rectangle Grid.Row="11" Grid.Column="2"/>
-                    <Rectangle Grid.Row="11" Grid.Column="3"/>
-                    <Rectangle Grid.Row="11" Grid.Column="4"/>
-                    <Rectangle Grid.Row="11" Grid.Column="5"/>
-                    <Rectangle Grid.Row="11" Grid.Column="6"/>
-                    <Rectangle Grid.Row="11" Grid.Column="7"/>
-                    <Rectangle Grid.Row="11" Grid.Column="8"/>
-                    <Rectangle Grid.Row="11" Grid.Column="9"/>
-                    <Rectangle Grid.Row="11" Grid.Column="10"/>
-                    <Rectangle Grid.Row="11" Grid.Column="11"/>
-                    <Rectangle Grid.Row="11" Grid.Column="12"/>
-                    <Rectangle Grid.Row="11" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="12" Grid.Column="0"/>
-                    <Rectangle Grid.Row="12" Grid.Column="1"/>
-                    <Rectangle Grid.Row="12" Grid.Column="2"/>
-                    <Rectangle Grid.Row="12" Grid.Column="3"/>
-                    <Rectangle Grid.Row="12" Grid.Column="4"/>
-                    <Rectangle Grid.Row="12" Grid.Column="5"/>
-                    <Rectangle Grid.Row="12" Grid.Column="6"/>
-                    <Rectangle Grid.Row="12" Grid.Column="7"/>
-                    <Rectangle Grid.Row="12" Grid.Column="8"/>
-                    <Rectangle Grid.Row="12" Grid.Column="9"/>
-                    <Rectangle Grid.Row="12" Grid.Column="10"/>
-                    <Rectangle Grid.Row="12" Grid.Column="11"/>
-                    <Rectangle Grid.Row="12" Grid.Column="12"/>
-                    <Rectangle Grid.Row="12" Grid.Column="13"/>
-
-                    <Rectangle Grid.Row="13" Grid.Column="0"/>
-                    <Rectangle Grid.Row="13" Grid.Column="1"/>
-                    <Rectangle Grid.Row="13" Grid.Column="2"/>
-                    <Rectangle Grid.Row="13" Grid.Column="3"/>
-                    <Rectangle Grid.Row="13" Grid.Column="4"/>
-                    <Rectangle Grid.Row="13" Grid.Column="5"/>
-                    <Rectangle Grid.Row="13" Grid.Column="6"/>
-                    <Rectangle Grid.Row="13" Grid.Column="7"/>
-                    <Rectangle Grid.Row="13" Grid.Column="8"/>
-                    <Rectangle Grid.Row="13" Grid.Column="9"/>
-                    <Rectangle Grid.Row="13" Grid.Column="10"/>
-                    <Rectangle Grid.Row="13" Grid.Column="11"/>
-                    <Rectangle Grid.Row="13" Grid.Column="12"/>
-                    <Rectangle Grid.Row="13" Grid.Column="13"/>
+                    RowSpacing="2.5"
+                    BindableLayout.ItemsSource="{Binding plateau.Cells}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="lib:Cellule">
+                            <Rectangle
+                            Grid.Row="{Binding Row}"
+                            Grid.Column="{Binding Column}"
+                            Fill="{Binding Value, Converter={StaticResource CelluleColorConverter}}"/>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </Grid>
-            </Border>    
+            </Border>
+            <Button Grid.Row="2" Grid.Column="1" Text="Tourner" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="Center"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="Retourner" BackgroundColor="Green" WidthRequest="200"/>
+            <Button 
+                Grid.Row="2" 
+                Grid.Column="2"
+                Text="✓" 
+                BackgroundColor="Green"
+                CornerRadius="50"
+                WidthRequest="100"
+                HeightRequest="100"/>
         </Grid>
         <Grid 
-    ColumnDefinitions="*,*,*"
-    RowDefinitions="*,*,*,*,*,*,*"
-    ColumnSpacing="5"
-    RowSpacing="5"
-    Grid.Column="2">
+            ColumnDefinitions="*,*,*"
+            RowDefinitions="*,*,*,*,*,*,*"
+            ColumnSpacing="5"
+            RowSpacing="5"
+            Grid.Column="2">
             <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1violet.png"/>
             <Button Grid.Row="0" Grid.Column="1" ImageSource="piece2violet.png"/>
             <Button Grid.Row="0" Grid.Column="2" ImageSource="piece3violet.png"/>
