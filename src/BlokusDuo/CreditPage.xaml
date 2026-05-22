@@ -20,7 +20,7 @@
                     </Border>
                 <Label HorizontalTextAlignment="Center"
                        VerticalTextAlignment="End"
-                       Text="citation 1"
+                       Text="Pourquoi ca marche pas :'new int'"
                        Padding="20"
                    FontAttributes="Bold"
                    TextColor="Black"/>
