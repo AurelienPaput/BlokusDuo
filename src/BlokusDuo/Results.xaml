@@ -6,7 +6,7 @@
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
-        <BoxView Grid.RowSpan="3"  Color="#E87917"/>
+        <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
         <Label Text="Joueur 1"
                TextColor="Black"
                FontSize="30"
@@ -20,10 +20,10 @@
                 TextColor="Black"
                 FontSize="25"
                 Margin="75,150,0,0"/>
-        <BoxView Grid.Column="1" Grid.RowSpan="3"/>
+        <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="LightCyan"/>
         <Button Grid.Column="1"
                 HeightRequest="100" WidthRequest="300" 
-                BackgroundColor="Black"
+                BackgroundColor="#595959"
                 Text="00:00"
                 FontSize="50"
                 VerticalOptions="Start"
@@ -31,20 +31,20 @@
                 CornerRadius="0"/>
         <Button Grid.Column="1" Grid.Row="1"
                 HeightRequest="100" WidthRequest="300" 
-                BackgroundColor="White"
+                BackgroundColor="DarkCyan"
                 Text="Joueur X a gagné !"
                 FontSize="30"/>
         <Button Grid.Column="1" Grid.Row="2" Margin="0,-100,0,0"
                 HeightRequest="50" WidthRequest="150"
-                BackgroundColor="White"
+                BackgroundColor="DarkCyan"
                 Text="Rejouer"
                 FontSize="30"/>
         <Button Grid.Column="1" Grid.Row="2" Margin="0,50,0,0"
                 HeightRequest="50" WidthRequest="100"
-                BackgroundColor="Black"
+                BackgroundColor="DarkCyan"
                 Text="Menu"
                 FontSize="20" TextColor="White"/>
-        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346CF"/>
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7"/>
         <Label Text="Joueur 2"
                 TextColor="Black"
                 FontSize="30"
