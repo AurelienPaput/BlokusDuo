@@ -6,4 +6,10 @@ public partial class LaunchScreen : ContentPage
 	{
 		InitializeComponent();
 	}
+
+	private async void OnClickedBack(object sender, EventArgs e)
+	{
+		await Navigation.PopAsync();
+	}
+
 }

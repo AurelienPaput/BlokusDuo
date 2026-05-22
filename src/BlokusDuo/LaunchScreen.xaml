@@ -2,13 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.LaunchScreen"
-             Title="LaunchScreen">
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" >
-            <GradientStop Color="#e87917" Offset="0.5"/>
-            <GradientStop Color="#6346cf" Offset="0.50"/>
-        </LinearGradientBrush>
-    </ContentPage.Background>
+             Title="LaunchScreen"
+             BackgroundColor="LightCyan">
 
 
     <ScrollView>
@@ -18,7 +13,7 @@
                     Padding="0,0,100,0">
                     <Button
                         ImageSource="bot.png"
-                        Text="VS. Bot"
+                        Text="VS. IA"
                         FontSize="30"
                         HeightRequest="100"
                         Background="#6346cf"/>
@@ -26,14 +21,22 @@
             </VerticalStackLayout>
             <VerticalStackLayout VerticalOptions="Center">
                 <Button
-                Background="White"
-                TextColor="Black"
-                FontSize="50"
-                Text="Play" Padding="50,15" FontAutoScalingEnabled="False" Margin="0,0,0,15"/>
+                    Background="White"
+                    TextColor="Black"
+                    FontSize="50"
+                    Text="Play" 
+                    Padding="50,15" 
+                    FontAutoScalingEnabled="False" 
+                    Margin="0,0,0,15"/>
                 <Button
-                Background="Black"
-                FontSize="32"
-                Text="Colors"/>
+                    Background="Black"
+                    FontSize="32"
+                    Text="Couleur"
+                    Margin="0,0,0,15"/>
+                <Button
+                    Text="Retour au Menu Principal"
+                    FontSize="32"
+                    Clicked="OnClickedBack"/>
 
             </VerticalStackLayout>
             <VerticalStackLayout VerticalOptions="Center">
