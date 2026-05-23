@@ -19,21 +19,12 @@
                 <Setter Property="FontSize" Value="Subtitle"/>
             </Style>
         </Grid.Resources>
-        <Grid
+        <Grid 
+            ColumnDefinitions="*,*,*"
             ColumnSpacing="5"
             RowSpacing="5"
-            Grid.Column="0">
-            <CollectionView x:Name="ButtonPieceAffichageOrange">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical" Span="3"/>
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Button ImageSource="{Binding Value, Converter={StaticResource ImageInButtonConverter}}"/>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Grid>
+            Grid.Column="0"
+            x:Name="GridPiecesOrange"/>
         <Grid
             Grid.Column="1"
             RowDefinitions="*,7*,3*,*"
@@ -49,7 +40,7 @@
                     </Style>
                 </Grid.Resources>
                 <Label
-                    Text="J1"
+                    Text="{Binding J1.Pseudonyme}"
                     Grid.Column="0"
                     HorizontalOptions="Center" 
                     VerticalOptions="Center"/>   
@@ -65,7 +56,7 @@
                         VerticalOptions="Center"/>
                 </Border>
                 <Label 
-                    Text="J2"
+                    Text="{Binding J1.Pseudonyme}"
                     Grid.Column="2"
                     HorizontalOptions="Center" 
                     VerticalOptions="Center"/>
@@ -100,46 +91,16 @@
                 </Grid>
             </Border>
             <Image x:Name="PieceA" Grid.Row="2" Grid.Column="1" HeightRequest="200"/>
-            
-            <Button Grid.Row="3" Grid.Column="1" Text="Tourner" BackgroundColor="Green" WidthRequest="100" HorizontalOptions="Start"/>
-            <Button Grid.Row="3" Grid.Column="1" Text="Retourner" BackgroundColor="Green" WidthRequest="120"/>
-            <Button 
-                Grid.Row="3" 
-                Grid.Column="1"
-                Text="✓" 
-                BackgroundColor="Green"
-                CornerRadius="50"
-                WidthRequest="75"
-                HeightRequest="75"
-                HorizontalOptions="End"/>
+
+            <Button Grid.Row="3" Grid.Column="1" Text="Tourner à Gauche" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="Start" Clicked="TournerGaucheCliked"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="Retourner" BackgroundColor="Green" WidthRequest="120" HorizontalOptions="Center" Clicked="RetournerCliked"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="Tourner à Droite" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="End" Clicked="TournerDroiteCliked"/>
         </Grid>
         <Grid 
             ColumnDefinitions="*,*,*"
-            RowDefinitions="*,*,*,*,*,*,*"
             ColumnSpacing="5"
             RowSpacing="5"
-            Grid.Column="2">
-            <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1violet.png"/>
-            <Button Grid.Row="0" Grid.Column="1" ImageSource="piece2violet.png"/>
-            <Button Grid.Row="0" Grid.Column="2" ImageSource="piece3violet.png"/>
-            <Button Grid.Row="1" Grid.Column="0" ImageSource="piece4violet.png"/>
-            <Button Grid.Row="1" Grid.Column="1" ImageSource="piece5violet.png"/>
-            <Button Grid.Row="1" Grid.Column="2" ImageSource="piece6violet.png"/>
-            <Button Grid.Row="2" Grid.Column="0" ImageSource="piece7violet.png"/>
-            <Button Grid.Row="2" Grid.Column="1" ImageSource="piece8violet.png"/>
-            <Button Grid.Row="2" Grid.Column="2" ImageSource="piece9violet.png"/>
-            <Button Grid.Row="3" Grid.Column="0" ImageSource="piece10violet.png"/>
-            <Button Grid.Row="3" Grid.Column="1" ImageSource="piece11violet.png"/>
-            <Button Grid.Row="3" Grid.Column="2" ImageSource="piece12violet.png"/>
-            <Button Grid.Row="4" Grid.Column="0" ImageSource="piece13violet.png"/>
-            <Button Grid.Row="4" Grid.Column="1" ImageSource="piece14violet.png"/>
-            <Button Grid.Row="4" Grid.Column="2" ImageSource="piece15violet.png"/>
-            <Button Grid.Row="5" Grid.Column="0" ImageSource="piece16violet.png"/>
-            <Button Grid.Row="5" Grid.Column="1" ImageSource="piece17violet.png"/>
-            <Button Grid.Row="5" Grid.Column="2" ImageSource="piece18violet.png"/>
-            <Button Grid.Row="6" Grid.Column="0" ImageSource="piece19violet.png"/>
-            <Button Grid.Row="6" Grid.Column="1" ImageSource="piece20violet.png"/>
-            <Button Grid.Row="6" Grid.Column="2" ImageSource="piece21violet.png"/>
-        </Grid>
+            Grid.Column="2"
+            x:Name="GridPiecesViolet"/>
     </Grid>
 </ContentPage>
