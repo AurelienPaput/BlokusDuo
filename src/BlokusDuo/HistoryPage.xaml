@@ -7,6 +7,17 @@
     <Grid ColumnDefinitions="300,*" RowDefinitions="Auto,*">
 
         <Button Grid.Column="1" Grid.Row="0"
+            Text="Retour Page d'acceuil"
+            HorizontalOptions="Start"
+            VerticalOptions="Center"
+            Margin="12,8,0,4"
+            BackgroundColor="Black"
+            TextColor="DarkGray"
+            FontSize="16"
+            HeightRequest="20"
+            WidthRequest="200"/>
+
+        <Button Grid.Column="1" Grid.Row="0"
              ImageSource="cog.png"
              HorizontalOptions="End"
              VerticalOptions="End"
