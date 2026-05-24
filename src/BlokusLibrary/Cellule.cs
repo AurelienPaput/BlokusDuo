@@ -20,7 +20,7 @@ namespace BlokusLibrary
             set
             {
                 _value = value;
-                OnPropertyChanged("_value");
+                OnPropertyChanged("Value");
             }
         }
 

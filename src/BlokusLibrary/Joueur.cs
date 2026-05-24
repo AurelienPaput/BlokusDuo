@@ -41,7 +41,11 @@ namespace BlokusLibrary
         public int Score
         {
             get => _score;
-            set => _score = value;
+            set
+            {
+                _score = value;
+                OnPropertyChanged("Score");
+            }
         }
 
         /// <summary>

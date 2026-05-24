@@ -68,13 +68,14 @@
 
 
             <Border
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    WidthRequest="400"
-                    HeightRequest="400"
-                    StrokeThickness="5"
-                    BackgroundColor="Grey">
+                Grid.Row="1"
+                Grid.Column="1"
+                WidthRequest="400"
+                HeightRequest="400"
+                StrokeThickness="5"
+                BackgroundColor="Grey">
                 <Grid
+                    x:Name="PlateauGrid"
                     WidthRequest="385"
                     HeightRequest="385"
                     HorizontalOptions="Center"
@@ -82,17 +83,7 @@
                     ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     ColumnSpacing="2.5"
-                    RowSpacing="2.5"
-                    BindableLayout.ItemsSource="{Binding plateau.Cells}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="lib:Cellule">
-                            <Rectangle
-                            Grid.Row="{Binding Row}"
-                            Grid.Column="{Binding Column}"
-                            Fill="{Binding Value, Converter={StaticResource CelluleColorConverter}}"/>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </Grid>
+                    RowSpacing="2.5"/>
             </Border>
             <Image x:Name="PieceA" Grid.Row="2" Grid.Column="1" HeightRequest="200"/>
 

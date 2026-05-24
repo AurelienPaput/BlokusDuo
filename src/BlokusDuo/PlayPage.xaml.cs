@@ -7,21 +7,28 @@ public partial class PlayPage : ContentPage
     public Plateau plateau { get; } = new Plateau();
     public Humain J1 { get; } = new Humain(1);
     public Humain J2 { get; } = new Humain(2);
+    public JoueurManager JoueurManager { get; private set; }
     public Piece? PieceSelectionnee { get; set; }
+    private int _nbtour = 0;
 
-    private int _nbtour=0;
+    private Dictionary<int, Button> _boutonsPiecesOrange = new();
+    private Dictionary<int, Button> _boutonsPiecesViolet = new();
 
     public PlayPage()
     {
         InitializeComponent();
+        JoueurManager = new JoueurManager(J1, J2);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
         BuildAffichage(GridPiecesViolet, J2);
+        BuildPlateau();
     }
+
+    // affichage
 
     private void BuildAffichage(Grid grid, Humain joueur)
     {
-        int nbLignes = (int)Math.Ceiling(joueur.Inventaire.Count / 3.0);
+        int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
         for (int i = 0; i < nbLignes; i++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
 
@@ -37,13 +44,58 @@ public partial class PlayPage : ContentPage
             Grid.SetRow(btn, row);
             Grid.SetColumn(btn, col);
             grid.Children.Add(btn);
+
+            
+            if (joueur.Couleur == 1)
+                _boutonsPiecesOrange[joueur.Inventaire[i].Id] = btn;
+            else
+                _boutonsPiecesViolet[joueur.Inventaire[i].Id] = btn;
         }
     }
+
+    private void BuildPlateau()
+    {
+        for (int row = 0; row < 14; row++)
+            for (int col = 0; col < 14; col++)
+            {
+                var cell = plateau.Cells.First(c => c.Row == row && c.Column == col);
+
+                var box = new BoxView();
+                box.SetBinding(BoxView.ColorProperty, new Binding("Value", converter: new CelluleColorConverter()));
+                box.BindingContext = cell;
+
+                int r = row, c2 = col;
+                var tap = new TapGestureRecognizer();
+                tap.Tapped += (s, e) => CelluleCliquee(r, c2);
+                box.GestureRecognizers.Add(tap);
+
+                Grid.SetRow(box, col);
+                Grid.SetColumn(box, row);
+                PlateauGrid.Children.Add(box);
+            }
+    }
+
+    private void GriserBoutonPiece(Piece piece)
+    {
+        var dico = piece.Couleur == 1 ? _boutonsPiecesOrange : _boutonsPiecesViolet;
+        if (dico.TryGetValue(piece.Id, out Button btn))
+        {
+            btn.IsEnabled = false;
+            btn.Background = new SolidColorBrush(Colors.DarkGray);
+        }
+    }
+
+    // Sélection de la pièce
 
     private void PieceCliked(object sender, EventArgs e)
     {
         Button btn = (Button)sender;
-        PieceSelectionnee = (Piece)btn.BindingContext;
+        Piece piece = (Piece)btn.BindingContext;
+
+        if (piece.Couleur != JoueurManager.JoueurCourant.Couleur) return;
+        if (!JoueurManager.JoueurCourant.Inventaire.Contains(piece)) return;
+
+        PieceSelectionnee = piece;
         string couleur = PieceSelectionnee.Couleur == 1 ? "orange" : "violet";
         PieceA.Source = $"piece{PieceSelectionnee.Id}{couleur}.png";
         PieceA.Rotation = 0;
@@ -51,6 +103,9 @@ public partial class PlayPage : ContentPage
         PieceA.ScaleY = 1;
         _nbtour = 0;
     }
+
+    // mouvement de la pièce
+
     private void TournerGaucheCliked(object sender, EventArgs e)
     {
         if (PieceSelectionnee == null) return;
@@ -63,7 +118,7 @@ public partial class PlayPage : ContentPage
     {
         if (PieceSelectionnee == null) return;
         PieceSelectionnee.RetournerPiece();
-        if (_nbtour%2==1 || _nbtour % 2 == -1) PieceA.ScaleY *= -1;
+        if (_nbtour % 2 == 1 || _nbtour % 2 == -1) PieceA.ScaleY *= -1;
         else PieceA.ScaleX *= -1;
     }
 
@@ -74,5 +129,26 @@ public partial class PlayPage : ContentPage
             PieceSelectionnee.SeFaireTourner();
         PieceA.Rotation += 90;
         _nbtour--;
+    }
+
+    // place la pièce
+
+    private void CelluleCliquee(int row, int col)
+    {
+        if (PieceSelectionnee == null) return;
+
+        if (PieceSelectionnee.Couleur != JoueurManager.JoueurCourant.Couleur) return;
+
+        var position = new Position(row, col);
+
+        if (!plateau.RecevoirPiece(PieceSelectionnee, position)) return;
+
+        plateau.PlacementPiece(PieceSelectionnee, position);
+        JoueurManager.JoueurCourant.RetirerPiece(PieceSelectionnee);
+        GriserBoutonPiece(PieceSelectionnee);
+        PieceSelectionnee = null;
+        PieceA.Source = null;
+
+        JoueurManager.ChangerDeJoueur();
     }
 }
