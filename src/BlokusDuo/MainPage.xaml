@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.MainPage"
-             BackgroundColor="White">
+             BackgroundColor="LightCyan">
 
 <Grid 
     ColumnDefinitions="*,3*,*"
@@ -13,7 +13,8 @@
         ImageSource="cog.png"
         HeightRequest="120"
         WidthRequest="120"
-        BackgroundColor="Transparent"/>
+        BackgroundColor="Transparent"
+        Clicked="OnClickedSettings"/>
     <Image
         Grid.Row="1"
         Grid.Column="1"
@@ -28,7 +29,8 @@
         Text="Jouer"
         FontSize="32"
         HeightRequest="80"
-        WidthRequest="150"/>    
+        WidthRequest="150"
+        Clicked="OnClickedLaunch"/>    
     <Button
         Grid.Row="3"
         Grid.Column="1"
@@ -36,7 +38,8 @@
         Text="Règles"
         FontSize="32"
         HeightRequest="80"
-        WidthRequest="150"/>
+        WidthRequest="150"
+        Clicked="OnClickedRules"/>
     <Button
         Grid.Row="4"
         Grid.Column="1"
@@ -44,7 +47,8 @@
         Text="Historique"
         FontSize="32"
         HeightRequest="80"
-        WidthRequest="190"/>
+        WidthRequest="190"
+        Clicked="OnClickedHistory"/>
     <Button
         Grid.Row="5"
         Grid.Column="2"
@@ -52,7 +56,8 @@
         Text="Crédits"
         FontSize="32"
         HeightRequest="80"
-        WidthRequest="150"/>
+        WidthRequest="150"
+        Clicked="OnClickedCredits"/>
 </Grid>
 
 </ContentPage>

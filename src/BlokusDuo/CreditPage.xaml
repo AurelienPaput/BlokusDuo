@@ -4,7 +4,7 @@
              x:Class="BlokusDuo.CreditPage"
              Title="CreditPage">
     <Grid
-        BackgroundColor="DarkGray">
+        BackgroundColor="LightCyan">
         <Grid ColumnDefinitions="3*,2*,3*"
               RowDefinitions="*,*">
             <Grid Grid.Column="0"
@@ -65,7 +65,10 @@
                               Text="Armés de café, de motivation… et parfois de panique à l’approche des deadlines. Entre bugs mystérieux, idées de génie à 2h du matin et débats existentiels sur la couleur d’un bouton, nous avons tout donné pour créer cette expérience. Nous remercions nos encadrants pour leur patience (surtout) et leur aide précieuse. Et surtout, merci à vous de jouer à notre jeu — promis, les bugs restants font partie du gameplay !"
                               TextColor="Black"
                             FontSize="20"/>
-
+                        <Button
+                            Text="Retour au Menu Principal"
+                            WidthRequest="250"
+                            Clicked="OnClickedBack"/>
                     </VerticalStackLayout>
                 </Border>
 
