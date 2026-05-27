@@ -7,19 +7,22 @@
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
         <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
-        <Label Text="Joueur 1"
+        <VerticalStackLayout>
+            <Label Text="Joueur 1"
                TextColor="Black"
                FontSize="30"
                HorizontalOptions="Center"
                Margin="0,50,0,0"/>
-        <Label Text="Score : 0"
+            <Label Text="Score : 0"
                TextColor="Black"
                FontSize="25"
-               Margin="75,100,0,0"/>
-        <Label Text="Pièces restantes:"
+               Margin="75,0,0,0"/>
+            <Label Text="Pièces restantes:"
                 TextColor="Black"
                 FontSize="25"
-                Margin="75,150,0,0"/>
+                Margin="75,0,0,0"/>
+            <!-- <Grid></Grid> -->
+        </VerticalStackLayout>
         <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="LightCyan"/>
         <Button Grid.Column="1"
                 HeightRequest="100" WidthRequest="300" 
@@ -45,21 +48,24 @@
                 Text="Menu"
                 FontSize="20" TextColor="White"/>
         <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7"/>
-        <Label Text="Joueur 2"
+        <VerticalStackLayout Grid.Column="2">
+            <Label Text="Joueur 2"
                 TextColor="Black"
                 FontSize="30"
                 HorizontalOptions="Center"
                 Margin="0,50,0,0"
                 Grid.Column="2"/>
-        <Label Text="Score : 0"
+            <Label Text="Score : 0"
                 TextColor="Black"
                 FontSize="25"
-                Margin="75,100,0,0"
+                Margin="75,0,0,0"
                 Grid.Column="2"/>
-        <Label Text="Pièces restantes:"
+            <Label Text="Pièces restantes:"
                 TextColor="Black"
                 FontSize="25"
-                Margin="75,150,0,0"
+                Margin="75,0,0,0"
                 Grid.Column="2"/>
+            <!-- <Grid></Grid> -->
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>
