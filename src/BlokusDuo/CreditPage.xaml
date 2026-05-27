@@ -39,7 +39,7 @@
                 </Border>
                 <Label HorizontalTextAlignment="Center"
                        VerticalTextAlignment="End"
-                       Text="citation 2"
+                       Text="Les gars un peu de diplomatie..."
                        Padding="20"
                    FontAttributes="Bold"
                    TextColor="Black"/>
@@ -87,7 +87,7 @@
                 </Border>
                 <Label HorizontalTextAlignment="Center"
                         VerticalTextAlignment="End"
-                        Text="citation 3"
+                        Text="Bon... mon Windaube se chie encore dessus"
                         Padding="20"
                    FontAttributes="Bold"
                    TextColor="Black"/>
@@ -106,7 +106,7 @@
                 </Border>
                 <Label HorizontalTextAlignment="Center"
                         VerticalTextAlignment="End"
-                        Text="citation 4"
+                        Text="Ah j'ai oublié de push (°-°)"
                         Padding="20"
                        FontAttributes="Bold"
                        TextColor="Black"/>
