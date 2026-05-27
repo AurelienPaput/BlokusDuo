@@ -2,13 +2,14 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
-             Title="Results">
+             xmlns:local="clr-namespace:BlokusDuo"
+             xmlns:lib="clr-namespace:BlokusLibrary;assembly=BlokusLibrary">
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
         <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
         <VerticalStackLayout>
-            <Label Text="Joueur 1"
+            <Label Text="{Binding JoueurManager.Joueur1.Pseudonyme}"
                TextColor="Black"
                FontSize="30"
                HorizontalOptions="Center"
@@ -34,19 +35,15 @@
                 CornerRadius="0"/>
         <Button Grid.Column="1" Grid.Row="1"
                 HeightRequest="100" WidthRequest="300" 
-                BackgroundColor="DarkCyan"
+                BackgroundColor="#969696"
                 Text="Joueur X a gagné !"
                 FontSize="30"/>
-        <Button Grid.Column="1" Grid.Row="2" Margin="0,-100,0,0"
-                HeightRequest="50" WidthRequest="150"
+        <Button Grid.Column="1" Grid.Row="2"
+                HeightRequest="75" WidthRequest="260"
                 BackgroundColor="DarkCyan"
-                Text="Rejouer"
-                FontSize="30"/>
-        <Button Grid.Column="1" Grid.Row="2" Margin="0,50,0,0"
-                HeightRequest="50" WidthRequest="100"
-                BackgroundColor="DarkCyan"
-                Text="Menu"
-                FontSize="20" TextColor="White"/>
+                Text="Retour à l'Accueil"
+                FontSize="20" TextColor="White"
+                Clicked="OnAccueilClicked"/>
         <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7"/>
         <VerticalStackLayout Grid.Column="2">
             <Label Text="Joueur 2"
