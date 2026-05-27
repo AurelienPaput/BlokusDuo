@@ -31,9 +31,10 @@
                     Margin="0,0,0,15"
                     Clicked="OnClickedStartGame"/>
                 <Button
-                    Background="Black"
+                    x:Name="BoutonCouleur"
+                    Background = "#e87917"
                     FontSize="32"
-                    Text="Couleur"
+                    Text="Couleur J1"
                     Margin="0,0,0,15"
                     Clicked="OnClickedChangeColor"/>
                 <Button

@@ -8,7 +8,8 @@ public partial class LaunchScreen : ContentPage
 	bool contreBot = false;
 	int couleurj1 = 1;
 
-	public LaunchScreen()
+
+    public LaunchScreen()
 	{
 		InitializeComponent();
 	}
@@ -21,6 +22,7 @@ public partial class LaunchScreen : ContentPage
 	private void OnClickedChooseBot(object sender, EventArgs e)
 	{
 		contreBot = true;
+
 	}
 
     private void OnClickedChooseHuman(object sender, EventArgs e)
@@ -32,11 +34,13 @@ public partial class LaunchScreen : ContentPage
 	{
 		if (couleurj1 == 1)
 		{
-			couleurj1 = 2;
+            BoutonCouleur.Background = Color.FromArgb("#6346cf");
+            couleurj1 = 2;
 		}
 		else
 		{
-			couleurj1 = 1;
+            BoutonCouleur.Background = Color.FromArgb("#e87917");
+            couleurj1 = 1;
 		}
 	}
 
