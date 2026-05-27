@@ -103,11 +103,6 @@
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*">
-                    <Label Text="28/02/2026    11:25" TextColor="Black"/>
-                    <Label Grid.Column="1" Text="Monique / IA"/>
-                    <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
-                </Grid>
             </VerticalStackLayout>
         </ScrollView>
 

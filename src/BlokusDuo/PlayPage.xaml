@@ -7,6 +7,7 @@
 
     <ContentPage.Resources>
         <local:CelluleColorConverter x:Key="CelluleColorConverter"/>
+        <local:ImageInButtonConverter x:Key="ImageInButtonConverter"/>
     </ContentPage.Resources>
     
     <Grid
@@ -18,80 +19,63 @@
                 <Setter Property="FontSize" Value="Subtitle"/>
             </Style>
         </Grid.Resources>
-        <Grid
+        <Grid 
             ColumnDefinitions="*,*,*"
-            RowDefinitions="*,*,*,*,*,*,*"
             ColumnSpacing="5"
             RowSpacing="5"
-            Grid.Column="0">
-            <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1orange.png"/>
-            <Button Grid.Row="0" Grid.Column="1" ImageSource="piece2orange.png"/>
-            <Button Grid.Row="0" Grid.Column="2" ImageSource="piece3orange.png"/>
-            <Button Grid.Row="1" Grid.Column="0" ImageSource="piece4orange.png"/>
-            <Button Grid.Row="1" Grid.Column="1" ImageSource="piece5orange.png"/>
-            <Button Grid.Row="1" Grid.Column="2" ImageSource="piece6orange.png"/>
-            <Button Grid.Row="2" Grid.Column="0" ImageSource="piece7orange.png"/>
-            <Button Grid.Row="2" Grid.Column="1" ImageSource="piece8orange.png"/>
-            <Button Grid.Row="2" Grid.Column="2" ImageSource="piece9orange.png"/>
-            <Button Grid.Row="3" Grid.Column="0" ImageSource="piece10orange.png"/>
-            <Button Grid.Row="3" Grid.Column="1" ImageSource="piece11orange.png"/>
-            <Button Grid.Row="3" Grid.Column="2" ImageSource="piece12orange.png"/>
-            <Button Grid.Row="4" Grid.Column="0" ImageSource="piece13orange.png"/>
-            <Button Grid.Row="4" Grid.Column="1" ImageSource="piece14orange.png"/>
-            <Button Grid.Row="4" Grid.Column="2" ImageSource="piece15orange.png"/>
-            <Button Grid.Row="5" Grid.Column="0" ImageSource="piece16orange.png"/>
-            <Button Grid.Row="5" Grid.Column="1" ImageSource="piece17orange.png"/>
-            <Button Grid.Row="5" Grid.Column="2" ImageSource="piece18orange.png"/>
-            <Button Grid.Row="6" Grid.Column="0" ImageSource="piece19orange.png"/>
-            <Button Grid.Row="6" Grid.Column="1" ImageSource="piece20orange.png"/>
-            <Button Grid.Row="6" Grid.Column="2" ImageSource="piece21orange.png"/>
-        </Grid>
+            Grid.Column="0"
+            x:Name="GridPiecesOrange"/>
         <Grid
             Grid.Column="1"
-            RowDefinitions="*,9*,*"
+            RowDefinitions="*,7*,3*,*"
             ColumnDefinitions="*,7*,*">
             <Grid
                 Grid.Row="0"
                 Grid.Column="1"
-                ColumnDefinitions="*,*,*"
-                BackgroundColor="DarkGray">     
-                <Grid.Resources>
-                    <Style TargetType="Label">
-                        <Setter Property="FontSize" Value="Large"/>
-                    </Style>
-                </Grid.Resources>
+                ColumnDefinitions="*,*,*,*">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1">
+                        <GradientStop Color="#e87917" Offset="0.49"/>
+                        <GradientStop Color="#6346cf" Offset="0.51"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
                 <Label
-                    Text="J1"
+                    Text="{Binding J1.Pseudonyme}"
                     Grid.Column="0"
                     HorizontalOptions="Center" 
-                    VerticalOptions="Center"/>   
-                <Border 
-                    Grid.Column="1"
-                    BackgroundColor="#595959"
-                    HorizontalOptions="Fill"
-                    VerticalOptions="Fill"
-                    StrokeThickness="0">
-                    <Label 
-                        Text="00:00"
-                        HorizontalOptions="Center" 
-                        VerticalOptions="Center"/>
-                </Border>
-                <Label 
-                    Text="J2"
+                    VerticalOptions="Center"
+                    FontSize="Large"/>
+                <Label
+                      Text="{Binding J1.Score}"
+                      Grid.Column="1"
+                      HorizontalOptions="Center" 
+                      VerticalOptions="Center"
+                    FontSize="Large"/>
+                <Label
+                    Text="{Binding J2.Score}"
                     Grid.Column="2"
                     HorizontalOptions="Center" 
-                    VerticalOptions="Center"/>
+                    VerticalOptions="Center"
+                    FontSize="Large"/>
+
+                <Label 
+                    Text="{Binding J2.Pseudonyme}"
+                    Grid.Column="3"
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center"
+                    FontSize="Large"/>
             </Grid>
 
 
             <Border
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    WidthRequest="400"
-                    HeightRequest="400"
-                    StrokeThickness="5"
-                    BackgroundColor="Grey">
+                Grid.Row="1"
+                Grid.Column="1"
+                WidthRequest="400"
+                HeightRequest="400"
+                StrokeThickness="5"
+                BackgroundColor="Grey">
                 <Grid
+                    x:Name="PlateauGrid"
                     WidthRequest="385"
                     HeightRequest="385"
                     HorizontalOptions="Center"
@@ -99,56 +83,19 @@
                     ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
                     ColumnSpacing="2.5"
-                    RowSpacing="2.5"
-                    BindableLayout.ItemsSource="{Binding plateau.Cells}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="lib:Cellule">
-                            <Rectangle
-                            Grid.Row="{Binding Row}"
-                            Grid.Column="{Binding Column}"
-                            Fill="{Binding Value, Converter={StaticResource CelluleColorConverter}}"/>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </Grid>
+                    RowSpacing="2.5"/>
             </Border>
-            <Button Grid.Row="2" Grid.Column="1" Text="Tourner" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="Center"/>
-            <Button Grid.Row="2" Grid.Column="1" Text="Retourner" BackgroundColor="Green" WidthRequest="200"/>
-            <Button 
-                Grid.Row="2" 
-                Grid.Column="2"
-                Text="✓" 
-                BackgroundColor="Green"
-                CornerRadius="50"
-                WidthRequest="100"
-                HeightRequest="100"/>
+            <Image x:Name="PieceA" Grid.Row="2" Grid.Column="1" HeightRequest="200"/>
+
+            <Button Grid.Row="3" Grid.Column="1" Text="Tourner à Gauche" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="Start" Clicked="TournerGaucheCliked"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="Retourner" BackgroundColor="Green" WidthRequest="120" HorizontalOptions="Center" Clicked="RetournerCliked"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="Tourner à Droite" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="End" Clicked="TournerDroiteCliked"/>
         </Grid>
         <Grid 
             ColumnDefinitions="*,*,*"
-            RowDefinitions="*,*,*,*,*,*,*"
             ColumnSpacing="5"
             RowSpacing="5"
-            Grid.Column="2">
-            <Button Grid.Row="0" Grid.Column="0" ImageSource="piece1violet.png"/>
-            <Button Grid.Row="0" Grid.Column="1" ImageSource="piece2violet.png"/>
-            <Button Grid.Row="0" Grid.Column="2" ImageSource="piece3violet.png"/>
-            <Button Grid.Row="1" Grid.Column="0" ImageSource="piece4violet.png"/>
-            <Button Grid.Row="1" Grid.Column="1" ImageSource="piece5violet.png"/>
-            <Button Grid.Row="1" Grid.Column="2" ImageSource="piece6violet.png"/>
-            <Button Grid.Row="2" Grid.Column="0" ImageSource="piece7violet.png"/>
-            <Button Grid.Row="2" Grid.Column="1" ImageSource="piece8violet.png"/>
-            <Button Grid.Row="2" Grid.Column="2" ImageSource="piece9violet.png"/>
-            <Button Grid.Row="3" Grid.Column="0" ImageSource="piece10violet.png"/>
-            <Button Grid.Row="3" Grid.Column="1" ImageSource="piece11violet.png"/>
-            <Button Grid.Row="3" Grid.Column="2" ImageSource="piece12violet.png"/>
-            <Button Grid.Row="4" Grid.Column="0" ImageSource="piece13violet.png"/>
-            <Button Grid.Row="4" Grid.Column="1" ImageSource="piece14violet.png"/>
-            <Button Grid.Row="4" Grid.Column="2" ImageSource="piece15violet.png"/>
-            <Button Grid.Row="5" Grid.Column="0" ImageSource="piece16violet.png"/>
-            <Button Grid.Row="5" Grid.Column="1" ImageSource="piece17violet.png"/>
-            <Button Grid.Row="5" Grid.Column="2" ImageSource="piece18violet.png"/>
-            <Button Grid.Row="6" Grid.Column="0" ImageSource="piece19violet.png"/>
-            <Button Grid.Row="6" Grid.Column="1" ImageSource="piece20violet.png"/>
-            <Button Grid.Row="6" Grid.Column="2" ImageSource="piece21violet.png"/>
-        </Grid>
+            Grid.Column="2"
+            x:Name="GridPiecesViolet"/>
     </Grid>
 </ContentPage>

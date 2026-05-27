@@ -20,12 +20,12 @@ namespace BlokusLibrary
             set
             {
                 _value = value;
-                OnPropertyChanged();
+                OnPropertyChanged("Value");
             }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        private void OnPropertyChanged([CallerMemberName] string propertyName = "")
+        private void OnPropertyChanged(string propertyName = "")
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
