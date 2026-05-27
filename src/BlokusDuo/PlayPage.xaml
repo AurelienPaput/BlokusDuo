@@ -65,7 +65,9 @@
                     VerticalOptions="Center"
                     FontSize="Large"/>
             </Grid>
-
+            <Button Grid.Column="2"
+                    Background="Transparent"
+                    ImageSource="cog.png"/>
 
             <Border
                 Grid.Row="1"
@@ -85,6 +87,7 @@
                     ColumnSpacing="2.5"
                     RowSpacing="2.5"/>
             </Border>
+            
             <Image x:Name="PieceA" Grid.Row="2" Grid.Column="1" HeightRequest="200"/>
 
             <Button Grid.Row="3" Grid.Column="1" Text="Tourner à Gauche" BackgroundColor="Green" WidthRequest="200" HorizontalOptions="Start" Clicked="TournerGaucheCliked"/>
