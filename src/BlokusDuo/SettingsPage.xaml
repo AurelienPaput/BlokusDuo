@@ -11,55 +11,46 @@
                 Padding="100"
                 WidthRequest="800"
                 BackgroundColor="DarkGray">
-            <VerticalStackLayout Spacing="20">
-                <Label Text="Paramètre"
+            <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Label Text="Paramètres"
                        FontSize="24"
                        FontAttributes="Bold"
-                       HorizontalOptions="Center"/>
-                <Grid ColumnDefinitions="*,*">
-                    <VerticalStackLayout Grid.Column="0" Spacing="10">
-                        <Label Text="SON"
-                               FontSize="20"
-                               FontAttributes="Bold"
-                               HorizontalOptions="Start"/>
-                        <HorizontalStackLayout Spacing="10">
-                            <Button Text="ᴠᴏʟᴜᴍᴇ : ▮▮▮▮▮▮▮▮"
-                                    WidthRequest="200"
-                                    BackgroundColor="LightCyan"
-                                    TextColor="Black"/>
-                        </HorizontalStackLayout>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="End">
-                        <Label Text="THEMES"
+                       HorizontalOptions="Center"
+                       Margin="0,-80,0,20"/>
+                <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="Center">
+                    <Label Text="THEMES"
                                FontSize="20"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
-                        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                            <Button BackgroundColor="LightCyan"
-                                     WidthRequest="85"
+                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                        <Button BackgroundColor="LightCyan"
+                                     WidthRequest="140"
                                      HeightRequest="40"
                                      CornerRadius="8"
                                     Text="Clair" TextColor="Black" FontSize="15"/>
-                            <Button BackgroundColor="Black"
-                                     WidthRequest="85"
+                        <Button BackgroundColor="Black"
+                                     WidthRequest="140"
                                      HeightRequest="40"
                                      CornerRadius="8"
                                     Text="Sombre" TextColor="White" FontSize="15"/>
-                        </HorizontalStackLayout>
-                    </VerticalStackLayout>
-                </Grid>
-                <BoxView HeightRequest="1"
-                         Color="Black"
-                         HorizontalOptions="Fill"/>
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="MUSIC"
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Pause de partie"
                            FontSize="20"
                            FontAttributes="Bold"
                            HorizontalOptions="Center"/>
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="◄◄" WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
-                        <Button Text="▐▐ "      WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
-                        <Button Text="►►"   WidthRequest="150" BackgroundColor="LightCyan" TextColor="Black"/>
+                        <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Quitter la partie"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                        <Button Text="Quitter la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>
@@ -73,6 +64,7 @@
                 TextColor="White"
                 HorizontalOptions="End"
                 VerticalOptions="Start"
-                Margin="0,-18,-18,0"/>
+                Margin="0,-18,-18,0"
+                Clicked="OnClickedBack"/>
     </Grid>
 </ContentPage>

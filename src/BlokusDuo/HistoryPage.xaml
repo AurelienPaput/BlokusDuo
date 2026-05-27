@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.HistoryPage"
              Title="Historique"
-             BackgroundColor="DarkGray">
+             BackgroundColor="LightCyan">
     <Grid ColumnDefinitions="300,*" RowDefinitions="Auto,*">
 
         <Button Grid.Column="1" Grid.Row="0"
@@ -15,7 +15,8 @@
             TextColor="DarkGray"
             FontSize="16"
             HeightRequest="20"
-            WidthRequest="200"/>
+            WidthRequest="200"
+            Clicked="OnAcceuilClicked"/>
 
         <Button Grid.Column="1" Grid.Row="0"
              ImageSource="cog.png"
@@ -24,84 +25,85 @@
              Margin="0,8,12,4"
              HeightRequest="90"
              WidthRequest="90"
-             BackgroundColor="Transparent"/>
+             BackgroundColor="Transparent"
+             Clicked="OnSettingClicked"/>
 
-        <ScrollView Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Background="DarkGray">
+        <ScrollView Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Background="LightCyan">
             <VerticalStackLayout>
                 <Label Text="Historique" FontSize="22" FontAttributes="Bold" Margin="16,16,16,8"/>
-                <BoxView HeightRequest="1" Color="DarkGray"/>
+                <BoxView HeightRequest="1" Color="LightCyan"/>
 
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="01/03/2026    18:01" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text="‹" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Marie / Monique"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*,Auto">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*,Auto">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
                 </Grid>
-                <Grid Padding="16,10" BackgroundColor="DarkGray" ColumnDefinitions="140,*">
+                <Grid Padding="16,10" BackgroundColor="LightCyan" ColumnDefinitions="140,*">
                     <Label Text="28/02/2026    11:25" TextColor="Black"/>
                     <Label Grid.Column="1" Text="Monique / IA"/>
                     <Label Grid.Column="2" Text=">" FontSize="18" TextColor="Black" Margin="0,0,4,0"/>
@@ -109,7 +111,7 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <Border Grid.Column="1" Grid.Row="1" Margin="12,0,12,12" BackgroundColor="DarkGray" Stroke="Black" StrokeThickness="1">
+        <Border Grid.Column="1" Grid.Row="1" Margin="12,0,12,12" BackgroundColor="LightCyan" Stroke="Black" StrokeThickness="1">
             <Grid>
                 <VerticalStackLayout Margin="16,16,16,16" Spacing="8">
                     <Label Text="01/03/2026 - 18:01" FontAttributes="Bold" FontSize="15" TextColor="Black"/>
