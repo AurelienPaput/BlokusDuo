@@ -30,7 +30,7 @@
 
         private async void OnClickedSettings(object? source, EventArgs args)
         {
-            await Navigation.PushAsync(new SettingsPage());
+            await Navigation.PushModalAsync(new SettingsPage());
         }
     }
 }

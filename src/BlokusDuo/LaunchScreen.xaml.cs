@@ -1,9 +1,13 @@
+using BlokusLibrary;
+using PdfKit;
+using System.Security.Cryptography.X509Certificates;
+
 namespace BlokusDuo;
 
 public partial class LaunchScreen : ContentPage
 {
 	bool contreBot = false;
-	int couleur = 1;
+	int couleurj1 = 1;
 
 	public LaunchScreen()
 	{
@@ -27,26 +31,29 @@ public partial class LaunchScreen : ContentPage
 
 	private void OnClickedChangeColor(object sender, EventArgs e)
 	{
-		if (couleur == 1)
+		if (couleurj1 == 1)
 		{
-			couleur = 2;
+			couleurj1 = 2;
 		}
 		else
 		{
-			couleur = 1;
+			couleurj1 = 1;
 		}
 	}
 
-	private void OnClickedStartGame(object sender, EventArgs e)
+	private async void OnClickedStartGame(object sender, EventArgs e)
 	{
-		return;
-		/*
-		Ici, il faudrait que le click de StartGame :
-			- Prenne les valeurs qui ont été choisies par le/les joueurs
-			- Lancer LancerPartie avec les éléments qui ont été choisis
-			- Switch sur la page PlayPage qui à reçue les valeurs qui ont été choisies pour lancer Partie.
-		*/
-	}
+		Humain j1 = new Humain(couleurj1);
+		int couleurj2 = couleurj1 == 1 ? 2 : 1;
+		Joueur j2 = contreBot == true ? new Bot(couleurj2) : new Humain(couleurj2);
+
+        /*
+        await Navigation.PushModalAsync(PlayPage(j1,j2));
+		
+		En attente du merge de la PlayPage
+        */
+        
+    }
 
 
 }
