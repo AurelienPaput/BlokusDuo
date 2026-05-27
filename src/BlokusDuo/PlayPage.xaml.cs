@@ -180,7 +180,7 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.DarkCyan);
         if (JoueurManager.EstBlocke(plateau))
         {
-            if (JoueurManager.EstBlocke(plateau)) //appeler merde alexis;
+            //if (JoueurManager.EstBlocke(plateau)) appeler merde alexis;
             ColoreToutInventaire(Colors.DarkSlateGray);
             JoueurManager.ChangerDeJoueur();
             ColoreToutInventaire(Colors.DarkCyan);
