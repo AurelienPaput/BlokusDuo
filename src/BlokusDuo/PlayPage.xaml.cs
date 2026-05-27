@@ -1,4 +1,6 @@
 using BlokusLibrary;
+using System.Drawing;
+using System.IO.Pipelines;
 
 namespace BlokusDuo;
 
@@ -75,13 +77,21 @@ public partial class PlayPage : ContentPage
             }
     }
 
-    private void GriserBoutonPiece(Piece piece)
+    private void ColorerBoutonPiece(Piece piece, Microsoft.Maui.Graphics.Color color,bool desactiver)
     {
         var dico = piece.Couleur == 1 ? _boutonsPiecesOrange : _boutonsPiecesViolet;
         if (dico.TryGetValue(piece.Id, out Button btn))
         {
-            btn.IsEnabled = false;
-            btn.Background = new SolidColorBrush(Colors.DarkGray);
+            btn.IsEnabled = !desactiver; //car false pour desactiver (dans le boutton) mais en parametre true pour desactiver
+            btn.Background = color;
+        }
+    }
+
+    private void ColoreToutInventaire(Microsoft.Maui.Graphics.Color color)
+    {
+        foreach (Piece p in JoueurManager.JoueurCourant.Inventaire)
+        {
+            ColorerBoutonPiece(p, color,false);
         }
     }
 
@@ -145,10 +155,13 @@ public partial class PlayPage : ContentPage
 
         plateau.PlacementPiece(PieceSelectionnee, position);
         JoueurManager.JoueurCourant.RetirerPiece(PieceSelectionnee);
-        GriserBoutonPiece(PieceSelectionnee);
+        ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray,true);
         PieceSelectionnee = null;
         PieceA.Source = null;
 
+        ColoreToutInventaire(Colors.DarkSlateGray);
         JoueurManager.ChangerDeJoueur();
+        ColoreToutInventaire(Colors.DarkCyan);
+
     }
 }
