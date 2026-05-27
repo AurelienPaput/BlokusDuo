@@ -25,7 +25,7 @@
 
         private async void OnClickedHistory(object? source, EventArgs args)
         {
-            await Navigation.PushAsync(new Rules());
+            await Navigation.PushAsync(new HistoryPage());
         } 
 
         private async void OnClickedSettings(object? source, EventArgs args)
