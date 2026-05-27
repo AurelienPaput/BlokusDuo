@@ -67,7 +67,8 @@
             </Grid>
             <Button Grid.Column="2"
                     Background="Transparent"
-                    ImageSource="cog.png"/>
+                    ImageSource="cog.png"
+                    Clicked="OnClickedSettings"/>
 
             <Border
                 Grid.Row="1"

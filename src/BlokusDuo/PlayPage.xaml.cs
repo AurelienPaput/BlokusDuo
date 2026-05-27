@@ -12,6 +12,7 @@ public partial class PlayPage : ContentPage
     public JoueurManager JoueurManager { get; private set; }
     public Piece? PieceSelectionnee { get; set; }
     private int _nbtour = 0;
+    private List<(int X, int Y)> _etatOriginalPiece = new();
 
     private Dictionary<int, Button> _boutonsPiecesOrange = new();
     private Dictionary<int, Button> _boutonsPiecesViolet = new();
@@ -105,9 +106,16 @@ public partial class PlayPage : ContentPage
         if (piece.Couleur != JoueurManager.JoueurCourant.Couleur) return;
         if (!JoueurManager.JoueurCourant.Inventaire.Contains(piece)) return;
 
+        // Reset la pièce précédente
+        if (PieceSelectionnee != null && PieceSelectionnee != piece)
+            ResetPieceSelectionnee();
+
+        // Sauvegarde l'état actuel de la nouvelle pièce
+        _etatOriginalPiece = piece.LesCellules.Select(p => (p.X, p.Y)).ToList();
+
         PieceSelectionnee = piece;
-        string couleur = PieceSelectionnee.Couleur == 1 ? "orange" : "violet";
-        PieceA.Source = $"piece{PieceSelectionnee.Id}{couleur}.png";
+        string couleur = piece.Couleur == 1 ? "orange" : "violet";
+        PieceA.Source = $"piece{piece.Id}{couleur}.png";
         PieceA.Rotation = 0;
         PieceA.ScaleX = 1;
         PieceA.ScaleY = 1;
@@ -115,6 +123,14 @@ public partial class PlayPage : ContentPage
     }
 
     // mouvement de la pièce
+
+    private void ResetPieceSelectionnee()
+    {
+        if (PieceSelectionnee == null) return;
+        for (int i = 0; i < PieceSelectionnee.LesCellules.Count; i++)
+            PieceSelectionnee.LesCellules[i].SetNewPosition(_etatOriginalPiece[i].X, _etatOriginalPiece[i].Y);
+    }
+
 
     private void TournerGaucheCliked(object sender, EventArgs e)
     {
@@ -162,6 +178,21 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.DarkSlateGray);
         JoueurManager.ChangerDeJoueur();
         ColoreToutInventaire(Colors.DarkCyan);
+        if (JoueurManager.EstBlocke(plateau))
+        {
+            if (JoueurManager.EstBlocke(plateau)) //appeler merde alexis;
+            ColoreToutInventaire(Colors.DarkSlateGray);
+            JoueurManager.ChangerDeJoueur();
+            ColoreToutInventaire(Colors.DarkCyan);
+        }
 
     }
+
+    //navigation
+
+    private async void OnClickedSettings(object? source, EventArgs args)
+    {
+        await Navigation.PushModalAsync(new SettingsPage());
+    }
+
 }
