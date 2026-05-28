@@ -2,67 +2,93 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
-             
-             >
+             Title="Results">
+    
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
         <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
-        <VerticalStackLayout>
-            <Label Text="{Binding Joueur1.Pseudonyme}"
+        <VerticalStackLayout BindingContext="{Binding J1}" Spacing="10">
+            <Label Text="{Binding}"
                TextColor="Black"
-               FontSize="30"
+               FontSize="50"
                HorizontalOptions="Center"
                Margin="0,50,0,0"/>
-            <Label Text="Score : 0"
+            <Label Text="{Binding Score, StringFormat='Score: \{0\}'}"
                TextColor="Black"
-               FontSize="25"
+               FontSize="40"
                Margin="75,0,0,0"/>
             <Label Text="Pièces restantes:"
                 TextColor="Black"
-                FontSize="25"
+                FontSize="40"
                 Margin="75,0,0,0"/>
-            <!-- <Grid></Grid> -->
+            <Grid 
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="5"
+            RowSpacing="5"
+            Grid.Column="0"
+            x:Name="GridPiecesOrange"
+            MaximumHeightRequest="700"/>
+            
         </VerticalStackLayout>
         <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="LightCyan"/>
-        <Button Grid.Column="1"
-                HeightRequest="100" WidthRequest="300" 
-                BackgroundColor="#595959"
-                Text="00:00"
-                FontSize="50"
-                VerticalOptions="Start"
-                TextColor="White"
-                CornerRadius="0"/>
-        <Button Grid.Column="1" Grid.Row="1"
-                HeightRequest="100" WidthRequest="300" 
+        <VerticalStackLayout Grid.Column="1" Spacing="100" VerticalOptions="Center" Margin="0,100,0,0">
+            <Button
+                WidthRequest="300" HeightRequest="100"
                 BackgroundColor="#969696"
-                Text="Joueur X a gagné !"
+                Text="{Binding JGagnant, StringFormat='{0} a gagné !'}"
                 FontSize="30"/>
-        <Button Grid.Column="1" Grid.Row="2"
-                HeightRequest="75" WidthRequest="260"
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                WidthRequest="400"
+                HeightRequest="400"
+                StrokeThickness="5"
+                BackgroundColor="Grey">
+                <Grid
+                    x:Name="PlateauGrid"
+                    WidthRequest="385"
+                    HeightRequest="385"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                    RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                    ColumnSpacing="2.5"
+                    RowSpacing="2.5"/>
+            </Border>
+            <Button
+                WidthRequest="260" HeightRequest="100"
                 BackgroundColor="DarkCyan"
                 Text="Retour à l'Accueil"
-                FontSize="20" TextColor="White"
+                FontSize="25" TextColor="White"
                 Clicked="OnAccueilClicked"/>
+        </VerticalStackLayout>
         <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7"/>
-        <VerticalStackLayout Grid.Column="2">
-            <Label Text="Joueur 2"
+        <VerticalStackLayout Grid.Column="2" BindingContext="{Binding J2}" Spacing="10">
+            <Label Text="{Binding}"
                 TextColor="Black"
-                FontSize="30"
+                FontSize="50"
                 HorizontalOptions="Center"
                 Margin="0,50,0,0"
                 Grid.Column="2"/>
-            <Label Text="Score : 0"
+            <Label Text="{Binding Score, StringFormat='Score: \{0\}'}"
                 TextColor="Black"
-                FontSize="25"
+                FontSize="40"
                 Margin="75,0,0,0"
                 Grid.Column="2"/>
             <Label Text="Pièces restantes:"
                 TextColor="Black"
-                FontSize="25"
+                FontSize="40"
                 Margin="75,0,0,0"
                 Grid.Column="2"/>
-            <!-- <Grid></Grid> -->
+            <Grid 
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="5"
+            RowSpacing="5"
+            Grid.Column="2"
+            x:Name="GridPiecesViolet"
+            MaximumHeightRequest="700"/>
+
         </VerticalStackLayout>
     </Grid>
 </ContentPage>
