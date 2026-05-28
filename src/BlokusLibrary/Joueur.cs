@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -10,7 +11,7 @@ namespace BlokusLibrary
     /// <summary>
     /// Un Joueur du jeu.
     /// </summary>
-    public class Joueur
+    public class Joueur : INotifyPropertyChanged
     {
 
         private int _couleur;
@@ -40,7 +41,11 @@ namespace BlokusLibrary
         public int Score
         {
             get => _score;
-            set => _score = value;
+            set
+            {
+                _score = value;
+                OnPropertyChanged("Score");
+            }
         }
 
         /// <summary>
@@ -109,6 +114,10 @@ namespace BlokusLibrary
             _dernierePiecePosee = new Piece([po1], -1, couleur);        //Cette Pièce ne sera jamais jouée, et empechera l'utilisateur de gagner un bonus dès le début de la partie.
         }
 
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private void OnPropertyChanged(string propertyName = "")
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         /// <summary>
         /// Méthode pour rechercher la position d'une pièce dans l'inventaire du Joueur.
         /// </summary>

@@ -2,14 +2,14 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
-             xmlns:local="clr-namespace:BlokusDuo"
-             xmlns:lib="clr-namespace:BlokusLibrary;assembly=BlokusLibrary">
+             
+             >
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
         <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
         <VerticalStackLayout>
-            <Label Text="{Binding JoueurManager.Joueur1.Pseudonyme}"
+            <Label Text="{Binding Joueur1.Pseudonyme}"
                TextColor="Black"
                FontSize="30"
                HorizontalOptions="Center"

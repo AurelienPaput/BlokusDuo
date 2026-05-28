@@ -4,13 +4,11 @@ namespace BlokusDuo;
 
 public partial class Results : ContentPage
 {
-	JoueurManager JoueurManager;
-	Joueur Joueur1 = new Joueur(1);
-    Joueur Joueur2 = new Joueur(2);
-    public Results(JoueurManager JM)
+    JoueurManager joueurManager;
+    public Results(JoueurManager JM, Plateau P)
 	{
         InitializeComponent();
-        JoueurManager = new JoueurManager(Joueur1, Joueur2);
+        joueurManager = JM;
 		BindingContext = this;
 	}
 
