@@ -16,23 +16,13 @@ namespace BlokusLibrary
         /// Coordonnée X de la position.
         /// </summary>
         /// <value>Un entier représentant la coordonnée horizontale.</value>
-        private int _x;
-        public int X
-        {
-            get => _x;
-            set => _x = value;
-        }
+        public int X { get; set; }
 
         /// <summary>
         /// Coordonnée Y de la position.
         /// </summary>
         /// <value>Un entier représentant la coordonnée verticale.</value>
-        private int _y;
-        public int Y
-        {
-            get => _y;
-            set => _y = value;
-        }
+        public int Y { get; set; }
 
         /// <summary>
         /// Initialise une nouvelle instance de <see cref="Position"/> avec les coordonnées données.
@@ -41,8 +31,8 @@ namespace BlokusLibrary
         /// <param name="y">Coordonnée Y de la position.</param>
         public Position(int x, int y)
         {
-            this._x = x;
-            this._y = y;
+            X = x;
+            Y = y;
         }
 
         /// <summary>

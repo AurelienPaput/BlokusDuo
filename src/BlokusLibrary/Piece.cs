@@ -39,7 +39,6 @@ namespace BlokusLibrary
         /// </summary>
         public ReadOnlyCollection<Position> LesCellules 
         { get; private init; }
-        private readonly List<Position> _lesCellules;
 
         /// <summary>
         /// Constructeur d'une pièce.
@@ -51,8 +50,7 @@ namespace BlokusLibrary
         {
             this._id = id;
             this.Couleur = couleur;
-            this._lesCellules = new List<Position>(lesCellules);
-            LesCellules = new ReadOnlyCollection<Position>(this._lesCellules);
+            LesCellules = new ReadOnlyCollection<Position>(lesCellules);
         }
 
         /// <summary>
@@ -60,7 +58,7 @@ namespace BlokusLibrary
         /// </summary>
         public void SeFaireTourner()
         {
-            foreach (Position UneCellule in _lesCellules)
+            foreach (Position UneCellule in LesCellules)
             {
                 int ancienX = UneCellule.X;
                 int ancienY = UneCellule.Y;
@@ -74,7 +72,7 @@ namespace BlokusLibrary
         /// </summary>
         public void RetournerPiece()
         {
-            foreach (Position cellule in _lesCellules)
+            foreach (Position cellule in LesCellules)
             {
                 cellule.SetNewPosition(-cellule.X, cellule.Y);
             }
