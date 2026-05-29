@@ -7,6 +7,6 @@
     Title="BlokusDuo">
 
     <ShellContent
-        ContentTemplate="{DataTemplate local:PlayPage}"/>
+        ContentTemplate="{DataTemplate local:MainPage}"/>
 
 </Shell>

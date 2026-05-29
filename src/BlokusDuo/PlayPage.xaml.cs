@@ -182,10 +182,14 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.DarkCyan);
         if (JoueurManager.EstBlocke(plateau))
         {
-            //if (JoueurManager.EstBlocke(plateau)) appeler programme alexis;
+            
             ColoreToutInventaire(Colors.DarkSlateGray);
             JoueurManager.ChangerDeJoueur();
             ColoreToutInventaire(Colors.DarkCyan);
+            if (JoueurManager.EstBlocke(plateau))
+            {
+                Navigation.PushModalAsync(new Results(JoueurManager,plateau));
+            }
         }
 
     }
