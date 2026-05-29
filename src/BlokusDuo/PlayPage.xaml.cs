@@ -22,9 +22,6 @@ public partial class PlayPage : ContentPage
         InitializeComponent();
         J1 = j1;
         J2 = j2;
-        /*
-         Modifier j1/j2 pour faire en sorte qu'on recoive bien les joueurs mais qu'ils soient bien un Bot et un Humain
-         */
         JoueurManager = new JoueurManager(J1, J2);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
