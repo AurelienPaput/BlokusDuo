@@ -9,6 +9,12 @@ public partial class SettingsPage : ContentPage
 
 	private async void OnClickedBack(object sender, EventArgs e)
 	{
-        await Navigation.PopModalAsync();
+        await Navigation.PopAsync();
     }
+
+    private async void OnClickedRules(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new Rules());
+    }
+    
 }

@@ -17,25 +17,19 @@
                VerticalTextAlignment="Center" HorizontalTextAlignment="Center"
                Grid.Row="0" Grid.Column="1"/>
         <Image Grid.Row="1" Source="plateau.png"/>
-        <VerticalStackLayout Grid.Row="2" VerticalOptions="Center">
-            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge." 
+        <ScrollView Grid.Row="2" VerticalOptions="Center" Margin="15">
+            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l’un des points de départ du plateau." 
                    HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-            <Label Grid.Row="2" Text=" Le but du jeu est de placer un maximum de pièces parmis les 21 à la disposition de chaque joueur pour marquer des points." 
-                   HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-        </VerticalStackLayout>
+        </ScrollView>
         <Image Grid.Column="1"  Grid.Row="1" Source="plateaupiecesplacees.png"/>
-        <VerticalStackLayout Grid.Row="2" Grid.Column="1" VerticalOptions="Center">
-            <Label Text="Les pièces d'une même couleur ne peuvent pas se toucher mais nécessite d'être en diagonale les unes des autres comme dans l'image si dessus." 
+        <ScrollView Grid.Row="2" Grid.Column="1" VerticalOptions="Center" Margin="15">
+            <Label Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Cependant, les pièces de couleur différente peuvent se toucher par les coté (cf Img2). Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." 
                HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-            <Label Text="Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." 
-               HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-        </VerticalStackLayout>
+        </ScrollView>
         <Image Grid.Column="2"  Grid.Row="1" Source="plateauplein.png"/>
-        <VerticalStackLayout Grid.Row="2" Grid.Column="2" VerticalOptions="Center">
-            <Label Text="WIP" 
+        <ScrollView Grid.Row="2" Grid.Column="2" VerticalOptions="Center" Margin="15">
+            <Label Text="Lorsqu’un joueur ne peut plus placer de pièce, il laisse l’autre joueur jouer, jusqu’au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu’il n’a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." 
                HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-            <Label Text="WIP" 
-               HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
-        </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>

@@ -36,6 +36,19 @@
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="20">
+                    <Label Text="Règles du jeu"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                        <Button Text="Voir les Règles" 
+                                WidthRequest="300" 
+                                BackgroundColor="LightCyan" 
+                                TextColor="Black"
+                                Clicked="OnClickedRules"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="20">
                     <Label Text="Pause de partie"
                            FontSize="20"
                            FontAttributes="Bold"

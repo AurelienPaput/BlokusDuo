@@ -188,17 +188,23 @@ public partial class PlayPage : ContentPage
             ColoreToutInventaire(Colors.DarkCyan);
             if (JoueurManager.EstBlocke(plateau))
             {
-                Navigation.PushModalAsync(new Results(JoueurManager,plateau));
+                FinDePartie();
             }
         }
 
     }
 
+
     //navigation
+
+    private async void FinDePartie()
+    {
+        await Navigation.PushAsync(new Results(JoueurManager, plateau));
+    }
 
     private async void OnClickedSettings(object? source, EventArgs args)
     {
-        await Navigation.PushModalAsync(new SettingsPage());
+        await Navigation.PushAsync(new SettingsPage());
     }
 
 }

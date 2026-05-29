@@ -59,7 +59,7 @@ public partial class LaunchScreen : ContentPage
 		int couleurj2 = couleurj1 == 1 ? 2 : 1;
 		Joueur j2 = contreBot == true ? new Bot(couleurj2) : new Humain(couleurj2);
 
-        await Navigation.PushModalAsync(new PlayPage(j1,j2));
+        await Navigation.PushAsync(new PlayPage(j1,j2));
         
     }
 
