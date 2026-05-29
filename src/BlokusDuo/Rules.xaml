@@ -23,7 +23,7 @@
         </ScrollView>
         <Image Grid.Column="1"  Grid.Row="1" Source="plateaupiecesplacees.png"/>
         <ScrollView Grid.Row="2" Grid.Column="1" VerticalOptions="Center" Margin="15">
-            <Label Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Cependant, les pièces de couleur différente peuvent se toucher par les coté (cf Img2). Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." 
+            <Label Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." 
                HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
         </ScrollView>
         <Image Grid.Column="2"  Grid.Row="1" Source="plateauplein.png"/>

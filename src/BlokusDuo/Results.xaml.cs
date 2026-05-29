@@ -4,22 +4,30 @@ namespace BlokusDuo;
 
 public partial class Results : ContentPage
 {
-    public Plateau plateau {get; private set; }
-    public Joueur J1 { get; private set; }
-    public Joueur J2 { get; private set; }
+    public Plateau plateau {get; private init; }
+    public Joueur J1 { get; private init; }
+    public Joueur J2 { get; private init; }
 
-    public Joueur JGagnant { get; private set; }
+    public TimeSpan _timeGame { get; private init; }
+
+    public Joueur JGagnant { get; private init; }
 
     private Dictionary<int, Image> _ImagesPiecesOrange = new();
     private Dictionary<int, Image> _ImagesPiecesViolet = new();
 
-    public Results(JoueurManager jm, Plateau plt)
+    public string TimeGame
+    {
+        get => _timeGame.ToString(@"hh\:mm\:ss");
+    }
+
+    public Results(GameHistory gameHistory)
 	{
         InitializeComponent();
 
-        J1 = jm.Joueur1;
-        J2 = jm.Joueur2;
-        plateau = plt;
+        J1 = gameHistory.Joueur1;
+        J2 = gameHistory.Joueur2;
+        plateau = gameHistory.plateau;
+        _timeGame = gameHistory.Duree;
         JGagnant = Gagnant(J1,J2);
 
         BindingContext = this;

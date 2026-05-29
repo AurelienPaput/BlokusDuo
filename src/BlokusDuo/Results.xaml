@@ -42,7 +42,7 @@
                 <Label
                     WidthRequest="300" HeightRequest="100"
                     BackgroundColor="#969696"
-                    Text="00:00"
+                    Text="{Binding TimeGame}"
                     FontSize="50" TextColor="White"
                     HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
             </Border>

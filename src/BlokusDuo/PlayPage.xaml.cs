@@ -10,12 +10,17 @@ public partial class PlayPage : ContentPage
     public JoueurManager JoueurManager { get; private set; }
     public Joueur J1 { get; private set; }
     public Joueur J2 { get; private set; }
+
+    GameHistory gameHistory; 
     public Piece? PieceSelectionnee { get; set; }
     private int _nbtour = 0;
     private List<(int X, int Y)> _etatOriginalPiece = new();
 
     private Dictionary<int, Button> _boutonsPiecesOrange = new();
     private Dictionary<int, Button> _boutonsPiecesViolet = new();
+
+    private readonly DateTime startTime;
+    private TimeSpan TimeGame;
 
     public PlayPage(Joueur j1, Joueur j2)
     {
@@ -27,6 +32,7 @@ public partial class PlayPage : ContentPage
         BuildAffichage(GridPiecesOrange, J1);
         BuildAffichage(GridPiecesViolet, J2);
         BuildPlateau();
+        startTime = DateTime.Now;
     }
 
     // affichage
@@ -188,6 +194,8 @@ public partial class PlayPage : ContentPage
             ColoreToutInventaire(Colors.DarkCyan);
             if (JoueurManager.EstBlocke(plateau))
             {
+                TimeGame = DateTime.Now - startTime;
+                gameHistory =new GameHistory(TimeGame,plateau,JoueurManager.Joueur1,JoueurManager.Joueur2);
                 FinDePartie();
             }
         }
@@ -199,7 +207,7 @@ public partial class PlayPage : ContentPage
 
     private async void FinDePartie()
     {
-        await Navigation.PushAsync(new Results(JoueurManager, plateau));
+        await Navigation.PushAsync(new Results(gameHistory));
     }
 
     private async void OnClickedSettings(object? source, EventArgs args)
