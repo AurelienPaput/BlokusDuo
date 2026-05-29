@@ -64,7 +64,7 @@ public partial class Results : ContentPage
 
         for (int i = 0; i < joueur.Inventaire.Count; i++)
         {
-            int row = i / 3;
+            int row = (i / 3) + 1;
             int col = i % 3;
             var img = new Image();
             img.SetBinding(Image.SourceProperty,
