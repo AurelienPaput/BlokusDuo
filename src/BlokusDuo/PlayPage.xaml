@@ -40,7 +40,7 @@
                     </LinearGradientBrush>
                 </Grid.Background>
                 <Label
-                    Text="{Binding J1.Pseudonyme}"
+                    Text="{Binding J1}"
                     Grid.Column="0"
                     HorizontalOptions="Center" 
                     VerticalOptions="Center"
@@ -58,8 +58,8 @@
                     VerticalOptions="Center"
                     FontSize="Large"/>
 
-                <Label 
-                    Text="{Binding J2.Pseudonyme}"
+                <Label
+                    Text="{Binding J2}"
                     Grid.Column="3"
                     HorizontalOptions="Center" 
                     VerticalOptions="Center"
