@@ -28,16 +28,35 @@
             RowSpacing="5"
             Grid.Column="0"
             x:Name="GridPiecesOrange"
-            MaximumHeightRequest="700"/>
+            MaximumHeightRequest="680"
+            BackgroundColor="LightCyan"
+            Margin="30"/>
             
         </VerticalStackLayout>
         <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="LightCyan"/>
-        <VerticalStackLayout Grid.Column="1" Spacing="100" VerticalOptions="Center" Margin="0,100,0,0">
-            <Button
+        <VerticalStackLayout Grid.Column="1" Spacing="50" VerticalOptions="Center" Margin="0,50,0,0">
+            <Border 
+                WidthRequest="300"
+                StrokeThickness="5">
+
+                <Label
+                    WidthRequest="300" HeightRequest="100"
+                    BackgroundColor="#969696"
+                    Text="00:00"
+                    FontSize="50" TextColor="White"
+                    HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+            </Border>
+            <Border 
+                WidthRequest="300"
+                StrokeThickness="5">
+                
+                <Label
                 WidthRequest="300" HeightRequest="100"
                 BackgroundColor="#969696"
                 Text="{Binding JGagnant, StringFormat='{0} a gagné !'}"
-                FontSize="30"/>
+                FontSize="30" TextColor="White"
+                HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+            </Border>
             <Border
                 Grid.Row="1"
                 Grid.Column="1"
@@ -87,7 +106,9 @@
             RowSpacing="5"
             Grid.Column="2"
             x:Name="GridPiecesViolet"
-            MaximumHeightRequest="700"/>
+            MaximumHeightRequest="680"
+            BackgroundColor="LightCyan"
+            Margin="30"/>
 
         </VerticalStackLayout>
     </Grid>
