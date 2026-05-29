@@ -8,8 +8,8 @@ public partial class PlayPage : ContentPage
 {
     public Plateau plateau { get; } = new Plateau();
     public JoueurManager JoueurManager { get; private set; }
-    public Joueur J1;
-    public Joueur J2;
+    public Joueur J1 { get; private set; }
+    public Joueur J2 { get; private set; }
     public Piece? PieceSelectionnee { get; set; }
     private int _nbtour = 0;
 
