@@ -6,4 +6,8 @@ public partial class Rules : ContentPage
 	{
 		InitializeComponent();
 	}
+    private async void OnRetourClicked(object? source, EventArgs args)
+    {
+        await Navigation.PopAsync();
+    }
 }
