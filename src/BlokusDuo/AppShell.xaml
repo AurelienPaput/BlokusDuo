@@ -7,8 +7,6 @@
     Title="BlokusDuo">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:PlayPage}"
-        Route="MainPage" />
+        ContentTemplate="{DataTemplate local:PlayPage}"/>
 
 </Shell>
