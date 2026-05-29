@@ -7,55 +7,37 @@
 
 
     <ScrollView>
-        <HorizontalStackLayout HorizontalOptions="Center">
-            <VerticalStackLayout VerticalOptions="Center">
-                <HorizontalStackLayout
-                    Padding="0,0,100,0">
-                    <Button
-                        ImageSource="bot.png"
-                        Text="VS. IA"
-                        FontSize="30"
-                        HeightRequest="100"
-                        Background="#6346cf"
-                        Clicked="OnClickedChooseBot"/>
-                </HorizontalStackLayout>
-            </VerticalStackLayout>
-            <VerticalStackLayout VerticalOptions="Center">
-                <Button
-                    Background="White"
-                    TextColor="Black"
-                    FontSize="50"
-                    Text="Play" 
-                    Padding="50,15" 
-                    FontAutoScalingEnabled="False"
-                    Margin="0,0,0,15"
-                    Clicked="OnClickedStartGame"/>
-                <Button
-                    x:Name="BoutonCouleur"
-                    Background = "#e87917"
-                    FontSize="32"
-                    Text="Couleur J1"
-                    Margin="0,0,0,15"
-                    Clicked="OnClickedChangeColor"/>
-                <Button
-                    Text="Retour au Menu Principal"
-                    FontSize="32"
-                    Clicked="OnClickedBack"/>
+        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <Button
+                Background="White"
+                TextColor="Black"
+                FontSize="50"
+                Text="Play" 
+                Padding="50,15" 
+                FontAutoScalingEnabled="False"
+                Margin="0,0,0,15"
+                Clicked="OnClickedStartGame"/>
+            <Button
+                x:Name="BoutonVS"
+                ImageSource="bot.png"
+                Text="VS. IA"
+                FontSize="30"
+                HeightRequest="100"
+                Background="#e87917"
+                Clicked="OnClickedChoosePlayer"/>
+            <Button
+                x:Name="BoutonCouleur"
+                Background = "#e87917"
+                FontSize="32"
+                Text="Couleur J1"
+                Margin="0,15,0,15"
+                Clicked="OnClickedChangeColor"/>
+            <Button
+                Text="Retour au Menu Principal"
+                FontSize="32"
+                Clicked="OnClickedBack"/>
 
-            </VerticalStackLayout>
-            <VerticalStackLayout VerticalOptions="Center">
-                <HorizontalStackLayout
-                    Padding="100,0,0,0">
-                    <Button
-                            ImageSource="joueur.png"
-                            Text="Vs. Joueur"
-                            FontSize="30"
-                            HeightRequest="100"
-                            Clicked="OnClickedChooseHuman"
-                            BackgroundColor="#e87917"/>
-                </HorizontalStackLayout>
-            </VerticalStackLayout>
-        </HorizontalStackLayout>
-        
+        </VerticalStackLayout>
+
     </ScrollView>
 </ContentPage>

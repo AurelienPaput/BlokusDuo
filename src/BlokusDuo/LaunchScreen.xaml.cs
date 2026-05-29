@@ -1,11 +1,12 @@
 using BlokusLibrary;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
 
 namespace BlokusDuo;
 
 public partial class LaunchScreen : ContentPage
 {
-	bool contreBot = false;
+	bool contreBot = true;
 	int couleurj1 = 1;
 
 
@@ -19,16 +20,24 @@ public partial class LaunchScreen : ContentPage
 		await Navigation.PopAsync();
 	}
 
-	private void OnClickedChooseBot(object sender, EventArgs e)
+	private void OnClickedChoosePlayer(object sender, EventArgs e)
 	{
-		contreBot = true;
+		if (contreBot)
+		{
+			BoutonVS.Background = Color.FromArgb("#6346cf");
+			BoutonVS.Text = "VS. Joueur";
+            BoutonVS.ImageSource = "joueur.png";
+            contreBot = false;
+		}
+		else
+		{
+			BoutonVS.Background = Color.FromArgb("#e87917");
+            BoutonVS.Text = "VS. IA";
+			BoutonVS.ImageSource = "bot.png";
+            contreBot = true;
+		}
 
 	}
-
-    private void OnClickedChooseHuman(object sender, EventArgs e)
-    {
-        contreBot = false;
-    }
 
 	private void OnClickedChangeColor(object sender, EventArgs e)
 	{
