@@ -7,9 +7,9 @@ namespace BlokusDuo;
 public partial class PlayPage : ContentPage
 {
     public Plateau plateau { get; } = new Plateau();
-    public Humain J1 { get; } = new Humain(1);
-    public Humain J2 { get; } = new Humain(2);
     public JoueurManager JoueurManager { get; private set; }
+    public Joueur J1 { get; private set; }
+    public Joueur J2 { get; private set; }
     public Piece? PieceSelectionnee { get; set; }
     private int _nbtour = 0;
     private List<(int X, int Y)> _etatOriginalPiece = new();
@@ -17,9 +17,14 @@ public partial class PlayPage : ContentPage
     private Dictionary<int, Button> _boutonsPiecesOrange = new();
     private Dictionary<int, Button> _boutonsPiecesViolet = new();
 
-    public PlayPage()
+    public PlayPage(Joueur j1, Joueur j2)
     {
         InitializeComponent();
+        J1 = j1;
+        J2 = j2;
+        /*
+         Modifier j1/j2 pour faire en sorte qu'on recoive bien les joueurs mais qu'ils soient bien un Bot et un Humain
+         */
         JoueurManager = new JoueurManager(J1, J2);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
@@ -29,7 +34,7 @@ public partial class PlayPage : ContentPage
 
     // affichage
 
-    private void BuildAffichage(Grid grid, Humain joueur)
+    private void BuildAffichage(Grid grid, Joueur joueur)
     {
         int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
         for (int i = 0; i < nbLignes; i++)

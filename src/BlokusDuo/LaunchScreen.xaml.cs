@@ -1,14 +1,16 @@
 using BlokusLibrary;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
 
 namespace BlokusDuo;
 
 public partial class LaunchScreen : ContentPage
 {
-	bool contreBot = false;
+	bool contreBot = true;
 	int couleurj1 = 1;
 
-	public LaunchScreen()
+
+    public LaunchScreen()
 	{
 		InitializeComponent();
 	}
@@ -18,25 +20,36 @@ public partial class LaunchScreen : ContentPage
 		await Navigation.PopAsync();
 	}
 
-	private void OnClickedChooseBot(object sender, EventArgs e)
+	private void OnClickedChoosePlayer(object sender, EventArgs e)
 	{
-		contreBot = true;
-	}
+		if (contreBot)
+		{
+			BoutonVS.Background = Color.FromArgb("#6346cf");
+			BoutonVS.Text = "VS. Joueur";
+            BoutonVS.ImageSource = "joueur.png";
+            contreBot = false;
+		}
+		else
+		{
+			BoutonVS.Background = Color.FromArgb("#e87917");
+            BoutonVS.Text = "VS. IA";
+			BoutonVS.ImageSource = "bot.png";
+            contreBot = true;
+		}
 
-    private void OnClickedChooseHuman(object sender, EventArgs e)
-    {
-        contreBot = false;
-    }
+	}
 
 	private void OnClickedChangeColor(object sender, EventArgs e)
 	{
 		if (couleurj1 == 1)
 		{
-			couleurj1 = 2;
+            BoutonCouleur.Background = Color.FromArgb("#6346cf");
+            couleurj1 = 2;
 		}
 		else
 		{
-			couleurj1 = 1;
+            BoutonCouleur.Background = Color.FromArgb("#e87917");
+            couleurj1 = 1;
 		}
 	}
 
@@ -46,11 +59,7 @@ public partial class LaunchScreen : ContentPage
 		int couleurj2 = couleurj1 == 1 ? 2 : 1;
 		Joueur j2 = contreBot == true ? new Bot(couleurj2) : new Humain(couleurj2);
 
-        /*
-        await Navigation.PushModalAsync(PlayPage(j1,j2));
-		
-		En attente du merge de la PlayPage
-        */
+        await Navigation.PushModalAsync(new PlayPage(j1,j2));
         
     }
 
