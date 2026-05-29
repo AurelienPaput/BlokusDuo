@@ -4,24 +4,22 @@ namespace BlokusDuo;
 
 public partial class Results : ContentPage
 {
-    //public JoueurManager joueurManager { get; private set; }
     public Plateau plateau {get; private set; }
-    public Humain J1 { get; private set; }
-    public Humain J2 { get; private set; }
+    public Joueur J1 { get; private set; }
+    public Joueur J2 { get; private set; }
 
     public Joueur JGagnant { get; private set; }
 
-    private Dictionary<int, Button> _boutonsPiecesOrange = new();
-    private Dictionary<int, Button> _boutonsPiecesViolet = new();
+    private Dictionary<int, Image> _ImagesPiecesOrange = new();
+    private Dictionary<int, Image> _ImagesPiecesViolet = new();
 
-    public Results()
+    public Results(JoueurManager jm, Plateau plt)
 	{
         InitializeComponent();
 
-        //joueurManager = JM;
-        J1 = new(1);
-        J2 = new(2);
-        plateau = new();
+        J1 = jm.Joueur1;
+        J2 = jm.Joueur2;
+        plateau = plt;
         JGagnant = Gagnant(J1,J2);
 
         BindingContext = this;
@@ -58,7 +56,7 @@ public partial class Results : ContentPage
             }
     }
 
-    private void BuildAffichage(Grid grid, Humain joueur)
+    private void BuildAffichage(Grid grid, Joueur joueur)
     {
         int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
         for (int i = 0; i < nbLignes; i++)
@@ -66,21 +64,23 @@ public partial class Results : ContentPage
 
         for (int i = 0; i < joueur.Inventaire.Count; i++)
         {
-            int row = i / 3;
+            int row = (i / 3) + 1;
             int col = i % 3;
-            var btn = new Button();
-            btn.SetBinding(Button.ImageSourceProperty,
+            var img = new Image();
+            img.SetBinding(Image.SourceProperty,
                 new Binding(".", converter: new ImageInButtonConverter()));
-            btn.BindingContext = joueur.Inventaire[i];
-            Grid.SetRow(btn, row);
-            Grid.SetColumn(btn, col);
-            grid.Children.Add(btn);
+            img.BindingContext = joueur.Inventaire[i];
+            img.WidthRequest = 60;
+            img.HeightRequest = 60;
+            Grid.SetRow(img, row);
+            Grid.SetColumn(img, col);
+            grid.Children.Add(img);
 
 
             if (joueur.Couleur == 1)
-                _boutonsPiecesOrange[joueur.Inventaire[i].Id] = btn;
+                _ImagesPiecesOrange[joueur.Inventaire[i].Id] = img;
             else
-                _boutonsPiecesViolet[joueur.Inventaire[i].Id] = btn;
+                _ImagesPiecesViolet[joueur.Inventaire[i].Id] = img;
         }
     }
 }
