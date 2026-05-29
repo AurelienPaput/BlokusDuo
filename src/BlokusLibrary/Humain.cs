@@ -12,7 +12,6 @@ namespace BlokusLibrary
         /// <summary>
         /// Pseudonyme du Joueur Humain.
         /// </summary>
-        private readonly string _pseudonyme;
         public string Pseudonyme
         { get; private init; }
 
@@ -24,8 +23,7 @@ namespace BlokusLibrary
         public Humain(string pseudonyme,int couleur)
             : base(couleur)
         {
-            this._pseudonyme = pseudonyme;
-            Pseudonyme = this._pseudonyme;
+            Pseudonyme = pseudonyme;
         }
 
         /// <summary>
@@ -35,8 +33,7 @@ namespace BlokusLibrary
         public Humain(int couleur)
             : base(couleur)
         {
-            this._pseudonyme = "John Doe";
-            Pseudonyme = this._pseudonyme;
+            Pseudonyme= "John Doe";
         }
 
         public override string ToString()
