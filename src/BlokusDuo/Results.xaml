@@ -3,11 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.Results"
              Title="Results">
-    
+
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
-        <BoxView Grid.RowSpan="3"  Color="#ff8346"/>
+
+        <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.RowSpan="3"
+            Grid.ColumnSpan="3"
+            Source="fond.png"
+            Aspect="AspectFill"
+            ZIndex="-1"/>
+
+        <BoxView Grid.RowSpan="3" Color="#ff8346" Opacity="0.5"/>
         <VerticalStackLayout BindingContext="{Binding J1}" Spacing="10">
             <Label Text="{Binding}"
                TextColor="Black"
@@ -23,22 +33,21 @@
                 FontSize="40"
                 Margin="75,0,0,0"/>
             <Grid 
-            ColumnDefinitions="*,*,*"
-            ColumnSpacing="5"
-            RowSpacing="5"
-            Grid.Column="0"
-            x:Name="GridPiecesOrange"
-            MaximumHeightRequest="680"
-            BackgroundColor="LightCyan"
-            Margin="30"/>
-            
+                ColumnDefinitions="*,*,*"
+                ColumnSpacing="5"
+                RowSpacing="5"
+                Grid.Column="0"
+                x:Name="GridPiecesOrange"
+                MaximumHeightRequest="680"
+                BackgroundColor="Transparent"
+                Margin="30"/>
         </VerticalStackLayout>
-        <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="LightCyan"/>
+
+        <BoxView Grid.Column="1" Grid.RowSpan="3" BackgroundColor="White" Opacity="0.3"/>
         <VerticalStackLayout Grid.Column="1" Spacing="50" VerticalOptions="Center" Margin="0,50,0,0">
             <Border 
                 WidthRequest="300"
                 StrokeThickness="5">
-
                 <Label
                     WidthRequest="300" HeightRequest="100"
                     BackgroundColor="#969696"
@@ -49,13 +58,12 @@
             <Border 
                 WidthRequest="300"
                 StrokeThickness="5">
-                
                 <Label
-                WidthRequest="300" HeightRequest="100"
-                BackgroundColor="#969696"
-                Text="{Binding JGagnant, StringFormat='{0} a gagné !'}"
-                FontSize="30" TextColor="White"
-                HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    WidthRequest="300" HeightRequest="100"
+                    BackgroundColor="#969696"
+                    Text="{Binding JGagnant, StringFormat='{0} a gagné !'}"
+                    FontSize="30" TextColor="White"
+                    HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
             </Border>
             <Border
                 Grid.Row="1"
@@ -82,34 +90,31 @@
                 FontSize="25" TextColor="White"
                 Clicked="OnAccueilClicked"/>
         </VerticalStackLayout>
-        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7"/>
+
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7" Opacity="0.5"/>
         <VerticalStackLayout Grid.Column="2" BindingContext="{Binding J2}" Spacing="10">
             <Label Text="{Binding}"
                 TextColor="Black"
                 FontSize="50"
                 HorizontalOptions="Center"
-                Margin="0,50,0,0"
-                Grid.Column="2"/>
+                Margin="0,50,0,0"/>
             <Label Text="{Binding Score, StringFormat='Score: \{0\}'}"
                 TextColor="Black"
                 FontSize="40"
-                Margin="75,0,0,0"
-                Grid.Column="2"/>
+                Margin="75,0,0,0"/>
             <Label Text="Pièces restantes:"
                 TextColor="Black"
                 FontSize="40"
-                Margin="75,0,0,0"
-                Grid.Column="2"/>
+                Margin="75,0,0,0"/>
             <Grid 
-            ColumnDefinitions="*,*,*"
-            ColumnSpacing="5"
-            RowSpacing="5"
-            Grid.Column="2"
-            x:Name="GridPiecesViolet"
-            MaximumHeightRequest="680"
-            BackgroundColor="LightCyan"
-            Margin="30"/>
-
+                ColumnDefinitions="*,*,*"
+                ColumnSpacing="5"
+                RowSpacing="5"
+                Grid.Column="2"
+                x:Name="GridPiecesViolet"
+                MaximumHeightRequest="680"
+                BackgroundColor="Transparent"
+                Margin="30"/>
         </VerticalStackLayout>
     </Grid>
 </ContentPage>
