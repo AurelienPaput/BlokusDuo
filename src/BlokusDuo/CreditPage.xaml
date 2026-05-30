@@ -3,8 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.CreditPage">
     
-    <Grid
-        BackgroundColor="LightCyan">
+    <Grid>
+        <Image
+            Source="fond.png"
+            Aspect="AspectFill"
+            ZIndex="-1"/>
         <Grid ColumnDefinitions="3*,2*,3*"
               RowDefinitions="*,*">
             <Grid Grid.Column="0"
