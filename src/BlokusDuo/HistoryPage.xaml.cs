@@ -16,7 +16,7 @@ public partial class HistoryPage : ContentPage
         _historique = _chargement.ChargementGameHistory();
         if (_historique.Count == 0)
             _historique = _stub.ChargementGameHistory();
-
+        _historique.Reverse();
         AfficherHistorique();
     }
 
