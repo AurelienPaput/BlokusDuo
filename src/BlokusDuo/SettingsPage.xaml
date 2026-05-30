@@ -1,83 +1,89 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BlokusDuo.SettingsPage"
-             BackgroundColor="LightCyan">
-    
-    <Grid VerticalOptions="Center" HorizontalOptions="Center">
-        <Border Stroke="Black"
-                StrokeThickness="2"
-                StrokeShape="RoundRectangle 12"
-                Padding="100"
-                WidthRequest="800"
-                BackgroundColor="DarkGray">
-            <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
-                <Label Text="Paramètres"
-                       FontSize="24"
-                       FontAttributes="Bold"
-                       HorizontalOptions="Center"
-                       Margin="0,-80,0,20"/>
-                <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="Center">
-                    <Label Text="THEMES"
+             x:Class="BlokusDuo.SettingsPage">
+
+    <Grid>
+        <Image
+            Source="fond.png"
+            Aspect="AspectFill"
+            ZIndex="-1"/>
+
+        <Grid VerticalOptions="Center" HorizontalOptions="Center">
+            <Border Stroke="Black"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="100"
+                    WidthRequest="800"
+                    BackgroundColor="DarkGray">
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Label Text="Paramètres"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           Margin="0,-80,0,20"/>
+                    <VerticalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="Center">
+                        <Label Text="THEMES"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                            <Button BackgroundColor="LightCyan"
+                                         WidthRequest="140"
+                                         HeightRequest="40"
+                                         CornerRadius="8"
+                                        Text="Clair" TextColor="Black" FontSize="15"/>
+                            <Button BackgroundColor="Black"
+                                         WidthRequest="140"
+                                         HeightRequest="40"
+                                         CornerRadius="8"
+                                        Text="Sombre" TextColor="White" FontSize="15"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Règles du jeu"
                                FontSize="20"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
-                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-                        <Button BackgroundColor="LightCyan"
-                                     WidthRequest="140"
-                                     HeightRequest="40"
-                                     CornerRadius="8"
-                                    Text="Clair" TextColor="Black" FontSize="15"/>
-                        <Button BackgroundColor="Black"
-                                     WidthRequest="140"
-                                     HeightRequest="40"
-                                     CornerRadius="8"
-                                    Text="Sombre" TextColor="White" FontSize="15"/>
-                    </HorizontalStackLayout>
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                            <Button Text="Voir les Règles" 
+                                    WidthRequest="300" 
+                                    BackgroundColor="LightCyan" 
+                                    TextColor="Black"
+                                    Clicked="OnClickedRules"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Pause de partie"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                            <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Quitter la partie"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                            <Button Text="Quitter la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
-                <VerticalStackLayout Spacing="20">
-                    <Label Text="Règles du jeu"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center"/>
-                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="Voir les Règles" 
-                                WidthRequest="300" 
-                                BackgroundColor="LightCyan" 
-                                TextColor="Black"
-                                Clicked="OnClickedRules"/>
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
-                <VerticalStackLayout Spacing="20">
-                    <Label Text="Pause de partie"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center"/>
-                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
-                <VerticalStackLayout Spacing="20">
-                    <Label Text="Quitter la partie"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center"/>
-                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                        <Button Text="Quitter la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </Border>
-        <Button Text="✕"
-                WidthRequest="36"
-                HeightRequest="36"
-                CornerRadius="18"
-                FontSize="14"   
-                BackgroundColor="Black"
-                TextColor="White"
-                HorizontalOptions="End"
-                VerticalOptions="Start"
-                Margin="0,-18,-18,0"
-                Clicked="OnClickedBack"/>
+            </Border>
+            <Button Text="✕"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    CornerRadius="18"
+                    FontSize="14"   
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="0,-18,-18,0"
+                    Clicked="OnClickedBack"/>
+        </Grid>
     </Grid>
 </ContentPage>
