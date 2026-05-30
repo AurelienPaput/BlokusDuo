@@ -64,32 +64,50 @@ namespace BlokusLibrary
 
             foreach (Piece piece in JoueurCourant.Inventaire)
             {
-                for (int retournement = 0; retournement < 2; retournement++)
-                {
-                    for (int rotation = 0; rotation < 4; rotation++)
-                    {
-                        for (int x = 0; x < 14; x++)
-                        {
-                            for (int y = 0; y < 14; y++)
-                            {
-                                Position pos = new Position(x, y);
-                                if (plateau.RecevoirPiece(piece, pos))
-                                {
-                                    for (int r = 0; r < 4 - rotation; r++)
-                                        piece.SeFaireTourner();
-                                    if (retournement == 1)
-                                        piece.RetournerPiece();
-                                    return false;
-                                }
-                            }
-                        }
-                        piece.SeFaireTourner();
-                    }
-                    if (retournement == 0)
-                        piece.RetournerPiece();
-                }
+                if (PiecePeutEtrePlacee(piece, plateau))
+                    return false;
             }
             return true;
+        }
+
+        private bool PiecePeutEtrePlacee(Piece piece, Plateau plateau)
+        {
+            for (int retournement = 0; retournement < 2; retournement++)
+            {
+                for (int rotation = 0; rotation < 4; rotation++)
+                {
+                    if (TesterToutesPositions(piece, plateau))
+                    {
+                        RemettreEtatOriginal(piece, rotation, retournement);
+                        return true;
+                    }
+                    piece.SeFaireTourner();
+                }
+                if (retournement == 0)
+                    piece.RetournerPiece();
+            }
+            return false;
+        }
+
+        private bool TesterToutesPositions(Piece piece, Plateau plateau)
+        {
+            for (int x = 0; x < 14; x++)
+            {
+                for (int y = 0; y < 14; y++)
+                {
+                    if (plateau.RecevoirPiece(piece, new Position(x, y)))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        private void RemettreEtatOriginal(Piece piece, int rotationActuelle, int retournement)
+        {
+            for (int r = 0; r < 4 - rotationActuelle; r++)
+                piece.SeFaireTourner();
+            if (retournement == 1)
+                piece.RetournerPiece();
         }
     }
 }

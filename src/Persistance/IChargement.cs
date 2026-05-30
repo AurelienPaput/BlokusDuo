@@ -9,12 +9,5 @@ namespace Persistance
     public interface IChargement
     {
         public List<GameHistory> ChargementGameHistory();
-        //string xmlFile = Path.Combine("BlokusDuo", "HistoryPage.xaml");
-
-        //Load
-        //using (Stream s = File.OpenRead(xmlFile))
-        //{
-                
-        //}
     }
 }
