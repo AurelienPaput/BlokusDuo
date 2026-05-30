@@ -1,6 +1,7 @@
 using BlokusLibrary;
 using System.Drawing;
 using System.IO.Pipelines;
+using Persistance;
 
 namespace BlokusDuo;
 
@@ -10,6 +11,8 @@ public partial class PlayPage : ContentPage
     public JoueurManager JoueurManager { get; private set; }
     public Joueur J1 { get; private set; }
     public Joueur J2 { get; private set; }
+
+    private readonly Save _save = new Save();
 
     GameHistory gameHistory; 
     public Piece? PieceSelectionnee { get; set; }
@@ -196,8 +199,16 @@ public partial class PlayPage : ContentPage
             {
                 TimeGame = DateTime.Now - startTime;
                 gameHistory =new GameHistory(TimeGame,plateau,JoueurManager.Joueur1,JoueurManager.Joueur2);
+                _save.SaveHistory(gameHistory);
                 FinDePartie();
             }
+        }
+        if(JoueurManager.JoueurCourant is Bot bot)
+        {
+            bot.JouerUnTour(plateau);
+            ColoreToutInventaire(Colors.DarkSlateGray);
+            JoueurManager.ChangerDeJoueur();
+            ColoreToutInventaire(Colors.Transparent);
         }
 
     }

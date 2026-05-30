@@ -1,5 +1,6 @@
-﻿        using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using System.Text;
 
 namespace BlokusLibrary
@@ -7,38 +8,36 @@ namespace BlokusLibrary
     /// <summary>
     /// <see cref="Joueur"/> qu'un utilisateur controle pour le jeu.
     /// </summary>
+    [DataContract]
     public class Humain : Joueur
     {
         /// <summary>
         /// Pseudonyme du Joueur Humain.
         /// </summary>
-        public string Pseudonyme
-        { get; private init; }
+        [DataMember]
+        public string Pseudonyme { get; private set; }
+
+        /// <summary>
+        /// Constructeur sans paramètre requis par DataContractSerializer.
+        /// </summary>
+        public Humain() : base() { Pseudonyme = "John Doe"; }
 
         /// <summary>
         /// Constructeur du joueur <see cref="Humain"/>.
         /// </summary>
-        /// <param name="pseudonyme">Pseudonyme du joueur.</param>
-        /// <param name="couleur">Valeur entière qui definit la couleur du joueur.</param>
-        public Humain(string pseudonyme,int couleur)
-            : base(couleur)
+        public Humain(string pseudonyme, int couleur) : base(couleur)
         {
             Pseudonyme = pseudonyme;
         }
 
         /// <summary>
-        /// Constructeur du joueur <see cref="Humain"/>. (qui ne nécéssite pas de pseudo)
+        /// Constructeur du joueur <see cref="Humain"/>.
         /// </summary>
-        /// <param name="couleur">Valeur entière qui definit la couleur du joueur.</param>
-        public Humain(int couleur)
-            : base(couleur)
+        public Humain(int couleur) : base(couleur)
         {
-            Pseudonyme= "John Doe";
+            Pseudonyme = "John Doe";
         }
 
-        public override string ToString()
-        {
-            return Pseudonyme;
-        }
+        public override string ToString() => Pseudonyme;
     }
 }

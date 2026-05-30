@@ -60,21 +60,33 @@ namespace BlokusLibrary
         public bool EstBlocke(Plateau plateau)
         {
             if (JoueurCourant.InventaireVide())
-            {
                 return true;
-            }
+
             foreach (Piece piece in JoueurCourant.Inventaire)
             {
-                for(int x = 0; x < 14; x++)
+                for (int retournement = 0; retournement < 2; retournement++)
                 {
-                    for (int y = 0; y < 14; y++)
+                    for (int rotation = 0; rotation < 4; rotation++)
                     {
-                        Position pos = new Position(x, y);
-                        if (plateau.RecevoirPiece(piece, pos))
+                        for (int x = 0; x < 14; x++)
                         {
-                            return false;
+                            for (int y = 0; y < 14; y++)
+                            {
+                                Position pos = new Position(x, y);
+                                if (plateau.RecevoirPiece(piece, pos))
+                                {
+                                    for (int r = 0; r < 4 - rotation; r++)
+                                        piece.SeFaireTourner();
+                                    if (retournement == 1)
+                                        piece.RetournerPiece();
+                                    return false;
+                                }
+                            }
                         }
+                        piece.SeFaireTourner();
                     }
+                    if (retournement == 0)
+                        piece.RetournerPiece();
                 }
             }
             return true;

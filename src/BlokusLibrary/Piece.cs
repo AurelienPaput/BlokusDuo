@@ -2,55 +2,75 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Collections.ObjectModel;
+using System.Runtime.Serialization;
 
 namespace BlokusLibrary
 {
     /// <summary>
     /// Une pièce du jeu BlokusDuo.
     /// </summary>
+    [DataContract]
     public class Piece
     {
         /// <summary>
         /// L'identifiant représentant la pièce. (de 1 à 21)
         /// </summary>
-        public int Id => _id;
-        private readonly int _id;
-
-        
+        [DataMember]
+        public int Id { get; private set; }
         /// <summary>
         /// Couleur de la pièce.
         /// </summary>
+        [DataMember]
         public int Couleur
         {
             get => _couleur;
             set
             {
-                if (value != 1 && value != 2)
-                {
+                if (value != 1 && value != 2 && value != -1)
                     throw new ArgumentException("La valeur pour la couleur ne peut être que 1 ou 2");
-                }
                 _couleur = value;
             }
         }
         private int _couleur;
 
         /// <summary>
-        /// Collection de Positions représentant les cellules qui composent une pièce. (chaque carré de couleur)
+        /// Liste interne des cellules, sérialisable.
         /// </summary>
-        public ReadOnlyCollection<Position> LesCellules 
-        { get; private init; }
+        [DataMember]
+        private List<Position> _cellules { get; set; } = new();
+
+        /// <summary>
+        /// Collection de Positions représentant les cellules qui composent une pièce.
+        /// </summary>
+        public ReadOnlyCollection<Position> LesCellules { get; private set; }
+
+        /// <summary>
+        /// Constructeur sans paramètre requis par DataContractSerializer.
+        /// </summary>
+        public Piece()
+        {
+            _cellules = new List<Position>();
+            LesCellules = new ReadOnlyCollection<Position>(_cellules);
+        }
 
         /// <summary>
         /// Constructeur d'une pièce.
         /// </summary>
-        /// <param name="lesCellules">Liste des <see cref="Position"/> des cellules par rapport au centre (0,0) de la pièce.</param>
-        /// <param name="id">L'entier représentant l'Identifiant de la pièce.</param>
-        /// <param name="couleur">L'entier représentant la couleur de la pièce.</param>
         public Piece(List<Position> lesCellules, int id, int couleur)
         {
-            this._id = id;
+            Id = id;
             this.Couleur = couleur;
-            LesCellules = new ReadOnlyCollection<Position>(lesCellules);
+            _cellules = lesCellules;
+            LesCellules = new ReadOnlyCollection<Position>(_cellules);
+        }
+
+        /// <summary>
+        /// Appelé après la désérialisation pour reconstituer LesCellules.
+        /// </summary>
+        [OnDeserialized]
+        private void OnDeserialized(StreamingContext context)
+        {
+            LesCellules = new ReadOnlyCollection<Position>(_cellules);
         }
 
         /// <summary>
@@ -62,7 +82,6 @@ namespace BlokusLibrary
             {
                 int ancienX = UneCellule.X;
                 int ancienY = UneCellule.Y;
-                
                 UneCellule.SetNewPosition(ancienY, -ancienX);
             }
         }
@@ -73,10 +92,7 @@ namespace BlokusLibrary
         public void RetournerPiece()
         {
             foreach (Position cellule in LesCellules)
-            {
                 cellule.SetNewPosition(-cellule.X, cellule.Y);
-            }
         }
-
     }
 }

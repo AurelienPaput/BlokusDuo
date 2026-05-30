@@ -8,10 +8,19 @@ namespace Persistance
     {
         private readonly string xmlFile = Path.Combine("XML", "history.xml");
         private readonly Chargement chargement = new Chargement();
+        private readonly ChargementStub stub = new ChargementStub();
 
         public void SaveHistory(GameHistory sauvegarde)
         {
+            Directory.CreateDirectory("XML");
+
             List<GameHistory> historique = chargement.ChargementGameHistory();
+
+            if (historique.Count == 0)
+            {
+                historique = stub.ChargementGameHistory();
+            }
+
             historique.Add(sauvegarde);
 
             var serializer = new DataContractSerializer(typeof(List<GameHistory>));
