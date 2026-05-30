@@ -36,12 +36,13 @@ namespace BlokusLibrary
         /// <summary>
         /// Liste interne des cellules, sérialisable.
         /// </summary>
+
         [DataMember]
-        private List<Position> _cellules { get; set; } = new();
+        private List<Position> _cellules = new();
 
         /// <summary>
         /// Collection de Positions représentant les cellules qui composent une pièce.
-        /// </summary>
+        /// </summary> 
         public ReadOnlyCollection<Position> LesCellules { get; private set; }
 
         /// <summary>
@@ -60,8 +61,8 @@ namespace BlokusLibrary
         {
             Id = id;
             this.Couleur = couleur;
-            _cellules = lesCellules;
-            LesCellules = new ReadOnlyCollection<Position>(_cellules);
+            this._cellules = lesCellules;
+            LesCellules = new ReadOnlyCollection<Position>(lesCellules);
         }
 
         /// <summary>
