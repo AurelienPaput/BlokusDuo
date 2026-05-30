@@ -41,7 +41,6 @@
                     Placeholder="PseudoJ1"
                     Margin="0,15,0,15"
                     BackgroundColor="White"
-                    Opacity="0.9"
                     TextColor="Black"/>
 
                 <Entry
@@ -49,7 +48,6 @@
                     Placeholder="PseudoJ2"
                     Margin="0,15,0,15"
                     BackgroundColor="White"
-                    Opacity="0.9"
                     TextColor="Black"
                     IsVisible="False"/>
 
