@@ -39,7 +39,6 @@ public partial class HistoryPage : ContentPage
             var grid = new Grid
             {
                 Padding = new Thickness(16, 10),
-                BackgroundColor = Colors.LightCyan,
                 ColumnDefinitions =
                 {
                     new ColumnDefinition { Width = new GridLength(140) },
