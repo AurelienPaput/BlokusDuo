@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BlokusDuo.Rules"
-             Title="Rules"
-             BackgroundColor="LightCyan">
+             x:Class="BlokusDuo.Rules">
     <Grid RowDefinitions="*,2*,2*"
           ColumnDefinitions="*,*,*">
+        <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.RowSpan="3"
+            Grid.ColumnSpan="3"
+            Source="fond.png"
+            Aspect="AspectFill"
+            ZIndex="-1"/>
         <Button
             WidthRequest="200" HeightRequest="100"
             BackgroundColor="DarkCyan"
@@ -18,7 +24,7 @@
                Grid.Row="0" Grid.Column="1"/>
         <Image Grid.Row="1" Source="plateau.png"/>
         <ScrollView Grid.Row="2" VerticalOptions="Center" Margin="15">
-            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l’un des points de départ du plateau." 
+            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l'un des points de départ du plateau." 
                    HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
         </ScrollView>
         <Image Grid.Column="1"  Grid.Row="1" Source="plateaupiecesplacees.png"/>
@@ -28,7 +34,7 @@
         </ScrollView>
         <Image Grid.Column="2"  Grid.Row="1" Source="plateauplein.png"/>
         <ScrollView Grid.Row="2" Grid.Column="2" VerticalOptions="Center" Margin="15">
-            <Label Text="Lorsqu’un joueur ne peut plus placer de pièce, il laisse l’autre joueur jouer, jusqu’au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu’il n’a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." 
+            <Label Text="Lorsqu'un joueur ne peut plus placer de pièce, il laisse l'autre joueur jouer, jusqu'au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu'il n'a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." 
                HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
         </ScrollView>
     </Grid>

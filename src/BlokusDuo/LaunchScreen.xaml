@@ -1,43 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BlokusDuo.LaunchScreen"
-             Title="LaunchScreen"
-             BackgroundColor="LightCyan">
+             x:Class="BlokusDuo.LaunchScreen">
 
+    <Grid>
+        <Image
+            Source="fond.png"
+            Aspect="AspectFill"
+            ZIndex="-1"/>
 
-    <ScrollView>
-        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-            <Button
-                Background="White"
-                TextColor="Black"
-                FontSize="50"
-                Text="Play" 
-                Padding="50,15" 
-                FontAutoScalingEnabled="False"
-                Margin="0,0,0,15"
-                Clicked="OnClickedStartGame"/>
-            <Button
-                x:Name="BoutonVS"
-                ImageSource="bot.png"
-                Text="VS. IA"
-                FontSize="30"
-                HeightRequest="100"
-                Background="#e87917"
-                Clicked="OnClickedChoosePlayer"/>
-            <Button
-                x:Name="BoutonCouleur"
-                Background = "#e87917"
-                FontSize="32"
-                Text="Couleur J1"
-                Margin="0,15,0,15"
-                Clicked="OnClickedChangeColor"/>
-            <Button
-                Text="Retour au Menu Principal"
-                FontSize="32"
-                Clicked="OnClickedBack"/>
+        <ScrollView>
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                <Button
+                    Background="White"
+                    TextColor="Black"
+                    FontSize="50"
+                    Text="Play" 
+                    Padding="50,15" 
+                    FontAutoScalingEnabled="False"
+                    Margin="0,0,0,15"
+                    Clicked="OnClickedStartGame"/>
+                <Button
+                    x:Name="BoutonVS"
+                    ImageSource="bot.png"
+                    Text="VS. IA"
+                    FontSize="30"
+                    HeightRequest="100"
+                    Background="#e87917"
+                    Clicked="OnClickedChoosePlayer"/>
+                <Button
+                    x:Name="BoutonCouleur"
+                    Background="#e87917"
+                    FontSize="32"
+                    Text="Couleur J1"
+                    Margin="0,15,0,15"
+                    Clicked="OnClickedChangeColor"/>
+                <Button
+                    Text="Retour au Menu Principal"
+                    FontSize="32"
+                    Clicked="OnClickedBack"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 
-        </VerticalStackLayout>
-
-    </ScrollView>
 </ContentPage>

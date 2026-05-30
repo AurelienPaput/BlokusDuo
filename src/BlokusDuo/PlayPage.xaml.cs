@@ -185,13 +185,13 @@ public partial class PlayPage : ContentPage
 
         ColoreToutInventaire(Colors.DarkSlateGray);
         JoueurManager.ChangerDeJoueur();
-        ColoreToutInventaire(Colors.DarkCyan);
+        ColoreToutInventaire(Colors.Transparent);
         if (JoueurManager.EstBlocke(plateau))
         {
             
             ColoreToutInventaire(Colors.DarkSlateGray);
             JoueurManager.ChangerDeJoueur();
-            ColoreToutInventaire(Colors.DarkCyan);
+            ColoreToutInventaire(Colors.Transparent);
             if (JoueurManager.EstBlocke(plateau))
             {
                 TimeGame = DateTime.Now - startTime;
