@@ -27,6 +27,7 @@
                     FontSize="30"
                     HeightRequest="100"
                     Background="#e87917"
+                    Margin="0,15,0,15"
                     Clicked="OnClickedChoosePlayer"/>
                 <Button
                     x:Name="BoutonCouleur"
@@ -35,10 +36,29 @@
                     Text="Couleur J1"
                     Margin="0,15,0,15"
                     Clicked="OnClickedChangeColor"/>
+                <Entry
+                    x:Name="NomJ1"
+                    Placeholder="PseudoJ1"
+                    Margin="0,15,0,15"
+                    BackgroundColor="White"
+                    Opacity="0.9"
+                    TextColor="Black"/>
+
+                <Entry
+                    x:Name="NomJ2"
+                    Placeholder="PseudoJ2"
+                    Margin="0,15,0,15"
+                    BackgroundColor="White"
+                    Opacity="0.9"
+                    TextColor="Black"
+                    IsVisible="False"/>
+
                 <Button
                     Text="Retour au Menu Principal"
                     FontSize="32"
-                    Clicked="OnClickedBack"/>
+                    Clicked="OnClickedBack"
+                    Margin="0,15,0,0"/>
+                
             </VerticalStackLayout>
         </ScrollView>
     </Grid>
