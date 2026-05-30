@@ -28,6 +28,7 @@ public partial class LaunchScreen : ContentPage
 			BoutonVS.Text = "VS. Joueur";
             BoutonVS.ImageSource = "joueur.png";
             contreBot = false;
+			NomJ2.IsVisible = true;
 		}
 		else
 		{
@@ -35,7 +36,8 @@ public partial class LaunchScreen : ContentPage
             BoutonVS.Text = "VS. IA";
 			BoutonVS.ImageSource = "bot.png";
             contreBot = true;
-		}
+            NomJ2.IsVisible = false;
+        }
 
 	}
 
@@ -55,9 +57,18 @@ public partial class LaunchScreen : ContentPage
 
 	private async void OnClickedStartGame(object sender, EventArgs e)
 	{
-		Humain j1 = new Humain(couleurj1);
-		int couleurj2 = couleurj1 == 1 ? 2 : 1;
-		Joueur j2 = contreBot == true ? new Bot(couleurj2) : new Humain(couleurj2);
+		Humain j1 = !NomJ1.Text.IsWhiteSpace() 
+			? new Humain(NomJ1.Text, couleurj1) 
+			: new Humain(couleurj1);
+
+
+        int couleurj2 = couleurj1 == 1 ? 2 : 1;
+
+		Joueur j2 = contreBot 
+			? new Bot(couleurj2)
+			: !NomJ2.Text.IsWhiteSpace() 
+				? new Humain(NomJ2.Text, couleurj2)
+				: new Humain(couleurj2);
 
         await Navigation.PushAsync(new PlayPage(j1,j2));
         
