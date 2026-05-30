@@ -61,6 +61,7 @@ public partial class Results : ContentPage
     private void BuildAffichage(Grid grid, Humain joueur)
     {
         int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
+        if (joueur.Inventaire.Count % 3 > 0) nbLignes += 1;
         for (int i = 0; i < nbLignes; i++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
 
