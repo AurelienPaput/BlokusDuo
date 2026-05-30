@@ -5,7 +5,7 @@ namespace Persistance
 {
     public class Chargement : IChargement
     {
-        private readonly string xmlFile = Path.Combine("XML", "HistoryPage.xml");
+        private readonly string xmlFile = Path.Combine("XML", "history.xml");
         public List<GameHistory> ChargementGameHistory()
         {
             if (!File.Exists(xmlFile))
