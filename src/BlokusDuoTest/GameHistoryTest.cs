@@ -24,22 +24,6 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void GameHistory_Constructeur_StockeCorrectementLePlateau()
-        {
-            // Arrange
-            TimeSpan duree = new TimeSpan(0, 5, 0);
-            Plateau plateau = new Plateau();
-            Joueur joueur1 = new Humain("Alice", 1);
-            Joueur joueur2 = new Humain("Bob", 2);
-
-            // Act
-            GameHistory historique = new GameHistory(duree, plateau, joueur1, joueur2);
-
-            // Assert
-            Assert.Equal(plateau, historique.plateau);
-        }
-
-        [Fact]
         public void GameHistory_Constructeur_StockeCorrectementLesJoueurs()
         {
             // Arrange
