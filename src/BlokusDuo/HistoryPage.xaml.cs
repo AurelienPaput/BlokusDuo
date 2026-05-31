@@ -27,7 +27,7 @@ public partial class HistoryPage : ContentPage
 
     private async void OnSettingClicked(object sender, EventArgs e)
     {
-        await Navigation.PushModalAsync(new SettingsPage());
+        await Navigation.PushAsync(new SettingsPage());
     }
 
     private void AfficherHistorique()
