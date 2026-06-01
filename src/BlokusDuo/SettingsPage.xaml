@@ -30,7 +30,9 @@
                         <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
                             <Picker x:Name="picker"
                                     Title="Sélectionner un thème"
-                                    SelectedIndexChanged="picker_SelectedIndexChanged">
+                                    SelectedIndexChanged="picker_SelectedIndexChanged"
+                                    BackgroundColor="White"
+                                    TextColor="Black">
                                 <Picker.ItemsSource>
                                     <x:Array Type="{x:Type x:String}">
                                         <x:String>Clair</x:String>
