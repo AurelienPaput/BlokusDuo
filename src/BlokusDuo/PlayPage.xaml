@@ -11,11 +11,11 @@
     </ContentPage.Resources>
     
     <Grid
-        BackgroundColor="LightCyan"
         ColumnDefinitions="*,2*,*">
         <Grid.Resources>
             <Style TargetType="Button">
                 <Setter Property="FontSize" Value="Subtitle"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
             </Style>
         </Grid.Resources>
         <Image
@@ -98,9 +98,9 @@
 
             <Image x:Name="PieceA" Grid.Row="2" Grid.Column="1" HeightRequest="200"/>
             
-            <Button Text="Tourner à Gauche" Grid.Row="3" Grid.Column="1" WidthRequest="200" HorizontalOptions="Start" Clicked="TournerGaucheCliked"/>
-            <Button Text="Retourner"  Grid.Row="3" Grid.Column="1"  WidthRequest="120" HorizontalOptions="Center" Clicked="RetournerCliked"/>
-            <Button Text="Tourner à Droite" Grid.Row="3" Grid.Column="1" WidthRequest="200" HorizontalOptions="End" Clicked="TournerDroiteCliked"/>
+            <Button BackgroundColor="DarkCyan" Text="Tourner à Gauche" Grid.Row="3" Grid.Column="1" WidthRequest="200" HorizontalOptions="Start" Clicked="TournerGaucheCliked"/>
+            <Button BackgroundColor="DarkCyan" Text="Retourner"  Grid.Row="3" Grid.Column="1"  WidthRequest="120" HorizontalOptions="Center" Clicked="RetournerCliked"/>
+            <Button BackgroundColor="DarkCyan" Text="Tourner à Droite" Grid.Row="3" Grid.Column="1" WidthRequest="200" HorizontalOptions="End" Clicked="TournerDroiteCliked"/>
         </Grid>
         <Grid 
             ColumnDefinitions="*,*,*"

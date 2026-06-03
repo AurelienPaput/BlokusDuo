@@ -4,6 +4,11 @@
              x:Class="BlokusDuo.CreditPage">
     
     <Grid>
+        <Grid.Resources>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource TextColor}"/>
+            </Style>
+        </Grid.Resources>
         <Image
             Source="{DynamicResource BackgroundImage}"
             Aspect="AspectFill"

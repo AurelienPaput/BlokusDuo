@@ -4,6 +4,11 @@
              x:Class="BlokusDuo.Rules">
     <Grid RowDefinitions="*,2*,2*"
           ColumnDefinitions="*,*,*">
+        <Grid.Resources>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource TextColor}"/>
+            </Style>
+        </Grid.Resources>
         <Image
             Grid.Row="0"
             Grid.Column="0"

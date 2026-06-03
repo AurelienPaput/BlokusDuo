@@ -4,5 +4,6 @@
                     x:Class="BlokusDuo.DarkTheme">
 
     <ImageSource x:Key="BackgroundImage">fond_dark.png</ImageSource>
+    <Color x:Key="TextColor">white</Color>
 
 </ResourceDictionary>
