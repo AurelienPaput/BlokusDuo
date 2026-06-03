@@ -7,7 +7,7 @@ namespace BlokusDuo;
 
 public partial class PlayPage : ContentPage
 {
-    public Plateau plateau { get; } = new Plateau();
+    public Plateau plateau { get; }
     public JoueurManager JoueurManager { get; private set; }
     public Joueur J1 { get; private set; }
     public Joueur J2 { get; private set; }
@@ -25,11 +25,12 @@ public partial class PlayPage : ContentPage
     private readonly DateTime startTime;
     private TimeSpan TimeGame;
 
-    public PlayPage(Joueur j1, Joueur j2)
+    public PlayPage(Joueur j1, Joueur j2, Plateau platjeu)
     {
         InitializeComponent();
         J1 = j1;
         J2 = j2;
+        plateau = platjeu;
         JoueurManager = new JoueurManager(J1, J2);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
