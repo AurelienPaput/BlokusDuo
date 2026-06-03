@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BlokusDuo.Results"
-             Title="Results">
+             x:Class="BlokusDuo.Results">
 
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
 
         <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.RowSpan="3"
+            Grid.ColumnSpan="3"
             Source="{DynamicResource BackgroundImage}"
             Aspect="AspectFill"
             ZIndex="-1"/>
 
-        <BoxView Grid.RowSpan="3" Color="#ff8346" Opacity="0.5"/>
+        <BoxView Grid.RowSpan="3" Color="#e87917" Opacity="0.5"/>
         <VerticalStackLayout BindingContext="{Binding J1}" Spacing="10">
             <Label Text="{Binding}"
                TextColor="Black"
@@ -81,13 +84,12 @@
             </Border>
             <Button
                 WidthRequest="260" HeightRequest="100"
-                BackgroundColor="DarkCyan"
                 Text="Retour à l'Accueil"
                 FontSize="25" TextColor="White"
                 Clicked="OnAccueilClicked"/>
         </VerticalStackLayout>
 
-        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#cc4ef7" Opacity="0.5"/>
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346cf" Opacity="0.5"/>
         <VerticalStackLayout Grid.Column="2" BindingContext="{Binding J2}" Spacing="10">
             <Label Text="{Binding}"
                 TextColor="Black"
