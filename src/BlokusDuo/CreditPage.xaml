@@ -20,9 +20,9 @@
                 <Label HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Start"
                        Text="Aurélien"
+                       FontSize="Large"
                        Padding="100"
-                       FontAttributes="Bold"
-                       TextColor="Black"/>
+                       FontAttributes="Bold"/>
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
@@ -44,9 +44,9 @@
                 <Label HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Start"
                        Text="Elouan"
+                       FontSize="Large"
                        Padding="100"
-                       FontAttributes="Bold"
-                       TextColor="Black"/>
+                       FontAttributes="Bold"/>
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
@@ -94,9 +94,9 @@
                 <Label HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Start"
                        Text="Mathis"
+                       FontSize="Large"
                        Padding="100"
-                       FontAttributes="Bold"
-                       TextColor="Black"/>
+                       FontAttributes="Bold"/>
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
@@ -116,11 +116,11 @@
             <Grid Grid.Column="2"
                     Grid.Row="1">
                 <Label HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Start"
-                        Text="Alexis"
-                        Padding="100"
-                        FontAttributes="Bold"
-                        TextColor="Black"/>
+                       VerticalTextAlignment="Start"
+                       Text="Alexis"
+                       FontSize="Large"
+                       Padding="100"
+                       FontAttributes="Bold"/>
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">

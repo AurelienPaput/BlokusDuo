@@ -201,6 +201,7 @@ public partial class PlayPage : ContentPage
                 gameHistory =new GameHistory(TimeGame,plateau,JoueurManager.Joueur1,JoueurManager.Joueur2);
                 _save.SaveHistory(gameHistory);
                 FinDePartie();
+                return;
             }
         }
         if(JoueurManager.JoueurCourant is Bot bot)
