@@ -69,8 +69,8 @@ public partial class LaunchScreen : ContentPage
 			: !NomJ2.Text.IsWhiteSpace() 
 				? new Humain(NomJ2.Text, couleurj2)
 				: new Humain(couleurj2);
-
-        await Navigation.PushAsync(new PlayPage(j1,j2));
+		Plateau plateau = new Plateau();
+        await Navigation.PushAsync(new PlayPage(j1,j2,plateau));
         
     }
 
