@@ -28,26 +28,33 @@ namespace BlokusLibrary
         {
             bool res = false;
             Position pos = new Position(0, 0);
-            foreach (Piece piece in Inventaire)
+            foreach (Piece piece in Inventaire.Reverse())
             {
-                for (int x = 0; x < plat.plateau.GetLength(0); x++)
+                for (int i = 0; i <= 1; i++)
                 {
-                    for (int y = 0; y < plat.plateau.GetLength(1); y++)
+                    for (int j = 0; j <= 3; j++)
                     {
-                        pos.SetNewPosition(x, y);
-                        res = plat.RecevoirPiece(piece, pos);
-                        if (res)
+                        for (int x = 0; x < plat.plateau.GetLength(0); x++)
                         {
-                            plat.PlacementPiece(piece, pos);
-                            RetirerPiece(piece);
-                            return res;
+                            for (int y = 0; y < plat.plateau.GetLength(1); y++)
+                            {
+                                pos.SetNewPosition(x, y);
+                                res = plat.RecevoirPiece(piece, pos);
+                                if (res)
+                                {
+                                    plat.PlacementPiece(piece, pos);
+                                    RetirerPiece(piece);
+                                    return res;
+                                }
+                            }
                         }
+                        piece.SeFaireTourner();
                     }
+                    piece.RetournerPiece();
                 }
             }
             return res;
         }
-
         public override string ToString() => "Bot";
     }
 }

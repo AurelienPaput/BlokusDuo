@@ -33,9 +33,11 @@ namespace BlokusDuoTest
             Position po3 = new Position(0, 2);
             Position po4 = new Position(0, 3);
             Position po8 = new Position(1, 3);
+
+            //Act
             Action act = () => new Piece([po1, po2, po3, po4, po8], 1, 546541);
 
-            //Act && Assert
+            // Assert
             Assert.Throws<ArgumentException>(act);
         }
 
