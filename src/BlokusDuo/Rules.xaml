@@ -7,6 +7,8 @@
         <Grid.Resources>
             <Style TargetType="Label">
                 <Setter Property="TextColor" Value="{DynamicResource TextColor}"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+                <Setter Property="FontSize" Value="30"/>
             </Style>
         </Grid.Resources>
         <Image
@@ -22,24 +24,21 @@
             Text="Retour"
             FontSize="25" TextColor="White"
             Clicked="OnRetourClicked"/>
-        <Label Text="Règles :" TextColor="Black" FontAttributes="Bold"
+        <Label Text="Règles :" FontAttributes="Bold"
                FontSize="80"
                VerticalTextAlignment="Center" HorizontalTextAlignment="Center"
                Grid.Row="0" Grid.Column="1"/>
         <Image Grid.Row="1" Source="plateau.png"/>
         <ScrollView Grid.Row="2" VerticalOptions="Center" Margin="15">
-            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l'un des points de départ du plateau." 
-                   HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
+            <Label Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l'un des points de départ du plateau." />
         </ScrollView>
         <Image Grid.Column="1"  Grid.Row="1" Source="plateaupiecesplacees.png"/>
         <ScrollView Grid.Row="2" Grid.Column="1" VerticalOptions="Center" Margin="15">
-            <Label Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." 
-               HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
+            <Label Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." />
         </ScrollView>
         <Image Grid.Column="2"  Grid.Row="1" Source="plateauplein.png"/>
         <ScrollView Grid.Row="2" Grid.Column="2" VerticalOptions="Center" Margin="15">
-            <Label Text="Lorsqu'un joueur ne peut plus placer de pièce, il laisse l'autre joueur jouer, jusqu'au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu'il n'a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." 
-               HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
+            <Label Text="Lorsqu'un joueur ne peut plus placer de pièce, il laisse l'autre joueur jouer, jusqu'au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu'il n'a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." />
         </ScrollView>
     </Grid>
 </ContentPage>

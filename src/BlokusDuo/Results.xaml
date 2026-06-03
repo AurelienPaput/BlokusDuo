@@ -6,6 +6,11 @@
     <Grid
         ColumnDefinitions="*,1.5*,*"
         RowDefinitions="*,*,*">
+        <Grid.Resources>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource TextColor}"/>
+            </Style>
+        </Grid.Resources>
 
         <Image
             Grid.Row="0"
@@ -18,17 +23,14 @@
 
         <BoxView Grid.RowSpan="3" Color="#e87917" Opacity="0.5"/>
         <VerticalStackLayout BindingContext="{Binding J1}" Spacing="10">
-            <Label Text="{Binding}"
-               TextColor="Black"
+            <Label Text="{Binding .}"
                FontSize="50"
                HorizontalOptions="Center"
                Margin="0,50,0,0"/>
             <Label Text="{Binding Score, StringFormat='Score: \{0\}'}"
-               TextColor="Black"
                FontSize="40"
                Margin="75,0,0,0"/>
             <Label Text="Pièces restantes:"
-                TextColor="Black"
                 FontSize="40"
                 Margin="75,0,0,0"/>
             <Grid 
@@ -91,17 +93,14 @@
 
         <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346cf" Opacity="0.5"/>
         <VerticalStackLayout Grid.Column="2" BindingContext="{Binding J2}" Spacing="10">
-            <Label Text="{Binding}"
-                TextColor="Black"
+            <Label Text="{Binding .}"
                 FontSize="50"
                 HorizontalOptions="Center"
                 Margin="0,50,0,0"/>
             <Label Text="{Binding Score, StringFormat='Score: \{0\}'}"
-                TextColor="Black"
                 FontSize="40"
                 Margin="75,0,0,0"/>
             <Label Text="Pièces restantes:"
-                TextColor="Black"
                 FontSize="40"
                 Margin="75,0,0,0"/>
             <Grid 
