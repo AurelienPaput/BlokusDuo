@@ -8,7 +8,7 @@ public partial class HistoryPage : ContentPage
     private readonly Chargement _chargement = new Chargement();
     private readonly ChargementStub _stub = new ChargementStub();
     private List<GameHistory> _historique;
-
+    private Plateau plateau;
     public HistoryPage()
     {
         InitializeComponent();
@@ -99,5 +99,25 @@ public partial class HistoryPage : ContentPage
         labelPiecesRestantes.Text =
             $"Pièces restantes : {selected.Joueur1} {selected.Joueur1.Inventaire.Count} / " +
             $"{selected.Joueur2} {selected.Joueur2.Inventaire.Count}";
+        plateau = selected.plateau;
+        PlateauGrid.Children.Clear();
+        BuildPlateau(); 
+    }
+
+    private void BuildPlateau()
+    {
+        for (int row = 0; row < 14; row++)
+            for (int col = 0; col < 14; col++)
+            {
+                var cell = plateau.Cells.First(c => c.Row == row && c.Column == col);
+
+                var box = new BoxView();
+                box.SetBinding(BoxView.ColorProperty, new Binding("Value", converter: new CelluleColorConverter()));
+                box.BindingContext = cell;
+
+                Grid.SetRow(box, col);
+                Grid.SetColumn(box, row);
+                PlateauGrid.Children.Add(box);
+            }
     }
 }

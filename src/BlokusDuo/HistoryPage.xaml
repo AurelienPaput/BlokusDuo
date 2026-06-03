@@ -64,6 +64,23 @@
                 <BoxView HeightRequest="1" Color="Black" Margin="0,8"/>
                 <Label Text="Statistiques" FontAttributes="Bold" TextColor="Black"/>
                 <Label x:Name="labelPiecesRestantes" TextColor="Black"/>
+                <Border
+                    Margin="150"
+                    WidthRequest="340"
+                    HeightRequest="340"
+                    StrokeThickness="5"
+                    BackgroundColor="Grey">
+                        <Grid
+                            x:Name="PlateauGrid"
+                            WidthRequest="325"
+                            HeightRequest="325"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                            RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                            ColumnSpacing="2.5"
+                            RowSpacing="2.5"/>
+                </Border>
             </VerticalStackLayout>
         </Border>
 
