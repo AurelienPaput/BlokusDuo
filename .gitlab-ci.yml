@@ -71,7 +71,7 @@ deploy-my-pod:
   variables:
       CONTAINER_NAME: blokusduo-doc
       CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/depotsetudiantsr2.02-03_2025-26/equipe_leclerc_paput_morel_forestier:main
-      NAMESPACE_NAME: votre-namespace-ici
+      NAMESPACE_NAME: aupaput
       NAMESPACE_TOKEN: $NAMESPACE_TOKEN
   needs:
     - push-doxygen-documentation
