@@ -26,34 +26,41 @@ namespace BlokusLibrary
         /// </summary>
         public bool JouerUnTour(Plateau plat)
         {
-            bool res = false;
-            Position pos = new Position(0, 0);
             foreach (Piece piece in Inventaire.Reverse())
             {
                 for (int i = 0; i <= 1; i++)
                 {
                     for (int j = 0; j <= 3; j++)
                     {
-                        for (int x = 0; x < plat.plateau.GetLength(0); x++)
-                        {
-                            for (int y = 0; y < plat.plateau.GetLength(1); y++)
-                            {
-                                pos.SetNewPosition(x, y);
-                                res = plat.RecevoirPiece(piece, pos);
-                                if (res)
-                                {
-                                    plat.PlacementPiece(piece, pos);
-                                    RetirerPiece(piece);
-                                    return res;
-                                }
-                            }
-                        }
+                        if (TesterEtPlacerPiece(plat, piece))
+                            return true;
+
                         piece.SeFaireTourner();
                     }
                     piece.RetournerPiece();
                 }
             }
-            return res;
+            return false;
+        }
+
+        private bool TesterEtPlacerPiece(Plateau plat, Piece piece)
+        {
+            Position pos = new Position(0, 0);
+
+            for (int x = 0; x < plat.plateau.GetLength(0); x++)
+            {
+                for (int y = 0; y < plat.plateau.GetLength(1); y++)
+                {
+                    pos.SetNewPosition(x, y);
+                    if (plat.RecevoirPiece(piece, pos))
+                    {
+                        plat.PlacementPiece(piece, pos);
+                        RetirerPiece(piece);
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
         public override string ToString() => "Bot";
     }
