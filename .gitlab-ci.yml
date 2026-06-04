@@ -65,13 +65,13 @@ push-doxygen-documentation:
   needs:
     - build-doxygen-documentation
 
-# deploy-my-pod:
-#   extends: .deploy-image
-#   stage: 🚀deploy
-#   variables:
-#       CONTAINER_NAME: shoppingdoc
-#       CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/mchsamples/preparationamphis/doxygen:main
-#       NAMESPACE_NAME: iut-inf63-mchsamples
-#       NAMESPACE_TOKEN: $NAMESPACE_TOKEN
-#   needs:
-#     - push-doxygen-documentation
+deploy-my-pod:
+  extends: .deploy-image
+  stage: 🚀deploy
+  variables:
+      CONTAINER_NAME: blokusduo-doc
+      CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/depotsetudiantsr2.02-03_2025-26/equipe_leclerc_paput_morel_forestier:main
+      NAMESPACE_NAME: votre-namespace-ici
+      NAMESPACE_TOKEN: $NAMESPACE_TOKEN
+  needs:
+    - push-doxygen-documentation
