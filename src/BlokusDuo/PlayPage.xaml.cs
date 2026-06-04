@@ -172,46 +172,79 @@ public partial class PlayPage : ContentPage
 
     private void CelluleCliquee(int row, int col)
     {
-        if (PieceSelectionnee == null) return;
-
-        if (PieceSelectionnee.Couleur != JoueurManager.JoueurCourant.Couleur) return;
+        if (!PeutJouer()) return;
 
         var position = new Position(row, col);
+        if (!PlacerPiece(position)) return;
 
-        if (!plateau.RecevoirPiece(PieceSelectionnee, position)) return;
+        PasserAuJoueurSuivant();
+    }
+
+    private bool PeutJouer()
+    {
+        return PieceSelectionnee != null &&
+               PieceSelectionnee.Couleur == JoueurManager.JoueurCourant.Couleur;
+    }
+
+    private bool PlacerPiece(Position position)
+    {
+        if (!plateau.RecevoirPiece(PieceSelectionnee, position)) return false;
 
         plateau.PlacementPiece(PieceSelectionnee, position);
         JoueurManager.JoueurCourant.RetirerPiece(PieceSelectionnee);
-        ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray,true);
+        ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray, true);
         PieceSelectionnee = null;
         PieceA.Source = null;
+        return true;
+    }
 
-        ColoreToutInventaire(Colors.DarkSlateGray);
-        JoueurManager.ChangerDeJoueur();
-        ColoreToutInventaire(Colors.Transparent);
+    private void PasserAuJoueurSuivant()
+    {
+        ChangerJoueur();
+
         if (JoueurManager.EstBlocke(plateau))
         {
-            
-            ColoreToutInventaire(Colors.DarkSlateGray);
-            JoueurManager.ChangerDeJoueur();
-            ColoreToutInventaire(Colors.Transparent);
+            ChangerJoueur();
             if (JoueurManager.EstBlocke(plateau))
             {
-                TimeGame = DateTime.Now - startTime;
-                gameHistory =new GameHistory(TimeGame,plateau,JoueurManager.Joueur1,JoueurManager.Joueur2);
-                _save.SaveHistory(gameHistory);
-                FinDePartie();
+                TerminerPartie();
                 return;
             }
         }
-        if(JoueurManager.JoueurCourant is Bot bot)
+
+        if (JoueurManager.JoueurCourant is Bot bot)
+            GererTourBot(bot);
+    }
+
+    private void ChangerJoueur()
+    {
+        ColoreToutInventaire(Colors.DarkSlateGray);
+        JoueurManager.ChangerDeJoueur();
+        ColoreToutInventaire(Colors.Transparent);
+    }
+
+    private void GererTourBot(Bot bot)
+    {
+        bot.JouerUnTour(plateau);
+        ChangerJoueur();
+
+        if (!JoueurManager.EstBlocke(plateau)) return;
+
+        ChangerJoueur();
+        while (!JoueurManager.EstBlocke(plateau))
         {
             bot.JouerUnTour(plateau);
-            ColoreToutInventaire(Colors.DarkSlateGray);
-            JoueurManager.ChangerDeJoueur();
-            ColoreToutInventaire(Colors.Transparent);
         }
 
+        TerminerPartie();
+    }
+
+    private void TerminerPartie()
+    {
+        TimeGame = DateTime.Now - startTime;
+        gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2);
+        _save.SaveHistory(gameHistory);
+        FinDePartie();
     }
 
 

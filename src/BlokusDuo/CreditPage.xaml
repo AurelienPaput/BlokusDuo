@@ -26,8 +26,7 @@
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
-                    <Image Source="aurelien.png"
-                                Aspect="AspectFill"/>
+                    <ImageButton Source="aurelien.png" Aspect="AspectFill" Clicked="OnClickedAurelien"/>
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="100"/>
                     </Border.StrokeShape>
@@ -50,8 +49,7 @@
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
-                    <Image Source="elouan.png"
-                           Aspect="AspectFill"/>
+                    <ImageButton Source="elouan.png" Aspect="AspectFill" Clicked="OnClickedElouan"/>
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="100"/>
                     </Border.StrokeShape>
@@ -60,31 +58,36 @@
                        VerticalTextAlignment="End"
                        Text="Les gars un peu de diplomatie..."
                        Padding="20"
-                   FontAttributes="Bold"/>
+                       FontAttributes="Bold"/>
                 <Border/>
             </Grid>
 
-            <Grid Grid.Column="1"
-      Grid.Row="0"
-      Grid.RowSpan="2">
+            <Grid   Grid.Column="1"
+                    Grid.Row="0"
+                    Grid.RowSpan="2">
 
                 <Border Padding="20">
-                    <VerticalStackLayout Spacing="50">
+                    <VerticalStackLayout>
+                        <Image Source="alexisbonprofil.png" IsVisible="False" x:Name="easterEgg"/>
+                        <Grid RowDefinitions="*,*,*,*,*">
+                            <VerticalStackLayout Spacing="50" Grid.Row="1">
 
-                        <Label
-                              HorizontalTextAlignment="Center"
-                              Text="Crédits :"
-                              FontAttributes="Bold"
-                              FontSize="30"
-                              Padding="30"/>
-                        <Label
-                              Text="Armés de café, de motivation… et parfois de panique à l’approche des deadlines. Entre bugs mystérieux, idées de génie à 2h du matin et débats existentiels sur la couleur d’un bouton, nous avons tout donné pour créer cette expérience. Nous remercions nos encadrants pour leur patience (surtout) et leur aide précieuse. Et surtout, merci à vous de jouer à notre jeu — promis, les bugs restants font partie du gameplay !"
-                              FontSize="20"/>
-                        <Button
-                            Text="Retour au Menu Principal"
-                            WidthRequest="250"
-                            Clicked="OnClickedBack"/>
-                    </VerticalStackLayout>
+                                <Label
+                                      HorizontalTextAlignment="Center"
+                                      Text="Crédits :"
+                                      FontAttributes="Bold"
+                                      FontSize="30"
+                                      Padding="30"/>
+                                <Label
+                                      Text="Armés de café, de motivation… et parfois de panique à l’approche des deadlines. Entre bugs mystérieux, idées de génie à 2h du matin et débats existentiels sur la couleur d’un bouton, nous avons tout donné pour créer cette expérience. Nous remercions nos encadrants pour leur patience (surtout) et leur aide précieuse. Et surtout, merci à vous de jouer à notre jeu — promis, les bugs restants font partie du gameplay !"
+                                      FontSize="20"/>
+                                <Button
+                                    Text="Retour au Menu Principal"
+                                    WidthRequest="250"
+                                    Clicked="OnClickedBack"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>    
                 </Border>
 
             </Grid>
@@ -100,8 +103,7 @@
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
-                    <Image Source="mathis.png"
-                            Aspect="AspectFill"/>
+                    <ImageButton Source="mathis.png" Aspect="AspectFill" Clicked="OnClickedMathis"/>
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="100"/>
                     </Border.StrokeShape>
@@ -124,8 +126,7 @@
                 <Border 
                         WidthRequest="200"
                         HeightRequest="200">
-                    <Image Source="alexis.png"
-                            Aspect="AspectFill"/>
+                    <ImageButton Source="alexis.png" Aspect="AspectFill" Clicked="OnClickedAlexis"/>
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="100"/>
                     </Border.StrokeShape>
