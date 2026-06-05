@@ -46,8 +46,15 @@ public partial class CreditPage : ContentPage
 
     private void EasterEgg1()
     {
-        if (Au == 1  && El == 1 && Ma == 1 && Al == 1   ) easterEgg.IsVisible = true;
+        if (Au == 1 && El == 1 && Ma == 1 && Al == 1)
+        {
+            easterEgg.IsVisible = true;
+            ContreEasterEgg.IsVisible = false;
+        }
         else
+        {
             easterEgg.IsVisible = false;
+            ContreEasterEgg.IsVisible = true;
+        }
     }
 }
