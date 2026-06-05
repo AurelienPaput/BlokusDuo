@@ -5,12 +5,12 @@
 
     <Grid 
         ColumnDefinitions="*,3*,*"
-        RowDefinitions="*,*,*,*,*,*">
+        RowDefinitions="*,*,*,*,*,*,*">
 
         <Image
             Grid.Row="0"
             Grid.Column="0"
-            Grid.RowSpan="6"
+            Grid.RowSpan="7"
             Grid.ColumnSpan="3"
             Source="{DynamicResource BackgroundImage}"
             Aspect="AspectFill"
@@ -30,8 +30,20 @@
             Source="blokusduo.png"
             HeightRequest="185"
             Aspect="AspectFit"/>
+
         <Button
+            x:Name="BoutonContinuer"
             Grid.Row="2"
+            Grid.Column="1"
+            Margin="70,0"
+            Text="Continuer"
+            FontSize="32"
+            HeightRequest="80"
+            WidthRequest="200"
+            Clicked="OnClickedContinue"/>
+
+        <Button
+            Grid.Row="3"
             Grid.Column="1"
             Margin="70,0"
             Text="Jouer"
@@ -39,8 +51,9 @@
             HeightRequest="80"
             WidthRequest="150"
             Clicked="OnClickedLaunch"/>
+        
         <Button
-            Grid.Row="3"
+            Grid.Row="4"
             Grid.Column="1"
             Margin="70,0"
             Text="Règles"
@@ -49,7 +62,7 @@
             WidthRequest="150"
             Clicked="OnClickedRules"/>
         <Button
-            Grid.Row="4"
+            Grid.Row="5"
             Grid.Column="1"
             Margin="70,0"
             Text="Historique"
@@ -58,7 +71,7 @@
             WidthRequest="190"
             Clicked="OnClickedHistory"/>
         <Button
-            Grid.Row="5"
+            Grid.Row="6"
             Grid.Column="2"
             Margin="70,0"
             Text="Crédits"
