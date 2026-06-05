@@ -5,6 +5,9 @@ namespace BlokusDuoTest
 {
     public class JoueurTest
     {
+        /// <summary>
+        /// Teste la création d'un <see cref="Humain"> Valide.
+        /// </summary>
         [Fact]
         public void Creation_Humain_Valide()
         {
@@ -15,6 +18,9 @@ namespace BlokusDuoTest
             Assert.Equal(1, j1.Couleur);
         }
 
+        /// <summary>
+        /// Teste la création d'un <see cref="Humain"> Invalide.
+        /// </summary>
         [Fact]
         public void Creation_Humain_CouleurInvalide()
         {
@@ -26,6 +32,9 @@ namespace BlokusDuoTest
 
         }
 
+        /// <summary>
+        /// Teste la création d'un <see cref="Bot"> Valide.
+        /// </summary>
         [Fact]
         public void Creation_Bot_Valide()
         {
@@ -36,6 +45,9 @@ namespace BlokusDuoTest
             Assert.Equal(1, j1.Couleur);
         }
 
+        /// <summary>
+        /// Teste la création d'un <see cref="Bot"> Invalide.
+        /// </summary>
         [Fact]
         public void Creation_Bot_CouleurInvalide()
         {
@@ -47,6 +59,9 @@ namespace BlokusDuoTest
 
         }
 
+        /// <summary>
+        /// Teste si l'Inventaire d'un <see cref="Joueur"/> n'est pas vide.
+        /// </summary>
         [Fact]
         public void Inventaire_NonVide()
         {
@@ -57,6 +72,9 @@ namespace BlokusDuoTest
             Assert.False(j1.InventaireVide());
         }
 
+        /// <summary>
+        /// Teste si l'Inventaire d'un <see cref="Joueur"/> est vide.
+        /// </summary>
         [Fact]
         public void Inventaire_Vide()
         {
@@ -79,6 +97,9 @@ namespace BlokusDuoTest
             Assert.True(j1.InventaireVide());
         }
 
+        /// <summary>
+        /// Teste si le score du <see cref="Joueur"/> est bien modifié.
+        /// </summary>
         [Fact]
         public void ModificationScore()
         {
@@ -92,6 +113,9 @@ namespace BlokusDuoTest
             Assert.Equal(-88, j1.Score);
         }
 
+        /// <summary>
+        /// Vérifie si la dernière pièce du <see cref="Joueur"/> change bien.
+        /// </summary>
         [Fact]
         public void DernierePieceChangee()
         {
@@ -107,6 +131,9 @@ namespace BlokusDuoTest
             Assert.Equal(p, j1.DernierePiecePosee);
         }
 
+        /// <summary>
+        /// Teste la recherche d'une pièce qui est présente dans l'Inventaire.
+        /// </summary>
         [Fact]
         public void RecherchePieceReussie()
         {
@@ -123,6 +150,9 @@ namespace BlokusDuoTest
             Assert.Equal(0, pos);
         }
 
+        /// <summary>
+        /// Teste la recherche d'une pièce qui n'est pas présente dans l'Inventaire.
+        /// </summary>
         [Fact]
         public void RecherchePieceRatee()
         {
@@ -140,6 +170,9 @@ namespace BlokusDuoTest
             Assert.Equal(-1, pos);
         }
 
+        /// <summary>
+        /// Teste si une pièce est bien retirée.
+        /// </summary>
         [Fact]
         public void RetirerPieceReussi()
         {
@@ -156,6 +189,9 @@ namespace BlokusDuoTest
             Assert.True(res);
         }
 
+        /// <summary>
+        /// Test si la pièce n'a pas réussie à être retirée.
+        /// </summary>
         [Fact]
         public void RetirerPieceEchec()
         {
@@ -173,6 +209,9 @@ namespace BlokusDuoTest
             Assert.False(res);
         }
 
+        /// <summary>
+        /// Teste si le bonus de point n'est pas donné car le joueur n'a pas joué de pièces.
+        /// </summary>
         [Fact]
         public void AjoutBonusIdNegatif()
         {
@@ -185,7 +224,9 @@ namespace BlokusDuoTest
             //Assert
             Assert.Equal(-89, j1.Score);
         }
-
+        /// <summary>
+        /// Teste si le bonus de point n'est pas donné car le joueur n'a pas joué assez de pièces.
+        /// </summary>
         [Fact]
         public void AjoutBonusInventaireNonVide()
         {
@@ -200,6 +241,9 @@ namespace BlokusDuoTest
             Assert.Equal(-88, j1.Score);
         }
 
+        /// <summary>
+        /// Teste si le bonus de point (+15) est donné car le joueur à joué toutes ses pièces.
+        /// </summary>
         [Fact]
         public void AjoutBonusIdDiff1()
         {
@@ -223,6 +267,9 @@ namespace BlokusDuoTest
             Assert.Equal(15, j1.Score);
         }
 
+        /// <summary>
+        /// Teste si le bonus de point (+20) est donné car le joueur à joué toutes ses pièces et fini par la pièce seule.
+        /// </summary>
         [Fact]
         public void AjoutBonusIdEgal1()
         {
@@ -249,6 +296,9 @@ namespace BlokusDuoTest
             Assert.Equal(20, j1.Score);
         }
 
+        /// <summary>
+        /// Vérifie si le <see cref="Bot"/> arrive à jouer un tour.
+        /// </summary>
         [Fact]
         public void JouerUnTourReussite()
         {
@@ -263,6 +313,9 @@ namespace BlokusDuoTest
             Assert.True(res);
         }
 
+        /// <summary>
+        /// Vérifie si le <see cref="Bot"> n'a pas réussi à jouer un tour.
+        /// </summary>
         [Fact]
         public void JouerUnTourEchec()
         {
@@ -281,6 +334,9 @@ namespace BlokusDuoTest
             Assert.False(res);
         }
 
+        /// <summary>
+        /// Vérifie la surcharge du ToString d'un <see cref="Joueur"/>.
+        /// </summary>
         [Fact]
         public void ToStringFonctionnelJoueur()
         {
@@ -291,6 +347,9 @@ namespace BlokusDuoTest
             Assert.Equal("Joueur", j1.ToString());
         }
 
+        /// <summary>
+        /// Vérifie la surcharge du ToString d'un <see cref="Humain"/>.
+        /// </summary>
         [Fact]
         public void ToStringFonctionnelHumain()
         {
@@ -301,6 +360,9 @@ namespace BlokusDuoTest
             Assert.Equal(j1.Pseudonyme, j1.ToString());
         }
 
+        /// <summary>
+        /// Vérifie la surcharge du ToString d'un <see cref="Bot"/>.
+        /// </summary>
         [Fact]
         public void ToStringFonctionnelBot()
         {

@@ -5,6 +5,9 @@ namespace BlokusDuoTest
 {
     public class PieceTest
     {
+        /// <summary>
+        /// Vérifie la réussite de la création d'une <see cref="Piece">.
+        /// </summary>
         [Fact]
         public void CreePiece_Succes()
         {
@@ -24,6 +27,9 @@ namespace BlokusDuoTest
             Assert.Equal(5, piece.LesCellules.Count);
         }
 
+        /// <summary>
+        /// Vérifie si l'exeption de mauvaise couleur est bien renvoyée.
+        /// </summary>
         [Fact]
         public void CreePiece_CouleurInvalide_ThrowException()
         {
@@ -41,6 +47,9 @@ namespace BlokusDuoTest
             Assert.Throws<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Vérifie si le fait de tourner une <see cref="Piece"> marche.
+        /// </summary>
         [Fact]
         public void TournezPieceSucces()
         {
@@ -67,6 +76,9 @@ namespace BlokusDuoTest
             Assert.Equal(p1.LesCellules[4], po9);
         }
 
+        /// <summary>
+        /// Vérifie si le fait de pivoter une <see cref="Piece"/> fonctionne.
+        /// </summary>
         [Fact]
         public void RetournerPieceSucces()
         {
@@ -93,6 +105,9 @@ namespace BlokusDuoTest
             Assert.Equal(p1.LesCellules[4], poMiroir8);
         }
 
+        /// <summary>
+        /// Vérifie si le set d'une couleur valide marche.
+        /// </summary>
         [Fact]
         public void SetCouleur_Valide_Succes()
         {
@@ -107,6 +122,9 @@ namespace BlokusDuoTest
             Assert.Equal(2, p1.Couleur);
         }
 
+        /// <summary>
+        /// Verifie si le set d'une couleur invalide renvoie une exception.
+        /// </summary>
         [Fact]
         public void SetCouleur_Invalide_ThrowException()
         {

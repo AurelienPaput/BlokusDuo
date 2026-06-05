@@ -7,6 +7,9 @@ namespace BlokusDuoTest
 {
     public class PlateauTest
     {
+        /// <summary>
+        /// Vérifie si la <see cref="Piece"/> ne peut pas être posée sur une <see cref="Position"/> X négative.
+        /// </summary>
         [Fact]
         public void PiecePosee_SurPositionNegative_RetournFalse()
         {
@@ -23,6 +26,9 @@ namespace BlokusDuoTest
  
         }
 
+        /// <summary>
+        /// Vérifie si la <see cref="Piece"/> ne peut pas être posée sur une <see cref="Position"/> Y négative.
+        /// </summary>
         [Fact]
         public void PiecePosee_SurPositionY_RetourneFalse()
         {
@@ -38,6 +44,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la <see cref="Piece"/> ne peut pas être posée sur une <see cref="Position"/> X supérieur à 13.
+        /// </summary>
         [Fact]
         public void PoseePiece_SurPositionXPlusDe13_RetourneFalse()
         {
@@ -54,6 +63,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la <see cref="Piece"/> ne peut pas être posée sur une <see cref="Position"/> Y supérieur à 13.
+        /// </summary>
         [Fact]
         public void PoseePiece_SurPositionYPlusDe13_RetourneFalse()
         {
@@ -70,6 +82,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas placer deux <see cref="Piece"/>s sur une case de départ.
+        /// </summary>
         [Fact]
         public void PoseePiece_centreOccupe_RetourneFalse()
         {
@@ -88,6 +103,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas poser une <see cref="Piece"/> sur la position de départ (4,4) qui dépasse du plateau en <see cref="Position"/> X.
+        /// </summary>
         [Fact]
         public void PoseePiece_pieceDepasseXn1_RetourneFalse()
         {
@@ -108,6 +126,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas poser une <see cref="Piece"/> sur la position de départ (9,9) qui dépasse du plateau en <see cref="Position"/> X.
+        /// </summary>
         [Fact]
         public void PoseePiece_pieceDepasseX14_RetourneFalse()
         {
@@ -128,6 +149,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas poser une <see cref="Piece"/> sur la position de départ (4,4) qui dépasse du plateau en <see cref="Position"/> Y.
+        /// </summary>
         [Fact]
         public void PoseePiece_pieceDepasseYn1_RetourneFalse()
         {
@@ -148,6 +172,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas poser une <see cref="Piece"/> sur la position de départ (9,9) qui dépasse du plateau en <see cref="Position"/> Y.
+        /// </summary>
         [Fact]
         public void PoseePiece_pieceDepasseY14_RetourneFalse()
         {
@@ -168,6 +195,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si on ne peut pas poser une <see cref="Piece"/> sur une autre pièce.
+        /// </summary>
         [Fact]
         public void PoseePiece_caseSecondaireOccupe_RetourneFalse()
         {
@@ -192,6 +222,9 @@ namespace BlokusDuoTest
 
         //adjacences
         //coins
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Haut Gauche du <see cref="Plateau"/> et une pièce à sa Droite.
+        /// </summary>
         [Fact]
         public void Adjacence_coinHautGaucheD_RetourneFalse()
         {
@@ -213,6 +246,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Haut Gauche du <see cref="Plateau"/> et une pièce en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_coinHautGaucheB_RetourneFalse()
         {
@@ -234,6 +270,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Haut Droit du <see cref="Plateau"/> et une pièce à sa gauche.
+        /// </summary>
         [Fact]
         public void Adjacence_coinHautDroitG_RetourneFalse()
         {
@@ -255,6 +294,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Haut Droit du <see cref="Plateau"/> et une pièce en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_coinHautDroitB_RetourneFalse()
         {
@@ -276,6 +318,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Bas Gauche du <see cref="Plateau"/> et une pièce à sa droite.
+        /// </summary>
         [Fact]
         public void Adjacence_coinBasGaucheD_RetourneFalse()
         {
@@ -297,6 +342,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Bas Gauche du <see cref="Plateau"/> et une pièce au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_coinBasGaucheH_RetourneFalse()
         {
@@ -318,6 +366,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Bas Droit du <see cref="Plateau"/> et une pièce à sa gauche.
+        /// </summary>
         [Fact]
         public void Adjacence_coinBasDroitG_RetourneFalse()
         {
@@ -339,6 +390,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le Coin Bas Droit du <see cref="Plateau"/> et une pièce au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_coinBasDroitH_RetourneFalse()
         {
@@ -361,6 +415,9 @@ namespace BlokusDuoTest
         }
         //cotés
         [Fact]
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté Haut du <see cref="Plateau"/> et une pièce à sa gauche.
+        /// </summary>
         public void Adjacence_coteHautG_RetourneFalse()
         {
             // Arrange
@@ -380,7 +437,9 @@ namespace BlokusDuoTest
             // Assert
             Assert.False(resultat);
         }
-
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté Haut du <see cref="Plateau"/> et une pièce à sa Droite.
+        /// </summary>
         [Fact]
         public void Adjacence_coteHautD_RetourneFalse()
         {
@@ -401,7 +460,9 @@ namespace BlokusDuoTest
             // Assert
             Assert.False(resultat);
         }
-
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté Haut du <see cref="Plateau"/> et une pièce en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_coteHautB_RetourneFalse()
         {
@@ -422,7 +483,9 @@ namespace BlokusDuoTest
             // Assert
             Assert.False(resultat);
         }
-
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté bas du <see cref="Plateau"/> et une pièce à sa gauche.
+        /// </summary>
         [Fact]
         public void Adjacence_coteBasG_RetourneFalse()
         {
@@ -443,7 +506,9 @@ namespace BlokusDuoTest
             // Assert
             Assert.False(resultat);
         }
-
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté bas du <see cref="Plateau"/> et une pièce à sa droite.
+        /// </summary>
         [Fact]
         public void Adjacence_coteBasD_RetourneFalse()
         {
@@ -465,6 +530,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté bas du <see cref="Plateau"/> et une pièce au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_coteBasH_RetourneFalse()
         {
@@ -486,6 +554,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté gauche du <see cref="Plateau"/> et une pièce en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_coteGaucheB_RetourneFalse()
         {
@@ -507,6 +578,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté gauche du <see cref="Plateau"/> et une pièce au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_coteGaucheH_RetourneFalse()
         {
@@ -528,6 +602,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté gauche du <see cref="Plateau"/> et une pièce à sa droite.
+        /// </summary>
         [Fact]
         public void Adjacence_coteGaucheD_RetourneFalse()
         {
@@ -549,6 +626,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté droit du <see cref="Plateau"/> et une pièce en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_coteDroitB_RetourneFalse()
         {
@@ -570,6 +650,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté droit du <see cref="Plateau"/> et une pièce au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_coteDroitH_RetourneFalse()
         {
@@ -591,6 +674,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre le coté droit du <see cref="Plateau"/> et une pièce à sa gauche.
+        /// </summary>
         [Fact]
         public void Adjacence_coteDroitG_RetourneFalse()
         {
@@ -612,6 +698,10 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
         //cas général
+
+        /// <summary>
+        /// Vérifie l'adjacence entre une case du <see cref="Plateau"/> et une case au dessus.
+        /// </summary>
         [Fact]
         public void Adjacence_generalH_RetourneFalse()
         {
@@ -633,6 +723,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre une case du <see cref="Plateau"/> et une case à droite.
+        /// </summary>
         [Fact]
         public void Adjacence_generalD_RetourneFalse()
         {
@@ -654,6 +747,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre une case du <see cref="Plateau"/> et une case en dessous.
+        /// </summary>
         [Fact]
         public void Adjacence_generalB_RetourneFalse()
         {
@@ -675,6 +771,9 @@ namespace BlokusDuoTest
             Assert.False(resultat);
         }
 
+        /// <summary>
+        /// Vérifie l'adjacence entre une case du <see cref="Plateau"/> et une case à Gauche.
+        /// </summary>
         [Fact]
         public void Adjacence_generalG_RetourneFalse()
         {
@@ -698,6 +797,9 @@ namespace BlokusDuoTest
 
         //Recherche Diagonale
         //coins
+        /// <summary>
+        /// Vérifie si la cellule en diagonale du Coin Haut Gauche du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coinHautGauche_RetourneTrue()
         {
@@ -719,6 +821,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale du Coin Haut Droit du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coinHautDroit_RetourneTrue()
         {
@@ -740,6 +845,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale du Coin Bas Gauche du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coinBasGauche_RetourneTrue()
         {
@@ -761,6 +869,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale du Coin Bas Droit du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coinBasDroit_RetourneTrue()
         {
@@ -783,6 +894,9 @@ namespace BlokusDuoTest
         }
         //cotés
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Bas à Gauche du coté Haut du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteHautBG_RetourneTrue()
         {
@@ -804,6 +918,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Bas à Droite du coté Haut du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteHautBD_RetourneTrue()
         {
@@ -825,6 +942,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Haut à Droite du coté Bas du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteBasHG_RetourneTrue()
         {
@@ -846,6 +966,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Haut à Droite du coté Bas du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteBasHD_RetourneTrue()
         {
@@ -867,6 +990,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Haut à Droite du coté Gauche du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteGaucheHD_RetourneTrue()
         {
@@ -888,6 +1014,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Bas à Droite du coté Gauche du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteGaucheBD_RetourneTrue()
         {
@@ -909,6 +1038,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en Haut à Gauche du coté Droit du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteDroitHG_RetourneTrue()
         {
@@ -930,6 +1062,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en bas à Gauche du coté Droit du <see cref="Plateau"/> est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_coteDroitBG_RetourneTrue()
         {
@@ -952,6 +1087,9 @@ namespace BlokusDuoTest
         }
         //cas général
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en haut à Gauche d'une cellule est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_generalHG_RetourneTrue()
         {
@@ -973,6 +1111,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en haut à droite d'une cellule est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_generalHD_RetourneTrue()
         {
@@ -994,6 +1135,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en bas à gauche d'une cellule est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_generalBG_RetourneTrue()
         {
@@ -1015,6 +1159,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale en bas à droite d'une cellule est occupée.
+        /// </summary>
         [Fact]
         public void Diagonale_generalBD_RetourneTrue()
         {
@@ -1036,6 +1183,9 @@ namespace BlokusDuoTest
             Assert.True(resultat);
         }
 
+        /// <summary>
+        /// Vérifie si la cellule en diagonale d'une cellule est en dehors des bornes du Plateau.
+        /// </summary>
         [Fact]
         public void Diagonale_general_HorsBorne()
         {
@@ -1052,6 +1202,9 @@ namespace BlokusDuoTest
         }
 
         //Pas de case départ, de voisin ni de diagonale
+        /// <summary>
+        /// Vérifie que RecevoirPiece renvoie bien False si la pièce n'est pas posée sur une position de départ, et qu'elle n'a pas de diagonale occupée.
+        /// </summary>
         [Fact]
         public void EchecFinalRetourneFalse()
         {

@@ -7,6 +7,9 @@ namespace BlokusDuoTest
 {
     public class GameHistoryTests
     {
+        /// <summary>
+        /// Teste si la durée est corectement enregistrée dans le <see cref="GameHistory"/>.
+        /// </summary>
         [Fact]
         public void GameHistory_Constructeur_DureeCorrectementStockee()
         {
@@ -23,6 +26,9 @@ namespace BlokusDuoTest
             Assert.Equal(duree, historique.Duree);
         }
 
+        /// <summary>
+        /// Teste si les joueurs sont correcrement enregistrés dans le <see cref="GameHistory"/>.
+        /// </summary>
         [Fact]
         public void GameHistory_Constructeur_StockeCorrectementLesJoueurs()
         {
@@ -40,6 +46,9 @@ namespace BlokusDuoTest
             Assert.Equal(joueur2, historique.Joueur2);
         }
 
+        /// <summary>
+        /// Teste si la durée enregistrée de Zéro fonctionne bien.
+        /// </summary>
         [Fact]
         public void GameHistory_Constructeur_DureeZeroEstValide()
         {
@@ -56,6 +65,9 @@ namespace BlokusDuoTest
             Assert.Equal(TimeSpan.Zero, historique.Duree);
         }
 
+        /// <summary>
+        /// Teste si il est possible d'ajouter des bots dans le <see cref="GameHistory"/>.
+        /// </summary>
         [Fact]
         public void GameHistory_Constructeur_FonctionneAvecBot()
         {

@@ -6,7 +6,10 @@ namespace BlokusDuoTest
 {
     public class JoueurManagerTest()
 	{
-		[Fact]
+        /// <summary>
+        /// Teste si le <see cref="Joueur"/> JoueurCourant est le Joueur1.
+        /// </summary>
+        [Fact]
 		public void Constructeur_JoueurCourant_EstJoueur1()
 		{
 			//Arrange
@@ -20,7 +23,10 @@ namespace BlokusDuoTest
 			Assert.Equal(joueur1, manager.JoueurCourant);
 		}
 
-		[Fact]
+        /// <summary>
+        /// Teste si le <see cref="Joueur"/> JoueurCourant est le Joueur2.
+        /// </summary>
+        [Fact]
 		public void Constructeur_JoueurCourant_EstJoueur2()
 		{
 			//Arrange
@@ -34,7 +40,10 @@ namespace BlokusDuoTest
 			Assert.Equal(joueur2, manager.JoueurCourant);
 		}
 
-		[Fact]
+        /// <summary>
+        /// Teste si le <see cref="Joueur"/> JoueurCourant devient le Joueur2.
+        /// </summary>
+        [Fact]
 		public void JoueurCourant_DevientJoueur2()
 		{
 			//Arrange
@@ -49,7 +58,10 @@ namespace BlokusDuoTest
 			Assert.Equal(joueur2, manager.JoueurCourant);
 		}
 
-		[Fact]
+        /// <summary>
+        /// Teste si le <see cref="Joueur"/> JoueurCourant devient le Joueur1.
+        /// </summary>
+        [Fact]
 		public void JoueurCourant_DevientJoueur1()
 		{
 			//Arrange
@@ -82,6 +94,9 @@ namespace BlokusDuoTest
 			Assert.True(resultat);
         }*/
 
+		/// <summary>
+		/// Vérifie si EstBlocke fonctionnement avec un InventaireVide.
+		/// </summary>
 		[Fact]
 		public void BlockeAvcInventaireVide_ReturnFalse()
 		{
