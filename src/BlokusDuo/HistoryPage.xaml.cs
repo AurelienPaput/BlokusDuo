@@ -9,6 +9,9 @@ public partial class HistoryPage : ContentPage
     private readonly ChargementStub _stub = new ChargementStub();
     private List<GameHistory> _historique;
     private Plateau plateau;
+
+    private Dictionary<int, Image> _ImagesPiecesOrange = new();
+    private Dictionary<int, Image> _ImagesPiecesViolet = new();
     public HistoryPage()
     {
         InitializeComponent();
@@ -101,7 +104,41 @@ public partial class HistoryPage : ContentPage
             $"{selected.Joueur2} {selected.Joueur2.Inventaire.Count}";
         plateau = selected.plateau;
         PlateauGrid.Children.Clear();
+        GridPiecesOrange.Children.Clear();
+        GridPiecesOrange.RowDefinitions.Clear();
+        GridPiecesViolet.Children.Clear();
+        GridPiecesViolet.RowDefinitions.Clear();
+        BuildAffichage(GridPiecesOrange, selected.Joueur1);
+        BuildAffichage(GridPiecesViolet, selected.Joueur2);
         BuildPlateau(); 
+    }
+    private void BuildAffichage(Grid grid, Joueur joueur)
+    {
+        int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
+        if (joueur.Inventaire.Count % 3 > 0) nbLignes += 1;
+        for (int i = 0; i < nbLignes; i++)
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
+
+        for (int i = 0; i < joueur.Inventaire.Count; i++)
+        {
+            int row = i / 3;
+            int col = i % 3;
+            var img = new Image();
+            img.SetBinding(Image.SourceProperty,
+                new Binding(".", converter: new ImageInButtonConverter()));
+            img.BindingContext = joueur.Inventaire[i];
+            img.WidthRequest = 50;
+            img.HeightRequest = 50;
+            Grid.SetRow(img, row);
+            Grid.SetColumn(img, col);
+            grid.Children.Add(img);
+
+
+            if (joueur.Couleur == 1)
+                 _ImagesPiecesOrange[joueur.Inventaire[i].Id] = img;
+            else
+                _ImagesPiecesViolet[joueur.Inventaire[i].Id] = img;
+        }
     }
 
     private void BuildPlateau()
