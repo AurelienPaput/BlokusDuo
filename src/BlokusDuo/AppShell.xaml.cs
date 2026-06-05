@@ -6,12 +6,17 @@ namespace BlokusDuo
     public partial class AppShell : Shell
     {
         public List<GameHistory> Historique { get; private set; }
-        private readonly Chargement chargement = new Chargement();
-        private readonly Save save = new Save();
+        private readonly Chargement _chargement = new Chargement();
+        private readonly ChargementStub _stub = new ChargementStub();
+        private readonly Save _save = new Save();
         public AppShell()
         {
             InitializeComponent();
-            Historique = chargement.ChargementGameHistory();
+            Historique = _chargement.ChargementGameHistory();
+            if (Historique.Count == 0)
+            {
+                Historique = _stub.ChargementGameHistory();
+            }
             Historique.Reverse();
         }
 
@@ -20,13 +25,13 @@ namespace BlokusDuo
             Historique.Reverse();
             Historique.Add(partie);
             Historique.Reverse();
-            save.SaveHistory(partie);
+            _save.SaveHistory(partie);
         }
 
         public void SupprimerPartie(GameHistory partie)
         {
             Historique.Remove(partie);
-            save.DeleteGame(partie);
+            _save.DeleteGame(partie);
         }
 
     }
