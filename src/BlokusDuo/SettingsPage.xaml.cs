@@ -12,14 +12,12 @@ public partial class SettingsPage : ContentPage
     {
         InitializeComponent();
         PauseSection.IsVisible = false;
-        LeaveSection.IsVisible = false;
     }
 
     public SettingsPage(PlayPage playPage) : this()
     {
         _playPage = playPage;
         PauseSection.IsVisible = true;
-        LeaveSection.IsVisible = true;
     }
 
     void picker_SelectedIndexChanged(object sender, EventArgs args)

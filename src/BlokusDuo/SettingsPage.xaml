@@ -63,8 +63,8 @@
                             <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" TextColor="White" Clicked="OnClickedPause"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="20" x:Name="LeaveSection">
-                        <Label Text="Quitter la partie"
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Revenir a l'Acceuil"
                                FontSize="20"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
