@@ -5,8 +5,6 @@ namespace BlokusDuo
 {
     public partial class MainPage : ContentPage
     {
-        private readonly Save _save = new Save();
-
         public MainPage()
         {
             InitializeComponent();
@@ -40,7 +38,7 @@ namespace BlokusDuo
         private async void OnClickedContinue(object? source, EventArgs args)
         {
             bool partiedispo = false;
-            Chargement chargement = new Chargement();
+            ChargementStub chargement = new ChargementStub();
             List<GameHistory> historique = chargement.ChargementGameHistory();
             JoueurManager tempJM;
             if (historique.Count == 0)
@@ -48,7 +46,7 @@ namespace BlokusDuo
                 BoutonContinuer.WidthRequest = 300; 
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
-
+            historique.Reverse();
             foreach (GameHistory partie in historique)
             {
                 tempJM = new JoueurManager(partie.Joueur1, partie.Joueur2);
@@ -59,8 +57,7 @@ namespace BlokusDuo
                     {
                         partiedispo = true;
                         Plateau tempPlat = partie.plateau;
-                        historique.Remove(partie);
-
+                        
                         if (tempJM.Joueur1.Inventaire.Count > partie.Joueur2.Inventaire.Count)
                         {
                             await Navigation.PushAsync(new PlayPage(tempJM.Joueur1, tempJM.Joueur2, tempPlat));
