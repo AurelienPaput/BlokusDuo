@@ -55,7 +55,7 @@ namespace BlokusDuo
                     {
                         partiedispo = true;
                         Plateau tempPlat = partie.plateau;
-                        await Navigation.PushAsync(new PlayPage(tempJM.Joueur1, tempJM.Joueur2, tempPlat));
+                        await Navigation.PushAsync(new PlayPage(partie));
                         appShell.SupprimerPartie(partie);
                         break;
 

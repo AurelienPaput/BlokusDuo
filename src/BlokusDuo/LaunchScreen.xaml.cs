@@ -70,7 +70,9 @@ public partial class LaunchScreen : ContentPage
 				? new Humain(NomJ2.Text, couleurj2)
 				: new Humain(couleurj2);
 		Plateau plateau = new Plateau();
-        await Navigation.PushAsync(new PlayPage(j1,j2,plateau));
+		TimeSpan duree = new TimeSpan();
+		GameHistory partie = new GameHistory(duree, plateau, j1, j2);
+        await Navigation.PushAsync(new PlayPage(partie));
         
     }
 

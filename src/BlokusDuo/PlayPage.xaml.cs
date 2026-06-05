@@ -22,18 +22,20 @@ public partial class PlayPage : ContentPage
 
     private readonly DateTime startTime;
     private TimeSpan TimeGame;
+    private TimeSpan Duree;
 
-    public PlayPage(Joueur j1, Joueur j2, Plateau platjeu)
+    public PlayPage(GameHistory partie)
     {
         InitializeComponent();
-        J1 = j1;
-        J2 = j2;
-        plateau = platjeu;
+        J1 = partie.Joueur1;
+        J2 = partie.Joueur2;
+        plateau = partie.plateau;
         JoueurManager = new JoueurManager(J1, J2);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
         BuildAffichage(GridPiecesViolet, J2);
         BuildPlateau();
+        Duree = partie.Duree;
         startTime = DateTime.Now;
     }
 
@@ -248,7 +250,7 @@ public partial class PlayPage : ContentPage
     public void TerminerPartie()
     {
         var appShell = (AppShell)Shell.Current;
-        TimeGame = DateTime.Now - startTime;
+        TimeGame = Duree + (DateTime.Now - startTime);
         gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2);
         appShell.AjouterPartie(gameHistory);
         FinDePartie();
