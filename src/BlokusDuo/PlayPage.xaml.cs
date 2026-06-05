@@ -228,8 +228,9 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.Transparent);
     }
 
-    private void GererTourBot(Bot bot)
+    private async Task GererTourBot(Bot bot)
     {
+        await Task.Delay(1000);
         bot.JouerUnTour(plateau);
         ChangerJoueur();
 
@@ -238,6 +239,7 @@ public partial class PlayPage : ContentPage
         ChangerJoueur();
         while (!JoueurManager.EstBlocke(plateau))
         {
+            await Task.Delay(1000);
             bot.JouerUnTour(plateau);
         }
 
