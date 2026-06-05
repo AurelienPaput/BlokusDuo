@@ -46,7 +46,7 @@ public partial class PlayPage : ContentPage
 
     private void BuildAffichage(Grid grid, Joueur joueur)
     {
-        int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
+        int nbLignes = (int)(21 / 3.0);
         for (int i = 0; i < nbLignes; i++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
 
@@ -227,9 +227,9 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.Transparent);
     }
 
-    private async Task GererTourBot(Bot bot)
+    private void GererTourBot(Bot bot)
     {
-        await Task.Delay(1000);
+        System.Threading.Thread.Sleep(1000);
         bot.JouerUnTour(plateau);
         ChangerJoueur();
 
@@ -238,7 +238,7 @@ public partial class PlayPage : ContentPage
         ChangerJoueur();
         while (!JoueurManager.EstBlocke(plateau))
         {
-            await Task.Delay(1000);
+            System.Threading.Thread.Sleep(1000);
             bot.JouerUnTour(plateau);
         }
 
