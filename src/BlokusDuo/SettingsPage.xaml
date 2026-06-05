@@ -54,7 +54,7 @@
                                     Clicked="OnClickedRules"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="20">
+                    <VerticalStackLayout Spacing="20" x:Name="PauseSection">
                         <Label Text="Pause de partie"
                                FontSize="20"
                                FontAttributes="Bold"
@@ -63,7 +63,7 @@
                             <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" TextColor="White" Clicked="OnClickedPause"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="20">
+                    <VerticalStackLayout Spacing="20" x:Name="LeaveSection">
                         <Label Text="Quitter la partie"
                                FontSize="20"
                                FontAttributes="Bold"
