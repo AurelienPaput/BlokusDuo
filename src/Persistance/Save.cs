@@ -34,25 +34,5 @@ namespace Persistance
                 }
             }
         }
-
-        public void DeleteGame(GameHistory partie)
-        {
-            Directory.CreateDirectory("XML");
-
-            List<GameHistory> historique = chargement.ChargementGameHistory();
-
-            historique.Remove(partie);
-
-            var serializer = new DataContractSerializer(typeof(List<GameHistory>));
-            XmlWriterSettings settings = new XmlWriterSettings() { Indent = true };
-
-            using (TextWriter tw = File.CreateText(xmlFile))
-            {
-                using (XmlWriter writer = XmlWriter.Create(tw, settings))
-                {
-                    serializer.WriteObject(writer, historique);
-                }
-            }
-        }
     }
 }
