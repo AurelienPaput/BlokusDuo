@@ -9,7 +9,7 @@ namespace BlokusLibrary
     /// Structure qui retient les informations importantes d'une partie.
     /// </summary>
     [DataContract(Name = "gameHistory")]
-    public struct GameHistory
+    public struct GameHistory : IEquatable<GameHistory>
     {
         /// <summary>
         /// Durée d'une partie de BlokusDUO.
@@ -79,5 +79,18 @@ namespace BlokusLibrary
             p.SyncCells(p);
             return p;
         }
+
+        public bool Equals(GameHistory other)
+        {
+            return Duree.Equals(other.Duree) 
+                    && PlateauData.Count == other.PlateauData.Count
+                    && PlateauData.Zip(other.PlateauData, (row1, row2) => row1.SequenceEqual(row2)).All(x => x); ;
+        }
+
+        public override bool Equals(object? obj)
+            => obj is GameHistory other && Equals(other);
+
+        public override int GetHashCode()
+            => HashCode.Combine(Duree, PlateauData.Count);
     }
 }

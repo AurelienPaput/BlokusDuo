@@ -38,16 +38,14 @@ namespace BlokusDuo
         private async void OnClickedContinue(object? source, EventArgs args)
         {
             bool partiedispo = false;
-            ChargementStub chargement = new ChargementStub();
-            List<GameHistory> historique = chargement.ChargementGameHistory();
             JoueurManager tempJM;
-            if (historique.Count == 0)
+            var appShell = (AppShell)Shell.Current;
+            if (appShell.Historique.Count == 0)
             {
                 BoutonContinuer.WidthRequest = 300; 
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
-            historique.Reverse();
-            foreach (GameHistory partie in historique)
+            foreach (GameHistory partie in appShell.Historique)
             {
                 tempJM = new JoueurManager(partie.Joueur1, partie.Joueur2);
                 if (!tempJM.EstBlocke(partie.plateau))
