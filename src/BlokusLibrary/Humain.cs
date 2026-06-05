@@ -38,6 +38,10 @@ namespace BlokusLibrary
             Pseudonyme = "John Doe";
         }
 
+        /// <summary>
+        /// Surcharge du ToString.
+        /// </summary>
+        /// <returns> Le <see cref="Pseudonyme"/> du joueur en string.</returns>
         public override string ToString() => Pseudonyme;
     }
 }

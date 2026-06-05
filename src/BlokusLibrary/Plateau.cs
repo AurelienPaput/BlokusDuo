@@ -16,9 +16,16 @@ namespace BlokusLibrary
         /// </summary>
         public int[,] plateau;
 
+        /// <summary>
+        /// Delegate qui notifie si le Plateau à été modifié.
+        /// </summary>
+        /// <param name="plateau"><see cref="Plateau"/> qui doit être mis dans les méthodes abonnées.</param>
         public delegate void PlateauModifie(Plateau plateau);
         public event PlateauModifie? OnPlateauModifie;
 
+        /// <summary>
+        /// <see cref="Cellule">s qui composent le <see cref="Plateau"/>.
+        /// </summary>
         public ObservableCollection<Cellule> Cells { get; } = new();
 
         /// <summary>
@@ -33,12 +40,19 @@ namespace BlokusLibrary
             OnPlateauModifie += SyncCells; 
         }
 
+        /// <summary>
+        /// Méthode qui permet de synchroniser l'état des cases du <see cref="Plateau"/> avec celle des <see cref="Cellule"/>s.
+        /// </summary>
+        /// <param name="p"><see cref="Plateau"/> sur lequel la synchronisation se fait.</param>
         public void SyncCells(Plateau p)
         {
             foreach (var cell in Cells)
                 cell.Value = plateau[cell.Row, cell.Column];
         }
 
+        /// <summary>
+        /// Affecte une <see cref="Cellule"/> aux cases du <see cref="Plateau"/>.
+        /// </summary>
         private void AffectationDeCellule()
         {
             for (int row = 0; row < 14; row++)

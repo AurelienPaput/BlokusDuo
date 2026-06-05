@@ -55,7 +55,7 @@ namespace BlokusLibrary
         /// <summary>
         /// Méthode pour savoir si JoueurCourant ne peux plus jouer.
         /// </summary>
-        /// <param name="plateau">Le plateau de jeu sur lequel se passe la partie.</param>
+        /// <param name="plateau">Le <see cref="Plateau"/> de jeu sur lequel se passe la partie.</param>
         /// <returns><c>True</c> si JoueurCourant est bloqué, <c>false</c> sinon.</returns>
         public bool EstBlocke(Plateau plateau)
         {
@@ -70,6 +70,12 @@ namespace BlokusLibrary
             return true;
         }
 
+        /// <summary>
+        /// Méthode pour vérifier si une pièce peut être placée sur le <see cref="Plateau"/>.
+        /// </summary>
+        /// <param name="piece"><see cref="Piece"/> qu'on tente de placer.</param>
+        /// <param name="plateau"><see cref="Plateau"/>sur lequel on tente de placer la pièce.</param>
+        /// <returns><c>True</c> si la pièce peut être placée, <c>false</c> sinon.</returns>
         private bool PiecePeutEtrePlacee(Piece piece, Plateau plateau)
         {
             for (int retournement = 0; retournement < 2; retournement++)
@@ -89,6 +95,12 @@ namespace BlokusLibrary
             return false;
         }
 
+        /// <summary>
+        /// Méthode qui teste toutes les positions possibles pour une <see cref="Piece"> sur le <see cref="Plateau"/>.
+        /// </summary>
+        /// <param name="piece"><see cref="Piece"/> qu'on tente de placer.</param>
+        /// <param name="plateau"><see cref="Plateau"/> sur lequel on tente de tester le placement.</param>
+        /// <returns></returns>
         private bool TesterToutesPositions(Piece piece, Plateau plateau)
         {
             for (int x = 0; x < 14; x++)
@@ -102,6 +114,12 @@ namespace BlokusLibrary
             return false;
         }
 
+        /// <summary>
+        /// Méthode pour remettre une <see cref="Piece"/> dans sa position d'origine pour être conforme à l'affichage.
+        /// </summary>
+        /// <param name="piece"><see cref="Piece"/> qu'on va remettre correctement.</param>
+        /// <param name="rotationActuelle">Rotation actuelle de la <see cref="Piece"/>.</param>
+        /// <param name="retournement">Permet de savoir si le <see cref="Joueur"/> à pivoté la pièce ou non.</param>
         private void RemettreEtatOriginal(Piece piece, int rotationActuelle, int retournement)
         {
             for (int r = 0; r < 4 - rotationActuelle; r++)

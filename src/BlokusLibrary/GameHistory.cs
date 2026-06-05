@@ -45,7 +45,7 @@ namespace BlokusLibrary
         /// Constructeur d'un historique de partie.
         /// </summary>
         /// <param name="duree">Durée finale de la partie.</param>
-        /// <param name="plateau">État final du plateau lors de la partie.</param>
+        /// <param name="plateau">État final du <see cref="Plateau"> lors de la partie.</param>
         /// <param name="joueur1">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
         /// <param name="joueur2">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
         public GameHistory(TimeSpan duree, Plateau plateau, Joueur joueur1, Joueur joueur2)

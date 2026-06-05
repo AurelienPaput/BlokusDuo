@@ -15,13 +15,13 @@ namespace BlokusLibrary
     public sealed class Position : IEquatable<Position>
     {
         /// <summary>
-        /// Coordonnée X de la position.
+        /// Coordonnée X de la <see cref="Position">.
         /// </summary>
         [DataMember]
         public int X { get; set; }
 
         /// <summary>
-        /// Coordonnée Y de la position.
+        /// Coordonnée Y de la <see cref="Position">.
         /// </summary>
         [DataMember]
         public int Y { get; set; }
@@ -41,7 +41,7 @@ namespace BlokusLibrary
         }
 
         /// <summary>
-        /// Met à jour la position avec de nouvelles coordonnées X et Y.
+        /// Met à jour la <see cref="Position"> avec de nouvelles coordonnées X et Y.
         /// </summary>
         public void SetNewPosition(int newX, int newY)
         {
@@ -50,13 +50,13 @@ namespace BlokusLibrary
         }
 
         /// <summary>
-        /// Détermine si la position actuelle est égale à une autre <see cref="Position"/>.
+        /// Détermine si la <see cref="Position"> actuelle est égale à une autre <see cref="Position"/>.
         /// </summary>
         public bool Equals(Position? other)
             => X == other?.X && Y == other?.Y;
 
         /// <summary>
-        /// Détermine si la position actuelle est égale à un objet donné.
+        /// Détermine si la <see cref="Position"> actuelle est égale à un objet donné.
         /// </summary>
         public override bool Equals(object? obj)
         {
@@ -67,7 +67,7 @@ namespace BlokusLibrary
         }
 
         /// <summary>
-        /// Retourne un code de hachage pour la position actuelle, basé sur ses coordonnées X et Y.
+        /// Retourne un code de hachage pour la <see cref="Position"> actuelle, basé sur ses coordonnées X et Y.
         /// </summary>
         public override int GetHashCode()
             => HashCode.Combine(X, Y);

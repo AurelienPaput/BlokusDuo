@@ -126,6 +126,9 @@ namespace BlokusLibrary
             Inventaire = new ReadOnlyCollection<Piece>(inventaire);
         }
 
+        /// <summary>
+        /// Notifie les vues Xaml lorsque le <see cref="Joueur"/> à été modifié
+        /// </summary>
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged(string propertyName = "")
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -178,6 +181,10 @@ namespace BlokusLibrary
             if (InventaireVide() && DernierePiecePosee.Id == 1) Score += 20;
         }
 
+        /// <summary>
+        /// Surcharge du ToString.
+        /// </summary>
+        /// <returns>Le mot "Joueur" en string.</returns>
         public override string ToString() => "Joueur";
     }
 }

@@ -33,10 +33,6 @@ namespace BlokusLibrary
         }
         private int _couleur;
 
-        /// <summary>
-        /// Liste interne des cellules, sérialisable.
-        /// </summary>
-
         [DataMember]
         private List<Position> _cellules = new();
 

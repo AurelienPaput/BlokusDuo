@@ -23,6 +23,7 @@ namespace BlokusLibrary
 
         /// <summary>
         /// Méthode qui permet au Joueur <see cref="Bot"/> de jouer un tour.
+        ///<param name="plat">Plateau sur lequel l'action du <see cref="Bot"> aura lieu.</param>
         /// </summary>
         public bool JouerUnTour(Plateau plat)
         {
@@ -43,6 +44,12 @@ namespace BlokusLibrary
             return false;
         }
 
+        /// <summary>
+        /// Méthode qui teste la possibilité de placement d'une pièce avant de la poser.
+        /// </summary>
+        /// <param name="plat">Plateau sur lequel l'action du <see cref="Bot"> aura lieu.</param>
+        /// <param name="piece"><see cref="Piece"/> que le bot essaye de placer.</param>
+        /// <returns></returns>
         private bool TesterEtPlacerPiece(Plateau plat, Piece piece)
         {
             Position pos = new Position(0, 0);
@@ -62,6 +69,10 @@ namespace BlokusLibrary
             }
             return false;
         }
+        /// <summary>
+        /// Surcharge du ToString.
+        /// </summary>
+        /// <returns> Le mot "Bot" en string.</returns>
         public override string ToString() => "Bot";
     }
 }
