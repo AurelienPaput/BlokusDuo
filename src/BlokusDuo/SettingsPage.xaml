@@ -61,7 +61,7 @@
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
                         <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                            <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black"/>
+                            <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black" Clicked="OnClickedPause"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                     <VerticalStackLayout Spacing="20">

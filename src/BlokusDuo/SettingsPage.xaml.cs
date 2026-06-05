@@ -6,10 +6,17 @@ namespace BlokusDuo;
 
 public partial class SettingsPage : ContentPage
 {
-	public SettingsPage()
-	{
-		InitializeComponent();
-	}
+    private readonly PlayPage? _playPage;
+
+    public SettingsPage(PlayPage playPage) : this()
+    {
+        _playPage = playPage;
+    }
+
+    public SettingsPage()
+    {
+        InitializeComponent();
+    }
 
     void picker_SelectedIndexChanged(object sender, EventArgs args)
     {
@@ -36,7 +43,7 @@ public partial class SettingsPage : ContentPage
     }
 
     private async void OnClickedBack(object sender, EventArgs e)
-	{
+    {
         await Navigation.PopAsync();
     }
 
@@ -49,5 +56,10 @@ public partial class SettingsPage : ContentPage
     {
         await Navigation.PushAsync(new Rules());
     }
-    
+
+    private void OnClickedPause(object sender, EventArgs e)
+    {
+        if (_playPage == null) return;
+        _playPage.TerminerPartie();
+    }
 }

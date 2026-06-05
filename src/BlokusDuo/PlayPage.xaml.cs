@@ -38,6 +38,11 @@ public partial class PlayPage : ContentPage
         startTime = DateTime.Now;
     }
 
+    private async void OnClickedSettings(object? source, EventArgs args)
+    {
+        await Navigation.PushAsync(new SettingsPage(this));
+    }
+
     // affichage
 
     private void BuildAffichage(Grid grid, Joueur joueur)
@@ -239,7 +244,7 @@ public partial class PlayPage : ContentPage
         TerminerPartie();
     }
 
-    private void TerminerPartie()
+    public void TerminerPartie()
     {
         TimeGame = DateTime.Now - startTime;
         gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2);
@@ -255,9 +260,8 @@ public partial class PlayPage : ContentPage
         await Navigation.PushAsync(new Results(gameHistory));
     }
 
-    private async void OnClickedSettings(object? source, EventArgs args)
+    private async void OnClickedSetting(object? source, EventArgs args)
     {
-        await Navigation.PushAsync(new SettingsPage());
+        await Navigation.PushAsync(new SettingsPage(this));
     }
-
 }
