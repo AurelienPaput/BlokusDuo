@@ -24,7 +24,7 @@ namespace BlokusLibrary
         /// <summary>
         /// Méthode qui permet au Joueur <see cref="Bot"/> de jouer un tour.
         /// </summary>
-        public bool JouerUnTour(Plateau plat)
+        public Piece? JouerUnTour(Plateau plat)
         {
             foreach (Piece piece in Inventaire.Reverse())
             {
@@ -33,14 +33,14 @@ namespace BlokusLibrary
                     for (int j = 0; j <= 3; j++)
                     {
                         if (TesterEtPlacerPiece(plat, piece))
-                            return true;
+                            return piece;
 
                         piece.SeFaireTourner();
                     }
                     piece.RetournerPiece();
                 }
             }
-            return false;
+            return null;
         }
 
         private bool TesterEtPlacerPiece(Plateau plat, Piece piece)

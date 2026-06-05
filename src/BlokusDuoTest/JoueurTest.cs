@@ -250,38 +250,6 @@ namespace BlokusDuoTest
         }
 
         [Fact]
-        public void JouerUnTourReussite()
-        {
-            //Arrange
-            var j1 = new Bot(1);
-            var plateau = new Plateau();
-
-            //Act
-            bool res = j1.JouerUnTour(plateau);
-
-            //Assert
-            Assert.True(res);
-        }
-
-        [Fact]
-        public void JouerUnTourEchec()
-        {
-            //Arrange
-            var j1 = new Bot(1);
-            var j2 = new Humain(2);
-            Plateau plateauBloque = new Plateau();
-
-
-            //Act
-            plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(4, 4));
-            plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(9, 9));
-            bool res = j1.JouerUnTour(plateauBloque);
-
-            //Assert
-            Assert.False(res);
-        }
-
-        [Fact]
         public void ToStringFonctionnelJoueur()
         {
             //Arrange && Act

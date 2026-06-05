@@ -35,6 +35,13 @@ namespace BlokusLibrary
         [DataMember(Name = "joueur2", Order = 3)]
         public Joueur Joueur2 { get; private init; }
 
+
+        /// <summary>
+        /// ce qui nous sert de JoueurCourant dans la persistance avec un int
+        /// </summary>
+        [DataMember(Name = "joueurCourantIndex", Order = 4)]
+        public int JoueurCourantIndex { get; private init; }
+
         /// <summary>
         /// Propriété permettant d'accéder au <see cref="Plateau"/> reconstitué depuis les données sérialisées.
         /// </summary>
@@ -48,11 +55,13 @@ namespace BlokusLibrary
         /// <param name="plateau">État final du plateau lors de la partie.</param>
         /// <param name="joueur1">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
         /// <param name="joueur2">Un des deux <see cref="Joueur"/> de la partie enregistrée.</param>
-        public GameHistory(TimeSpan duree, Plateau plateau, Joueur joueur1, Joueur joueur2)
+        /// <param name="joueurCourantIndex">un int qui sert a enregistré le Joueur Courant.</param>
+        public GameHistory(TimeSpan duree, Plateau plateau, Joueur joueur1, Joueur joueur2, int joueurCourantIndex = 0)
         {
             Duree = duree;
             Joueur1 = joueur1;
             Joueur2 = joueur2;
+            JoueurCourantIndex = joueurCourantIndex;
 
             // Convertir int[,] en List<List<int>> pour la sérialisation
             PlateauData = new List<List<int>>();

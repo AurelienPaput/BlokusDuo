@@ -30,7 +30,7 @@ public partial class PlayPage : ContentPage
         J1 = partie.Joueur1;
         J2 = partie.Joueur2;
         plateau = partie.plateau;
-        JoueurManager = new JoueurManager(J1, J2);
+        JoueurManager = new JoueurManager(J1, J2, partie.JoueurCourantIndex);
         BindingContext = this;
         BuildAffichage(GridPiecesOrange, J1);
         BuildAffichage(GridPiecesViolet, J2);
@@ -232,7 +232,8 @@ public partial class PlayPage : ContentPage
     private async Task GererTourBot(Bot bot)
     {
         await Task.Delay(1000);
-        bot.JouerUnTour(plateau);
+        PieceSelectionnee=bot.JouerUnTour(plateau);
+        ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray, true);
         ChangerJoueur();
 
         if (!JoueurManager.EstBlocke(plateau)) return;
@@ -241,7 +242,8 @@ public partial class PlayPage : ContentPage
         while (!JoueurManager.EstBlocke(plateau))
         {
             await Task.Delay(1000);
-            bot.JouerUnTour(plateau);
+            PieceSelectionnee=bot.JouerUnTour(plateau);
+            ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray, true);
         }
 
         TerminerPartie();
@@ -251,7 +253,7 @@ public partial class PlayPage : ContentPage
     {
         var appShell = (AppShell)Shell.Current;
         TimeGame = Duree + (DateTime.Now - startTime);
-        gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2);
+        gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2,JoueurManager.JoueurCourant == JoueurManager.Joueur1 ? 0 : 1); 
         appShell.AjouterPartie(gameHistory);
         FinDePartie();
     }
