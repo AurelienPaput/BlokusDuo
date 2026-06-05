@@ -28,8 +28,9 @@
             Grid.Row="1"
             Grid.Column="1"
             Source="blokusduo.png"
-            HeightRequest="185"
-            Aspect="AspectFit"/>
+            HeightRequest="350"
+            Aspect="AspectFit"
+            Margin="0,0,0,50"/>
 
         <Button
             x:Name="BoutonContinuer"
@@ -39,7 +40,7 @@
             Text="Continuer"
             FontSize="32"
             HeightRequest="80"
-            WidthRequest="200"
+            WidthRequest="350"
             Clicked="OnClickedContinue"/>
 
         <Button
@@ -49,7 +50,7 @@
             Text="Jouer"
             FontSize="32"
             HeightRequest="80"
-            WidthRequest="150"
+            WidthRequest="350"
             Clicked="OnClickedLaunch"/>
         
         <Button
@@ -59,7 +60,7 @@
             Text="Règles"
             FontSize="32"
             HeightRequest="80"
-            WidthRequest="150"
+            WidthRequest="350"
             Clicked="OnClickedRules"/>
         <Button
             Grid.Row="5"
@@ -68,7 +69,7 @@
             Text="Historique"
             FontSize="32"
             HeightRequest="80"
-            WidthRequest="190"
+            WidthRequest="350"
             Clicked="OnClickedHistory"/>
         <Button
             Grid.Row="6"
@@ -77,7 +78,7 @@
             Text="Crédits"
             FontSize="32"
             HeightRequest="80"
-            WidthRequest="150"
+            WidthRequest="200"
             Clicked="OnClickedCredits"/>
     </Grid>
 
