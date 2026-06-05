@@ -10,7 +10,7 @@ public partial class Results : ContentPage
 
     public TimeSpan _timeGame { get; private init; }
 
-    public Joueur JGagnant { get; private init; }
+    public string JGagnant { get; private init; }
 
     private Dictionary<int, Image> _ImagesPiecesOrange = new();
     private Dictionary<int, Image> _ImagesPiecesViolet = new();
@@ -41,11 +41,11 @@ public partial class Results : ContentPage
 	{
         await Navigation.PopToRootAsync();
     }
-    private Joueur Gagnant(Joueur J1, Joueur J2)
+    private string Gagnant(Joueur J1, Joueur J2)
     {
-        if (J1.Score >= J2.Score) 
-            return J1;
-        return J2;
+        if (J1.Score > J2.Score) return $"{J1} a gagné !";
+        if (J2.Score > J1.Score) return $"{J2} a gagné !";
+        return "Egalité !";
     }
     private void BuildPlateau()
     {

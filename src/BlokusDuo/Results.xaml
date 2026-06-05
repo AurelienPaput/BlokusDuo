@@ -62,7 +62,7 @@
                 <Label
                     WidthRequest="300" HeightRequest="100"
                     BackgroundColor="#969696"
-                    Text="{Binding JGagnant, StringFormat='{0} a gagné !'}"
+                    Text="{Binding JGagnant}"
                     FontSize="30" TextColor="White"
                     HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
             </Border>
