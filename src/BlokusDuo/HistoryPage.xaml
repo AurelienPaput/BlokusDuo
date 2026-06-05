@@ -3,6 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BlokusDuo.HistoryPage">
 
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource TextColor}"/>
+            </Style>
+            <Style TargetType="BoxView">
+                <Setter Property="Color" Value="{DynamicResource TextColor}"/>
+            </Style>
+            <Style TargetType="Border">
+                <Setter Property="Stroke" Value="{DynamicResource TextColor}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+
     <Grid ColumnDefinitions="300,*" RowDefinitions="Auto,*">
 
         <Image
@@ -52,18 +68,18 @@
         <Border Grid.Column="1" Grid.Row="1"
                 x:Name="detailBorder"
                 Margin="12,0,12,12" BackgroundColor="Transparent"
-                Stroke="Black" StrokeThickness="1" IsVisible="False">
+                StrokeThickness="1" IsVisible="False">
             <VerticalStackLayout Margin="16" Spacing="8">
-                <Label x:Name="labelDuree" FontAttributes="Bold" FontSize="15" TextColor="Black"/>
-                <BoxView HeightRequest="1" Color="Black" Margin="0,8"/>
-                <Label Text="Joueurs" FontAttributes="Bold" TextColor="Black"/>
-                <Label x:Name="labelJoueur1Score" TextColor="Black"/>
-                <Label x:Name="labelJoueur2Score" TextColor="Black"/>
-                <BoxView HeightRequest="1" Color="Black" Margin="0,8"/>
-                <Label x:Name="labelGagnant" FontAttributes="Bold" TextColor="Black" FontSize="15"/>
-                <BoxView HeightRequest="1" Color="Black" Margin="0,8"/>
-                <Label Text="Statistiques" FontAttributes="Bold" TextColor="Black"/>
-                <Label x:Name="labelPiecesRestantes" TextColor="Black"/>
+                <Label x:Name="labelDuree" FontAttributes="Bold" FontSize="15"/>
+                <BoxView HeightRequest="1" Margin="0,8"/>
+                <Label Text="Joueurs" FontAttributes="Bold"/>
+                <Label x:Name="labelJoueur1Score"/>
+                <Label x:Name="labelJoueur2Score"/>
+                <BoxView HeightRequest="1" Margin="0,8"/>
+                <Label x:Name="labelGagnant" FontAttributes="Bold" FontSize="15"/>
+                <BoxView HeightRequest="1" Margin="0,8"/>
+                <Label Text="Statistiques" FontAttributes="Bold"/>
+                <Label x:Name="labelPiecesRestantes"/>
                 <Border
                     Margin="150"
                     WidthRequest="340"
