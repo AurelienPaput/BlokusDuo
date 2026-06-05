@@ -59,11 +59,13 @@ namespace BlokusDuo
                         if (tempJM.Joueur1.Inventaire.Count > partie.Joueur2.Inventaire.Count)
                         {
                             await Navigation.PushAsync(new PlayPage(tempJM.Joueur1, tempJM.Joueur2, tempPlat));
+                            appShell.SupprimerPartie(partie);
                             break;
                         }
                         else
                         {
                             await Navigation.PushAsync(new PlayPage(tempJM.Joueur2, tempJM.Joueur1, tempPlat));
+                            appShell.SupprimerPartie(partie);
                             break;
                         }
 

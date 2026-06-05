@@ -12,8 +12,6 @@ public partial class PlayPage : ContentPage
     public Joueur J1 { get; private set; }
     public Joueur J2 { get; private set; }
 
-    private readonly Save _save = new Save();
-
     GameHistory gameHistory; 
     public Piece? PieceSelectionnee { get; set; }
     private int _nbtour = 0;
@@ -244,9 +242,10 @@ public partial class PlayPage : ContentPage
 
     private void TerminerPartie()
     {
+        var appShell = (AppShell)Shell.Current;
         TimeGame = DateTime.Now - startTime;
         gameHistory = new GameHistory(TimeGame, plateau, JoueurManager.Joueur1, JoueurManager.Joueur2);
-        _save.SaveHistory(gameHistory);
+        appShell.AjouterPartie(gameHistory);
         FinDePartie();
     }
 

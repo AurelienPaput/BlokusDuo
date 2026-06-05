@@ -6,7 +6,7 @@ namespace BlokusDuo
     public partial class AppShell : Shell
     {
         public List<GameHistory> Historique { get; private set; }
-        private readonly Chargement chargement = new Chargement();
+        private readonly ChargementStub chargement = new ChargementStub();
         private readonly Save save = new Save();
         public AppShell()
         {
@@ -23,7 +23,7 @@ namespace BlokusDuo
 
         public void SupprimerPartie(GameHistory partie)
         {
-            Historique.RemoveAll(g => g.Equals(partie));
+            Historique.Remove(partie);
             save.DeleteGame(partie);
         }
 

@@ -5,18 +5,10 @@ namespace BlokusDuo;
 
 public partial class HistoryPage : ContentPage
 {
-    private readonly Chargement _chargement = new Chargement();
-    private readonly ChargementStub _stub = new ChargementStub();
-    private List<GameHistory> _historique;
     private Plateau plateau;
     public HistoryPage()
     {
         InitializeComponent();
-
-        _historique = _chargement.ChargementGameHistory();
-        if (_historique.Count == 0)
-            _historique = _stub.ChargementGameHistory();
-        _historique.Reverse();
         AfficherHistorique();
     }
 
@@ -32,9 +24,10 @@ public partial class HistoryPage : ContentPage
 
     private void AfficherHistorique()
     {
+        var appShell = (AppShell)Shell.Current;
         labelAucunePartie.IsVisible = false;
 
-        foreach (var item in _historique)
+        foreach (var item in appShell.Historique)
         {
             var grid = new Grid
             {
