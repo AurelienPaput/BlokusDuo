@@ -66,6 +66,9 @@
 	  <Compile Update="HistoryPage.xaml.cs">
 	    <DependentUpon>HistoryPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="PopUp.xaml.cs">
+	    <DependentUpon>PopUp.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Resources\Themes\DarkTheme.xaml.cs">
 	    <DependentUpon>DarkTheme.xaml</DependentUpon>
 	  </Compile>
@@ -78,6 +81,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="HistoryPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="PopUp.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Resources\Themes\DarkTheme.xaml">

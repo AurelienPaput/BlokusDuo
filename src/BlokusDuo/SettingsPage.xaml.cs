@@ -51,7 +51,15 @@ public partial class SettingsPage : ContentPage
 
     private async void OnClickedHome(object sender, EventArgs e)
     {
-        await Navigation.PopToRootAsync();
+        var popup = new PopUp();
+        await Navigation.PushAsync(popup, false);
+
+        bool confirm = await popup.Result;
+
+        if (confirm)
+        {
+            await Navigation.PopToRootAsync();
+        }
     }
 
     private async void OnClickedRules(object sender, EventArgs e)

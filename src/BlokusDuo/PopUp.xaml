@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlokusDuo.PopUp"
+             BackgroundColor="#80000000">
+
+    <Grid>
+        <Border HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Padding="30"
+                BackgroundColor="DarkGray"
+                WidthRequest="300"
+                StrokeThickness="0">
+
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="Quitter la partie"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="Black"/>
+
+                <Label Text="Voulez-vous vraiment quitter la partie sans sauvegarder ?"
+                       FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       TextColor="Black"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                    <Button Grid.Column="0"
+                            Text="Non"
+                            BackgroundColor="DarkSalmon"
+                            TextColor="Black"
+                            CornerRadius="10"
+                            Clicked="OnClickedNo"/>
+
+                    <Button Grid.Column="1"
+                            Text="Oui"
+                            BackgroundColor="Green"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="OnClickedYes"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentPage>
