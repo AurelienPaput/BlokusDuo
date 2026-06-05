@@ -6,7 +6,7 @@ namespace BlokusDuo
     public partial class AppShell : Shell
     {
         public List<GameHistory> Historique { get; private set; }
-        private readonly ChargementStub chargement = new ChargementStub();
+        private readonly Chargement chargement = new Chargement();
         private readonly Save save = new Save();
         public AppShell()
         {
@@ -17,7 +17,9 @@ namespace BlokusDuo
 
         public void AjouterPartie(GameHistory partie)
         {
+            Historique.Reverse();
             Historique.Add(partie);
+            Historique.Reverse();
             save.SaveHistory(partie);
         }
 
