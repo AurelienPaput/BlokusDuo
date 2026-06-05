@@ -48,7 +48,7 @@ public partial class PlayPage : ContentPage
 
     private void BuildAffichage(Grid grid, Joueur joueur)
     {
-        int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
+        int nbLignes = (int)(21 / 3.0);
         for (int i = 0; i < nbLignes; i++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
 
