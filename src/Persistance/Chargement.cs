@@ -3,9 +3,16 @@ using System.Runtime.Serialization;
 
 namespace Persistance
 {
+    /// <summary>
+    /// Classe qui permet le chargement des données sérialisées.
+    /// </summary>
     public class Chargement : IChargement
     {
         private readonly string xmlFile = Path.Combine("XML", "history.xml");
+        /// <summary>
+        /// Méthode qui permet de récuperer les données sérialisées.
+        /// </summary>
+        /// <returns>Une liste de <see cref="GameHistory"/>. </returns>
         public List<GameHistory> ChargementGameHistory()
         {
             if (!File.Exists(xmlFile))

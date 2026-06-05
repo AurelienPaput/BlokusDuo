@@ -8,6 +8,10 @@ namespace Persistance
     {
         private readonly string xmlFile = Path.Combine("XML", "history.xml");
 
+        /// <summary>
+        /// Méthode qui permet de sauvegarder en fichier Xml l'historique de parties.
+        /// </summary>
+        /// <param name="sauvegarde"><see cref="GameHistory"/> qui correspond à la partie à rajouter à la sauvegarde.</param>
         public void SaveHistory(GameHistory sauvegarde)
         {
             List<GameHistory> historique = LoadHistory();
@@ -25,6 +29,10 @@ namespace Persistance
             }
         }
 
+        /// <summary>
+        /// Méthode pour charger les parties déjà présentes dans la persitance, afin d'en rajouter une supplémentaire après coup.
+        /// </summary>
+        /// <returns>Une liste de <see cref="GameHistory"/></returns>
         public List<GameHistory> LoadHistory()
         {
             if (!File.Exists(xmlFile))

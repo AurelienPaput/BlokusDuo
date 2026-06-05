@@ -4,12 +4,19 @@ using BlokusLibrary;
 
 namespace Persistance
 {
+    /// <summary>
+    /// Classe qui s'occupe de la sauvegarde d'une partie dans la persistance.
+    /// </summary>
     public class Save : ISave
     {
         private readonly string xmlFile = Path.Combine("XML", "history.xml");
         private readonly Chargement chargement = new Chargement();
         private readonly ChargementStub stub = new ChargementStub();
 
+        /// <summary>
+        /// Méthode qui sauvegarde la partie donnée.
+        /// </summary>
+        /// <param name="sauvegarde"><see cref="GameHistory"/> qui correspond à la partie à sauvegarder.</param>
         public void SaveHistory(GameHistory sauvegarde)
         {
             Directory.CreateDirectory("XML");
@@ -34,7 +41,10 @@ namespace Persistance
                 }
             }
         }
-
+        /// <summary>
+        /// Méthode qui supprime une partie donnée de la persistance pour éviter les doublons de parties lors d'une reprise de partie.
+        /// </summary>
+        /// <param name="sauvegarde"><see cref="GameHistory"/> qui correspond à la partie à supprimer.</param>
         public void DeleteGame(GameHistory partie)
         {
             Directory.CreateDirectory("XML");

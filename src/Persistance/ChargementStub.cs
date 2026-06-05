@@ -5,8 +5,15 @@ using System.Text;
 
 namespace Persistance
 {
+    /// <summary>
+    /// Classe qui permet le chargement d'un Stub.
+    /// </summary>
     public class ChargementStub : IChargement
     {
+        /// <summary>
+        /// Charge le Stub du programe.
+        /// </summary>
+        /// <returns>Une liste de <see cref="GameHistory"/>. </returns>
         public List<GameHistory> ChargementGameHistory()
         {
             List<GameHistory> LesGameHistory = new();
