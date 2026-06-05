@@ -49,9 +49,8 @@
                                HorizontalOptions="Center"/>
                         <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
                             <Button Text="Voir les Règles" 
-                                    WidthRequest="300" 
-                                    BackgroundColor="LightCyan" 
-                                    TextColor="Black"
+                                    WidthRequest="300"  
+                                    TextColor="White"
                                     Clicked="OnClickedRules"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
@@ -61,7 +60,7 @@
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
                         <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                            <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black" Clicked="OnClickedPause"/>
+                            <Button Text="Mettre en pause et sauvergarder la partie en cours" WidthRequest="300" TextColor="White" Clicked="OnClickedPause"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                     <VerticalStackLayout Spacing="20">
@@ -70,7 +69,7 @@
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
                         <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
-                            <Button Text="Home" WidthRequest="300" BackgroundColor="LightCyan" TextColor="Black" Clicked="OnClickedHome"/>
+                            <Button Text="Home" WidthRequest="300" TextColor="White" Clicked="OnClickedHome"/>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </VerticalStackLayout>

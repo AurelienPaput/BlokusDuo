@@ -33,15 +33,15 @@
                Grid.Row="0" Grid.Column="1"/>
         <Image Grid.Row="1" Source="plateau.png"/>
         <ScrollView Grid.Row="2" VerticalOptions="Center" Margin="15">
-            <Label FontSize="22" Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l'un des points de départ du plateau." />
+            <Label Margin="20,0,0,0" Padding="16,0,0,0" FontSize="22" Text="Le plateau est une grille de 14 par 14 cases avec deux cases départs représentées par du rouge. Chaque joueur possède 21 pièces de la même couleur. Le premier joueur place la pièce de son choix sur le plateau de telle sorte que celle-ci recouvre l'un des points de départ du plateau." />
         </ScrollView>
         <ScrollView Grid.Row="1" Grid.Column="1" VerticalOptions="Center" Margin="15">
-            <Label FontSize="22" Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." />
+            <Label  Margin="20,0,0,0" Padding="16,0,0,0" FontSize="22" Text="Pour les tours suivants, chaque nouvelle pièce posée doit toucher une pièce de la même couleur par un ou plusieurs coins et jamais par les cotés. Les pièces peuvent cependant être en contact avec les pièces de la couleur adverse." />
         </ScrollView>
         <Image Grid.Column="1"  Grid.Row="2" Margin="0,0,0,10"  Source="plateaupiecesplacees.png"/>
         <Image Grid.Column="2"  Grid.Row="1" Source="plateauplein.png"/>
         <ScrollView Grid.Row="2" Grid.Column="2" VerticalOptions="Center" Margin="15">
-            <Label FontSize="22" Text="Lorsqu'un joueur ne peut plus placer de pièce, il laisse l'autre joueur jouer, jusqu'au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu'il n'a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." />
+            <Label Margin="20,0,0,0" Padding="16,0,0,0" FontSize="22" Text="Lorsqu'un joueur ne peut plus placer de pièce, il laisse l'autre joueur jouer, jusqu'au moment où ce dernier est bloqué à son tour. Lorsque les deux joueurs sont bloqués, chacun compte le nombre de carrés qu'il n'a pu placer sur le plateau et calcule son résultat: -1 point par carré non posé ; +15 points si les 21 pièces ont été posées ; +20 points si les 21 pièces ont été posées avec le carré solitaire en dernière position." />
         </ScrollView>
     </Grid>
 </ContentPage>
