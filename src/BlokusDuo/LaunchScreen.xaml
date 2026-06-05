@@ -41,7 +41,8 @@
                     Placeholder="PseudoJ1"
                     Margin="0,15,0,15"
                     BackgroundColor="White"
-                    TextColor="Black"/>
+                    TextColor="Black"
+                    FontAttributes="Bold"/>
 
                 <Entry
                     x:Name="NomJ2"
@@ -49,7 +50,8 @@
                     Margin="0,15,0,15"
                     BackgroundColor="White"
                     TextColor="Black"
-                    IsVisible="False"/>
+                    IsVisible="False"
+                    FontAttributes="Bold"/>
 
                 <Button
                     Text="Retour au Menu Principal"
