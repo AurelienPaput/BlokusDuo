@@ -60,7 +60,7 @@ namespace BlokusDuo
             var appShell = (AppShell)Shell.Current;
             if (appShell.Historique.Count == 0)
             {
-                BoutonContinuer.WidthRequest = 300;
+                BoutonContinuer.WidthRequest = 350;
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
             foreach (GameHistory partie in appShell.Historique)
@@ -80,7 +80,7 @@ namespace BlokusDuo
             }
             if (partiedispo == false)
             {
-                BoutonContinuer.WidthRequest = 300;
+                BoutonContinuer.WidthRequest = 350;
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
         }
