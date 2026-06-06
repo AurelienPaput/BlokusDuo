@@ -42,16 +42,12 @@ namespace Persistance
             }
         }
         /// <summary>
-        /// Méthode qui supprime une partie donnée de la persistance pour éviter les doublons de parties lors d'une reprise de partie.
+        /// Méthode qui sauvegarde toute les partie de la liste donnée en paramètre.
         /// </summary>
-        /// <param name="sauvegarde"><see cref="GameHistory"/> qui correspond à la partie à supprimer.</param>
-        public void DeleteGame(GameHistory partie)
+        /// <param name="historique"><see cref="GameHistory"/> qui correspond à toute les game a enregistrer.</param>
+        public void SaveAllHistory(List<GameHistory> historique)
         {
             Directory.CreateDirectory("XML");
-
-            List<GameHistory> historique = chargement.ChargementGameHistory();
-
-            historique.Remove(partie);
 
             var serializer = new DataContractSerializer(typeof(List<GameHistory>));
             XmlWriterSettings settings = new XmlWriterSettings() { Indent = true };

@@ -200,7 +200,14 @@ public partial class PlayPage : ContentPage
         if (PieceSelectionnee != null && PieceSelectionnee != piece)
             ResetPieceSelectionnee();
 
-        // Sauvegarde l'état actuel de la nouvelle pièce
+        // Reset la pièce actuelle si on re-clique dessus après l'avoir tournée
+        if (PieceSelectionnee == piece && _etatOriginalPiece.Count == piece.LesCellules.Count)
+        {
+            for (int i = 0; i < piece.LesCellules.Count; i++)
+                piece.LesCellules[i].SetNewPosition(_etatOriginalPiece[i].X, _etatOriginalPiece[i].Y);
+        }
+
+        // Sauvegarde APRÈS le reset → état de base garanti
         _etatOriginalPiece = piece.LesCellules.Select(p => (p.X, p.Y)).ToList();
 
         PieceSelectionnee = piece;
@@ -220,6 +227,7 @@ public partial class PlayPage : ContentPage
     private void ResetPieceSelectionnee()
     {
         if (PieceSelectionnee == null) return;
+        if (_etatOriginalPiece.Count == 0) return; 
         for (int i = 0; i < PieceSelectionnee.LesCellules.Count; i++)
             PieceSelectionnee.LesCellules[i].SetNewPosition(_etatOriginalPiece[i].X, _etatOriginalPiece[i].Y);
     }
@@ -307,6 +315,10 @@ public partial class PlayPage : ContentPage
     /// </summary>
     private void PasserAuJoueurSuivant()
     {
+        PieceSelectionnee = null; 
+        _etatOriginalPiece.Clear(); 
+        PieceA.Source = null;      
+
         ChangerJoueur();
 
         if (JoueurManager.EstBlocke(plateau))
@@ -350,8 +362,8 @@ public partial class PlayPage : ContentPage
         while (!JoueurManager.EstBlocke(plateau))
         {
             await Task.Delay(1000);
-            PieceSelectionnee=bot.JouerUnTour(plateau);
-            ColorerBoutonPiece(PieceSelectionnee, Colors.DarkGray, true);
+            var piece=bot.JouerUnTour(plateau);
+            ColorerBoutonPiece(piece, Colors.DarkGray, true);
         }
 
         TerminerPartie();

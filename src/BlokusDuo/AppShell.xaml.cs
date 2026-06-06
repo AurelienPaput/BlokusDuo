@@ -52,8 +52,7 @@ namespace BlokusDuo
         public void SupprimerPartie(GameHistory partie)
         {
             Historique.Remove(partie);
-            _save.DeleteGame(partie);
+            _save.SaveAllHistory(Historique);
         }
-
     }
 }
