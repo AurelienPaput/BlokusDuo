@@ -6,7 +6,14 @@ namespace BlokusDuo;
 
 public partial class LaunchScreen : ContentPage
 {
+	/// <summary>
+	/// Vérifie si la partie se fait contre un <see cref="Bot"/>.
+	/// </summary>
 	bool contreBot = true;
+
+	/// <summary>
+	/// Vérifie la couleur pour le <see cref="Joueur"/>1.
+	/// </summary>
 	int couleurj1 = 1;
 
 
@@ -15,11 +22,17 @@ public partial class LaunchScreen : ContentPage
 		InitializeComponent();
 	}
 
+	/// <summary>
+	/// Renvoie sur la page précédente quand le bouton est cliqué.
+	/// </summary>
 	private async void OnClickedBack(object sender, EventArgs e)
 	{
 		await Navigation.PopAsync();
 	}
 
+	/// <summary>
+	/// Modifie l'affichage de la page selon si l'utilisateur veut jouer contre un <see cref="Bot"/> ou un deuxième <see cref="Joueur"/>.
+	/// </summary>
 	private void OnClickedChoosePlayer(object sender, EventArgs e)
 	{
 		if (contreBot)
@@ -41,6 +54,9 @@ public partial class LaunchScreen : ContentPage
 
 	}
 
+	/// <summary>
+	/// Change la couleur du <see cref="Joueur"/>1 et la couleur de l'interface.
+	/// </summary>
 	private void OnClickedChangeColor(object sender, EventArgs e)
 	{
 		if (couleurj1 == 1)
@@ -55,6 +71,9 @@ public partial class LaunchScreen : ContentPage
 		}
 	}
 
+	/// <summary>
+	/// S'occupe d'envoyer l'utilisateur sur la <see cref="PlayPage"/> selon les paramètres de partie qu'il à choisi.
+	/// </summary>
 	private async void OnClickedStartGame(object sender, EventArgs e)
 	{
 		Humain j1 = !NomJ1.Text.IsWhiteSpace() 

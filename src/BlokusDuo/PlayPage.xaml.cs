@@ -7,23 +7,73 @@ namespace BlokusDuo;
 
 public partial class PlayPage : ContentPage
 {
+    /// <summary>
+    /// <see cref="Plateau"> de jeu.
+    /// </summary>
     public Plateau plateau { get; }
+
+    /// <summary>
+    /// Gestionnaire des <see cref="Joueur"/>.
+    /// </summary>
     public JoueurManager JoueurManager { get; private set; }
+
+    /// <summary>
+    /// <see cref="Joueur"/>1 de la partie.
+    /// </summary>
     public Joueur J1 { get; private set; }
+
+    /// <summary>
+    /// <see cref="Joueur"/>2 de la partie.
+    /// </summary>
     public Joueur J2 { get; private set; }
 
+    /// <summary>
+    /// <see cref="GameHistory"/> dans lequel sera enregistré la partie à la fin.
+    /// </summary>
     GameHistory gameHistory; 
+
+    /// <summary>
+    /// Valeur pour savoir quelle <see cref="Piece"> sélectionnée pour l'affichage.
+    /// </summary>
     public Piece? PieceSelectionnee { get; set; }
+
+    /// <summary>
+    /// Nombre de rotations qu'à fait la pièce.
+    /// </summary>
     private int _nbtour = 0;
+
+    /// <summary>
+    /// Liste des états originaux des <see cref="Piece"/>s.
+    /// </summary>
     private List<(int X, int Y)> _etatOriginalPiece = new();
 
+    /// <summary>
+    /// Liste des images des <see cref="Piece"/>s oranges.
+    /// </summary>
     private Dictionary<int, Button> _boutonsPiecesOrange = new();
+    
+    /// <summary>
+    /// Liste des images des <see cref="Piece"/>s oranges.
+    /// </summary>
     private Dictionary<int, Button> _boutonsPiecesViolet = new();
 
+    /// <summary>
+    /// Heure de début de la partie.
+    /// </summary>
     private readonly DateTime startTime;
+
+    /// <summary>
+    /// Sert au cas ou on reprend une partie non finie.
+    /// </summary>
     private TimeSpan TimeGame;
+
+    /// <summary>
+    /// Durée de la partie.
+    /// </summary>
     private TimeSpan Duree;
 
+
+    /// <param name="partie"><see cref="GameHistory"/> contenant tout les settings nécéssaires pour commencer une partie.</param>
     public PlayPage(GameHistory partie)
     {
         InitializeComponent();
@@ -39,13 +89,20 @@ public partial class PlayPage : ContentPage
         startTime = DateTime.Now;
     }
 
+    /// <summary>
+    /// Envoie sur la page <see cref="SettingsPage"/>.
+    /// </summary>
     private async void OnClickedSettings(object? source, EventArgs args)
     {
         await Navigation.PushAsync(new SettingsPage(this));
     }
 
-    // affichage
 
+    /// <summary>
+    /// Affichage des boutons des <see cref="Piece">s des <see cref="Joueur"/>s.
+    /// </summary>
+    /// <param name="grid">Grille qui sera modifiée pour contenir les boutons.</param>
+    /// <param name="joueur"><see cref="Joueur"/> dont on veut afficher les <see cref="Piece"/>s.</param>
     private void BuildAffichage(Grid grid, Joueur joueur)
     {
         int nbLignes = (int)(21 / 3.0);
@@ -73,6 +130,9 @@ public partial class PlayPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Affichage du <see cref="Plateau"/> de jeu.
+    /// </summary>
     private void BuildPlateau()
     {
         for (int row = 0; row < 14; row++)
@@ -95,6 +155,12 @@ public partial class PlayPage : ContentPage
             }
     }
 
+    /// <summary>
+    /// Change la couleur des boutons et leur fonctionalité en jeu.
+    /// </summary>
+    /// <param name="piece"><see cref="Piece"/> dont la couleur est prise en compte.</param>
+    /// <param name="color">Couleur qui va être choisie pour le changement.</param>
+    /// <param name="desactiver">Exprime si le bouton peut encor être utilisé ou non.</param>
     private void ColorerBoutonPiece(Piece piece, Microsoft.Maui.Graphics.Color color,bool desactiver)
     {
         var dico = piece.Couleur == 1 ? _boutonsPiecesOrange : _boutonsPiecesViolet;
@@ -105,6 +171,10 @@ public partial class PlayPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Change la couleur de touts les boutons de l'inventaire pour aider l'utilisateur à comprendre qui joue.
+    /// </summary>
+    /// <param name="color">Couleur qui va être choisie pour le changement.</param>
     private void ColoreToutInventaire(Microsoft.Maui.Graphics.Color color)
     {
         foreach (Piece p in JoueurManager.JoueurCourant.Inventaire)
@@ -115,6 +185,9 @@ public partial class PlayPage : ContentPage
 
     // Sélection de la pièce
 
+    /// <summary>
+    /// Effectue les actions liées au click d'un bouton pour choisir une <see cref="Piece"/>.
+    /// </summary>
     private void PieceCliked(object sender, EventArgs e)
     {
         Button btn = (Button)sender;
@@ -141,6 +214,9 @@ public partial class PlayPage : ContentPage
 
     // mouvement de la pièce
 
+    /// <summary>
+    /// S'assure que la pièce choisie n'est pas laisée tournée dans un sens contraire à celui de l'image.
+    /// </summary>
     private void ResetPieceSelectionnee()
     {
         if (PieceSelectionnee == null) return;
@@ -148,7 +224,9 @@ public partial class PlayPage : ContentPage
             PieceSelectionnee.LesCellules[i].SetNewPosition(_etatOriginalPiece[i].X, _etatOriginalPiece[i].Y);
     }
 
-
+    /// <summary>
+    /// Tourne la <see cref="Piece"/> sur la gauche lors du click du bouton.
+    /// </summary>
     private void TournerGaucheCliked(object sender, EventArgs e)
     {
         if (PieceSelectionnee == null) return;
@@ -157,6 +235,9 @@ public partial class PlayPage : ContentPage
         _nbtour++;
     }
 
+    /// <summary>
+    /// Pivote la <see cref="Piece"/> lors du click du bouton.
+    /// </summary>
     private void RetournerCliked(object sender, EventArgs e)
     {
         if (PieceSelectionnee == null) return;
@@ -165,6 +246,9 @@ public partial class PlayPage : ContentPage
         else PieceA.ScaleX *= -1;
     }
 
+    /// <summary>
+    /// Tourne la <see cref="Piece"/> sur la droite lors du click du bouton.
+    /// </summary>
     private void TournerDroiteCliked(object sender, EventArgs e)
     {
         if (PieceSelectionnee == null) return;
@@ -176,6 +260,11 @@ public partial class PlayPage : ContentPage
 
     // place la pièce
 
+    /// <summary>
+    /// Vérifie si la cellule cliquée peut permettre le placement d'une <see cref="Piece"/>.
+    /// </summary>
+    /// <param name="row">Ligne de la cellule.</param>
+    /// <param name="col">Colonne de la cellule.</param>
     private void CelluleCliquee(int row, int col)
     {
         if (!PeutJouer()) return;
@@ -186,12 +275,21 @@ public partial class PlayPage : ContentPage
         PasserAuJoueurSuivant();
     }
 
+    /// <summary>
+    /// Définit si un <see cref="Joueur"/> peut jouer ou non.
+    /// </summary>
+    /// <returns><c>true</c> si il peut, <c>false</c> sinon.</returns>
     private bool PeutJouer()
     {
         return PieceSelectionnee != null &&
                PieceSelectionnee.Couleur == JoueurManager.JoueurCourant.Couleur;
     }
 
+    /// <summary>
+    /// Place la <see cref="Piece"/> sélectionnée sur la <see cref="Position"/> donnée en paramètre.
+    /// </summary>
+    /// <param name="position"><see cref="Position"/> sur laquelle la <see cref="Piece"/> va être placée.</param>
+    /// <returns><c>true</c> si le placement est posible, <c>false</c> sinon.</returns>
     private bool PlacerPiece(Position position)
     {
         if (!plateau.RecevoirPiece(PieceSelectionnee, position)) return false;
@@ -203,7 +301,10 @@ public partial class PlayPage : ContentPage
         PieceA.Source = null;
         return true;
     }
-
+    
+    /// <summary>
+    /// Passe le tour au <see cref="Joueur"/> suivant.
+    /// </summary>
     private void PasserAuJoueurSuivant()
     {
         ChangerJoueur();
@@ -222,6 +323,9 @@ public partial class PlayPage : ContentPage
             GererTourBot(bot);
     }
 
+    /// <summary>
+    /// Change l'état de la couleur des boutons selon le tour du <see cref="Joueur"/>.
+    /// </summary>
     private void ChangerJoueur()
     {
         ColoreToutInventaire(Colors.DarkSlateGray);
@@ -229,6 +333,10 @@ public partial class PlayPage : ContentPage
         ColoreToutInventaire(Colors.Transparent);
     }
 
+    /// <summary>
+    /// S'occupe de la gestion d'un tour d'un <see cref="Bot"/>.
+    /// </summary>
+    /// <param name="bot">Le <see cref="Bot"/> dont c'est le tour.</param>
     private async Task GererTourBot(Bot bot)
     {
         await Task.Delay(1000);
@@ -247,6 +355,9 @@ public partial class PlayPage : ContentPage
         TerminerPartie();
     }
 
+    /// <summary>
+    /// Envoie les informations à l'historique à la fin de la partie.
+    /// </summary>
     public void TerminerPartie()
     {
         var appShell = (AppShell)Shell.Current;
@@ -258,12 +369,17 @@ public partial class PlayPage : ContentPage
 
 
     //navigation
-
+    /// <summary>
+    /// Envoie sur la page <see cref="Results"/>.
+    /// </summary>
     private async void FinDePartie()
     {
         await Navigation.PushAsync(new Results(gameHistory));
     }
 
+    /// <summary>
+    /// Envoie sur la page <see cref="SettingsPage"/>.
+    /// </summary>
     private async void OnClickedSetting(object? source, EventArgs args)
     {
         await Navigation.PushAsync(new SettingsPage(this));

@@ -6,6 +6,10 @@ public partial class Rules : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    /// <summary>
+    /// Renvoie sur la page précédente.
+    /// </summary>
     private async void OnRetourClicked(object? source, EventArgs args)
     {
         await Navigation.PopAsync();

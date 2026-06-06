@@ -10,12 +10,18 @@ public partial class PopUp : ContentPage
         InitializeComponent();
     }
 
+    /// <summary>
+    /// Fait l'action liée au choix de l'utilisateur (Oui).
+    /// </summary>
     private async void OnClickedYes(object sender, EventArgs e)
     {
         _tcs.SetResult(true);
         await Navigation.PopToRootAsync(false);
     }
 
+    /// <summary>
+    /// Fait l'action liée au choix de l'utilisateur (non).
+    /// </summary>
     private async void OnClickedNo(object sender, EventArgs e)
     {
         _tcs.SetResult(false);

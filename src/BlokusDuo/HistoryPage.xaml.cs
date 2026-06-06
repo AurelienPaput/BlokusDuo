@@ -5,26 +5,46 @@ namespace BlokusDuo;
 
 public partial class HistoryPage : ContentPage
 {
+    /// <summary>
+    /// Plateau pour l'affichage des plateaux dans l'historique.
+    /// </summary>
     private Plateau plateau;
 
+    /// <summary>
+    /// Images des pièces Oranges.
+    /// </summary>
     private Dictionary<int, Image> _ImagesPiecesOrange = new();
+
+    /// <summary>
+    /// Images des pièces Violettes.
+    /// </summary>
     private Dictionary<int, Image> _ImagesPiecesViolet = new();
+
     public HistoryPage()
     {
         InitializeComponent();
         AfficherHistorique();
     }
 
+    /// <summary>
+    /// Renvoie à la page <see cref="MainPage"/>.
+    /// </summary>
     private async void OnAcceuilClicked(object sender, EventArgs e)
     {
         await Navigation.PopAsync();
     }
 
+    /// <summary>
+    /// Envoie sur la page <see cref="SettingsPage">.
+    /// </summary>
     private async void OnSettingClicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new SettingsPage());
     }
 
+    /// <summary>
+    /// Affichage de l'historique dans la page.
+    /// </summary>
     private void AfficherHistorique()
     {
         var appShell = (AppShell)Shell.Current;
@@ -76,6 +96,10 @@ public partial class HistoryPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Affichage des details d'une partie sélectionnée dans l'historique.
+    /// </summary>
+    /// <param name="selected"><see cref="GameHistory"/> qui est sélectionné pour l'affichage de la partie.</param>
     private void AfficherDetail(GameHistory selected)
     {
         detailBorder.IsVisible = true;
@@ -105,6 +129,12 @@ public partial class HistoryPage : ContentPage
         BuildAffichage(GridPiecesViolet, selected.Joueur2);
         BuildPlateau(); 
     }
+
+    /// <summary>
+    /// Affichage des <see cref="Piece"/>s d'un <see cref="Joueur"/> dans l'historique.
+    /// </summary>
+    /// <param name="grid">Grille qui sera modifiée avec l'affichage des <see cref="Piece"/>s.</param>
+    /// <param name="joueur"><see cref="Joueur"/> dont on veut voir les <see cref="Piece"/>s.</param>
     private void BuildAffichage(Grid grid, Joueur joueur)
     {
         int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
@@ -134,6 +164,9 @@ public partial class HistoryPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Affichage d'un plateau de jeu dans l'historique.
+    /// </summary>
     private void BuildPlateau()
     {
         for (int row = 0; row < 14; row++)

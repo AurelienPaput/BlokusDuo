@@ -20,6 +20,9 @@ public partial class SettingsPage : ContentPage
         PauseSection.IsVisible = true;
     }
 
+    /// <summary>
+    /// S'occupe du changement de thèmes de l'application.
+    /// </summary>
     void picker_SelectedIndexChanged(object sender, EventArgs args)
     {
         string? chosenThemeString = picker.SelectedItem as string;
@@ -44,11 +47,17 @@ public partial class SettingsPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Renvoie sur la page précédente.
+    /// </summary>
     private async void OnClickedBack(object sender, EventArgs e)
     {
         await Navigation.PopAsync();
     }
 
+    /// <summary>
+    /// Renvoie sur la page <see cref="MainPage"/>.
+    /// </summary>
     private async void OnClickedHome(object sender, EventArgs e)
     {
         var popup = new PopUp();
@@ -62,11 +71,17 @@ public partial class SettingsPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Envoie sur la page <see cref="Rules"/>.
+    /// </summary>
     private async void OnClickedRules(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new Rules());
     }
 
+    /// <summary>
+    /// Met la partie en pause pour pouvoir la reprendre plus tard.
+    /// </summary>
     private void OnClickedPause(object sender, EventArgs e)
     {
         if (_playPage == null) return;

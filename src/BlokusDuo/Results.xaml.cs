@@ -4,22 +4,50 @@ namespace BlokusDuo;
 
 public partial class Results : ContentPage
 {
+    /// <summary>
+    /// État du <see cref="Plateau"/> lorsqu'on arrive sur la page.
+    /// </summary>
     public Plateau plateau {get; private init; }
+
+    /// <summary>
+    /// <see cref="Joueur"/>1 de la partie.
+    /// </summary>
     public Joueur J1 { get; private init; }
+
+    /// <summary>
+    /// <see cref="Joueur"/>2 de la partie.
+    /// </summary>
     public Joueur J2 { get; private init; }
 
+    /// <summary>
+    /// Temps qu'à pris la partie.
+    /// </summary>
     public TimeSpan _timeGame { get; private init; }
 
+    /// <summary>
+    /// String qui s'occupe de l'affichage d'un gagnant ou d'une égalité.
+    /// </summary>
     public string JGagnant { get; private init; }
 
+    /// <summary>
+    /// Liste des images des <see cref="Piece"/>s de couleur orange.
+    /// </summary>
     private Dictionary<int, Image> _ImagesPiecesOrange = new();
+
+    /// <summary>
+    /// Liste des images des <see cref="Piece"/>s de couleur violet.
+    /// </summary>
     private Dictionary<int, Image> _ImagesPiecesViolet = new();
 
+    /// <summary>
+    /// Temps de la partie.
+    /// </summary>
     public string TimeGame
     {
         get => _timeGame.ToString(@"hh\:mm\:ss");
     }
 
+    /// <param name="gameHistory"><see cref="GameHistory"/> qui contient les informations de la partie.</param>
     public Results(GameHistory gameHistory)
 	{
         InitializeComponent();
@@ -37,16 +65,30 @@ public partial class Results : ContentPage
 
 	}
 
+    /// <summary>
+    /// Renvoie à la page <see cref="MainPage"/>.
+    /// </summary>
     public async void OnAccueilClicked(object? source, EventArgs args)
 	{
         await Navigation.PopToRootAsync();
     }
+
+    /// <summary>
+    /// S'occupe de l'affichage du Joueur Gagnant.
+    /// </summary>
+    /// <param name="J1"><see cref="Joueur"/>1 de la partie.</param>
+    /// <param name="J2"><see cref="Joueur"/>2 de la partie</param>
+    /// <returns>Pseudo du <see cref="Joueur"/>1 à gagné, Pseudo du <see cref="Joueur"/>2 à gagné, ou égalité, les trois en string, selon le gagnant de la partie.</returns>
     private string Gagnant(Joueur J1, Joueur J2)
     {
         if (J1.Score > J2.Score) return $"{J1} a gagné !";
         if (J2.Score > J1.Score) return $"{J2} a gagné !";
         return "Egalité !";
     }
+
+    /// <summary>
+    /// S'occupe de l'affichage du <see cref="Plateau"/>.
+    /// </summary>
     private void BuildPlateau()
     {
         for (int row = 0; row < 14; row++)
@@ -64,6 +106,11 @@ public partial class Results : ContentPage
             }
     }
 
+    /// <summary>
+    /// S'occupe de l'affichage 
+    /// </summary>
+    /// <param name="grid">Grille qui sera modifiée avec les images des <see cref="Piece"/>s.</param>
+    /// <param name="joueur"><see cref="Joueur"/> dont on affiche l'inventaire.</param>
     private void BuildAffichage(Grid grid, Joueur joueur)
     {
         int nbLignes = (int)(joueur.Inventaire.Count / 3.0);
