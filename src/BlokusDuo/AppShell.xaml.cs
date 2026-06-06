@@ -39,9 +39,7 @@ namespace BlokusDuo
         /// <param name="partie"><see cref="GameHistory"/> à rajouter dans l'historique.</param>
         public void AjouterPartie(GameHistory partie)
         {
-            Historique.Reverse();
-            Historique.Add(partie);
-            Historique.Reverse();
+            Historique.Insert(0, partie);
             _save.SaveHistory(partie);
         }
 

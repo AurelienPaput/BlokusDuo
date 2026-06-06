@@ -1,5 +1,6 @@
 using BlokusLibrary;
 using System.Drawing;
+using Color = Microsoft.Maui.Graphics.Color;
 using System.IO.Pipelines;
 using Persistance;
 
@@ -11,6 +12,16 @@ public partial class PlayPage : ContentPage
     /// <see cref="Plateau"> de jeu.
     /// </summary>
     public Plateau plateau { get; }
+
+    /// <summary>
+    /// couleur du joueur 1.
+    /// </summary>
+    public Color couleur1 { get; set; }
+
+    /// <summary>
+    /// couleur du joueur 2.
+    /// </summary>
+    public Color couleur2 { get; set; }
 
     /// <summary>
     /// Gestionnaire des <see cref="Joueur"/>.
@@ -65,17 +76,21 @@ public partial class PlayPage : ContentPage
     /// <summary>
     /// Sert au cas ou on reprend une partie non finie.
     /// </summary>
+
     private TimeSpan TimeGame;
 
     /// <summary>
     /// Durée de la partie.
     /// </summary>
+    
     private TimeSpan Duree;
 
 
     /// <param name="partie"><see cref="GameHistory"/> contenant tout les settings nécéssaires pour commencer une partie.</param>
     public PlayPage(GameHistory partie)
     {
+        couleur1 = partie.Joueur1.Couleur == 1 ? Color.FromArgb("#e87917") : Color.FromArgb("#6346cf");
+        couleur2 = partie.Joueur2.Couleur == 1 ? Color.FromArgb("#e87917") : Color.FromArgb("#6346cf");
         InitializeComponent();
         J1 = partie.Joueur1;
         J2 = partie.Joueur2;

@@ -21,7 +21,7 @@
             Aspect="AspectFill"
             ZIndex="-1"/>
 
-        <BoxView Grid.RowSpan="3" Color="#e87917" Opacity="0.5"/>
+        <BoxView Grid.RowSpan="3" Color="{Binding couleur1}" Opacity="0.5"/>
         <VerticalStackLayout BindingContext="{Binding J1}" Spacing="10">
             <Label Text="{Binding .}"
                FontSize="50"
@@ -91,7 +91,7 @@
                 Clicked="OnAccueilClicked"/>
         </VerticalStackLayout>
 
-        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="#6346cf" Opacity="0.5"/>
+        <BoxView Grid.Column="2" Grid.RowSpan="3" Color="{Binding couleur2}" Opacity="0.5"/>
         <VerticalStackLayout Grid.Column="2" BindingContext="{Binding J2}" Spacing="10">
             <Label Text="{Binding .}"
                 FontSize="50"

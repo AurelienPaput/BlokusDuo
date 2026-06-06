@@ -30,6 +30,16 @@ public partial class Results : ContentPage
     public string JGagnant { get; private init; }
 
     /// <summary>
+    /// couleur du joueur 1.
+    /// </summary>
+    public Color couleur1 { get; set; }
+
+    /// <summary>
+    /// couleur du joueur 2.
+    /// </summary>
+    public Color couleur2 { get; set; }
+
+    /// <summary>
     /// Liste des images des <see cref="Piece"/>s de couleur orange.
     /// </summary>
     private Dictionary<int, Image> _ImagesPiecesOrange = new();
@@ -50,6 +60,8 @@ public partial class Results : ContentPage
     /// <param name="gameHistory"><see cref="GameHistory"/> qui contient les informations de la partie.</param>
     public Results(GameHistory gameHistory)
 	{
+        couleur1 = gameHistory.Joueur1.Couleur == 1 ? Color.FromArgb("#e87917") : Color.FromArgb("#6346cf");
+        couleur2 = gameHistory.Joueur2.Couleur == 1 ? Color.FromArgb("#e87917") : Color.FromArgb("#6346cf");
         InitializeComponent();
 
         J1 = gameHistory.Joueur1;

@@ -60,36 +60,29 @@ namespace BlokusDuo
             var appShell = (AppShell)Shell.Current;
             if (appShell.Historique.Count == 0)
             {
-                BoutonContinuer.WidthRequest = 300; 
+                BoutonContinuer.WidthRequest = 300;
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
             foreach (GameHistory partie in appShell.Historique)
             {
-                tempJM = new JoueurManager(partie.Joueur1, partie.Joueur2);
-                if (!tempJM.EstBlocke(partie.plateau))
+                tempJM = new JoueurManager(partie.Joueur1, partie.Joueur2, partie.JoueurCourantIndex);
+                bool j1PeutJouer = !tempJM.EstBlocke(partie.plateau);
+                tempJM.ChangerDeJoueur();
+                bool j2PeutJouer = !tempJM.EstBlocke(partie.plateau);
+
+                if (j1PeutJouer || j2PeutJouer)
                 {
-                    tempJM.ChangerDeJoueur();
-                    if (!tempJM.EstBlocke(partie.plateau))
-                    {
-                        partiedispo = true;
-                        Plateau tempPlat = partie.plateau;
-                        appShell.SupprimerPartie(partie);
-                        await Navigation.PushAsync(new PlayPage(partie));
-                        break;
-
-
-                        
-                    }
-                    
+                    partiedispo = true;
+                    appShell.SupprimerPartie(partie);
+                    await Navigation.PushAsync(new PlayPage(partie));
+                    break;
                 }
             }
-            if(partiedispo == false)
+            if (partiedispo == false)
             {
                 BoutonContinuer.WidthRequest = 300;
                 BoutonContinuer.Text = "⊗ Pas de Partie ⊗";
             }
         }
-
-        
     }
 }
