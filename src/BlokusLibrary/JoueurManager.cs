@@ -37,6 +37,18 @@ namespace BlokusLibrary
 
         }
 
+
+        /// <summary>
+        /// Constructeur de JoueurManager.
+        /// </summary>
+        /// <param name="history">Objet de classe GameHistory qui représente une partie enregistrer.</param>
+        public JoueurManager(Joueur joueur1, Joueur joueur2, int joueurCourantIndex = 0)
+        {
+            Joueur1 = joueur1;
+            Joueur2 = joueur2;
+            JoueurCourant = joueurCourantIndex == 0 ? Joueur1 : Joueur2;
+        }
+
         /// <summary>
         /// Méthode pour changer JoueurCourant avec le nouveau Joueur dont c'est le tour.
         /// </summary>Z

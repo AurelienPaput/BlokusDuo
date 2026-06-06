@@ -404,9 +404,9 @@ static class Program
     /// <returns><c>true</c> si le bot est bloqué, <c>false</c> sinon</returns>
     static bool GererTourBot(Bot bot, Plateau plateau, JoueurManager joueurManager)
     {
-        bool finPartieBot = bot.JouerUnTour(plateau);
+        Piece? piece = bot.JouerUnTour(plateau);
         joueurManager.ChangerDeJoueur();
-        return finPartieBot;
+        return piece != null;
     }
 
     // =========================================================
