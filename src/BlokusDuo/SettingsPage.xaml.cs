@@ -58,18 +58,6 @@ public partial class SettingsPage : ContentPage
     /// <summary>
     /// Renvoie sur la page <see cref="MainPage"/>.
     /// </summary>
-    private async void OnClickedHome(object sender, EventArgs e)
-    {
-        var popup = new PopUp();
-        await Navigation.PushAsync(popup, false);
-
-        bool confirm = await popup.Result;
-
-        if (confirm)
-        {
-            await Navigation.PopToRootAsync();
-        }
-    }
 
     /// <summary>
     /// Envoie sur la page <see cref="Rules"/>.
@@ -86,5 +74,19 @@ public partial class SettingsPage : ContentPage
     {
         if (_playPage == null) return;
         _playPage.TerminerPartie();
+    }
+
+    private async void OnClickedHome(object sender, EventArgs e)
+    {
+        if (_playPage != null)
+        {
+            var popup = new PopUp();
+            await Navigation.PushAsync(popup, false);
+
+            bool confirm = await popup.Result;
+            if (!confirm) return;
+        }
+
+        await Navigation.PopToRootAsync();
     }
 }

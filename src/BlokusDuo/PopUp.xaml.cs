@@ -3,8 +3,7 @@ namespace BlokusDuo;
 public partial class PopUp : ContentPage
 {
     private readonly TaskCompletionSource<bool> _tcs = new();
-    public Task<bool> Result => _tcs.Task;
-
+    public Task<bool> Result => _tcs.Task; 
     public PopUp()
     {
         InitializeComponent();
