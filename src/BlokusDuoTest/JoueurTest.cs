@@ -307,10 +307,10 @@ namespace BlokusDuoTest
             var plateau = new Plateau();
 
             //Act
-            bool res = j1.JouerUnTour(plateau);
+            Piece res = j1.JouerUnTour(plateau);
 
             //Assert
-            Assert.True(res);
+            Assert.NotNull(res);
         }
 
         /// <summary>
@@ -328,10 +328,10 @@ namespace BlokusDuoTest
             //Act
             plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(4, 4));
             plateauBloque.PlacementPiece(j2.Inventaire[0], new Position(9, 9));
-            bool res = j1.JouerUnTour(plateauBloque);
+            Piece res = j1.JouerUnTour(plateauBloque);
 
             //Assert
-            Assert.False(res);
+            Assert.Null(res);
         }
 
         /// <summary>
